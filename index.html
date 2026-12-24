@@ -32,7 +32,7 @@ nav li{flex:none;opacity:.72}nav li[aria-current]{opacity:1;font-weight:900;text
 .hero p{font-size:19px;max-width:34em;margin-top:12px}
 .hero svg{display:block;width:100%;height:auto;margin-top:6px}
 .busca{background:var(--am);padding-block:26px 34px}
-.campos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;align-items:end}
+.campos{display:grid;grid-template-columns:repeat(3,minmax(0,1.5fr)) repeat(3,minmax(0,.7fr)) auto;gap:14px;align-items:end}
 label.c{display:grid;gap:5px;font-weight:700;font-size:14px}
 input:not([type=checkbox],[type=range]),select{width:100%;min-height:48px;border:2px solid var(--azul);border-radius:6px;background:#fff;padding:8px 10px;font-size:16px;font-weight:400}
 .btn{min-height:48px;border:0;border-radius:6px;background:var(--azul);color:#fff;font-weight:700;padding:10px 22px}
@@ -115,7 +115,7 @@ dialog::backdrop{background:#071d57cc}
 dialog .t{background:var(--am);padding:22px}dialog .b{padding:22px;display:grid;gap:14px}
 .rasca{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .rasca button{min-height:74px;border:0;border-radius:8px;background:repeating-linear-gradient(45deg,#a9b6d6 0 6px,#c3cde6 6px 12px);font-weight:700;font-size:14px;padding:4px}
-.rasca button.v{background:var(--azul);color:#fff}
+.rasca button.v{overflow-wrap:break-word;line-height:1.2;background:var(--azul);color:#fff}
 #huye{transition:transform .18s}
 #toast{position:fixed;left:16px;bottom:16px;max-width:min(340px,calc(100vw - 32px));background:var(--noche);color:#fff;border-left:0;border-radius:8px;padding:14px 16px;font-size:15px;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none;z-index:9}
 #toast.on{opacity:1;transform:none}
@@ -455,22 +455,27 @@ const PAISES=['Afganistán','Alemania','Bélgica','Brasil','Canadá','Dinamarca'
 const SIN=PAISES[13];
 
 const fecha=()=>{const d=new Date();d.setDate(d.getDate()+30);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),multas:[],echados:{},tiros:0,gastado:0,comp:'',visto:{},lento:0});
+const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),multas:[],echados:{},tiros:0,gastado:0,comp:'',visto:{},lento:0});
 let S=nuevo(),seg=60,tToast;
 
 const letras=()=>[...S.nombre.replace(/\s/g,'')];
 const lujo=()=>letras().filter(c=>/[^a-z]/i.test(c)).length;
 const bolsaP=()=>S.bolsa===0?29.99:19.99+S.bolsa*.75;
 
+const cuenta=(n,a,b)=>n?`${n} ${n>1?b:a}`:'';
+const menores=()=>[cuenta(S.ni,'niño','niños'),cuenta(S.be,'bebé','bebés')].filter(Boolean).join(' y ');
+const grupo=()=>[cuenta(S.ad,'adulto','adultos'),cuenta(S.ni,'niño','niños'),cuenta(S.be,'bebé','bebés')].filter(Boolean).join(', ');
 function lineas(sinPrestamo=false){
  const n=S.pax,por=n>1?` × ${n}`:'',D=DEST[S.d],p=S.paso,T=TARIFAS[S.tar];
- const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
+ const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...(S.ni+S.be?[[`Descuento por ${menores()}`,0]]:[]),...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
  if(p>=0&&T.p)L.push([`Tarifa ${T.n}${por}`,T.p*n]);
  if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]));
  if(S.seat){L.push([`Asiento: ${S.seatN}`,S.seatP]);if(juntoAlPresi())L.push(['Tintorería: suelas del presi en tu ropa',249.99]);if(n>1){
-  const libres=sorteables().filter(x=>x!==S.seat).length,dentro=Math.min(n-1,libres),fuera=n-1-dentro;
+  const libres=sorteables().filter(x=>x!==S.seat).length,dentro=Math.min(n-1,libres),sobran=n-1-dentro,
+   fuera=Math.min(sobran,S.ad-1),regazo=sobran-fuera; // a la cuerda, solo adultos; los menores, en brazos
   if(dentro)L.push([dentro>1?`Asiento al azar para otras ${dentro} víctimas`:'Asiento al azar para otra víctima',pAzar()*dentro]);
   if(fuera)L.push([fuera>1?`${fuera} víctimas que no caben, a remolque con una cuerda`:'Víctima que no cabe, a remolque con una cuerda',(A().cuerda||3.99)*fuera]);
+  if(regazo)L.push([regazo>1?`${regazo} menores en brazos, cobrados como asiento`:'Menor en brazos, cobrado como asiento',pAzar()*regazo]);
   L.push(['Separaros a propósito',8*(n-1)])}}
  if(S.tiros)L.push([`Tragaperras: ${S.tiros} ${S.tiros>1?'tiradas':'tirada'}`,S.gastado]);
  if(p>=3){L.push([(S.bolsa?`Maleta de ${S.bolsa} cm`:'Sospechosamente sin maleta')+por,bolsaP()*n]);L.push([S.ex?`Equipaje emocional: ${S.ex} ex`:'Mentir sobre tus ex',S.ex?S.ex*8:16])}
@@ -510,11 +515,25 @@ function dialogo(tit,html,si,no,ok,ko){
 function ir(n){
  S.paso=n;seg=60;render();scrollTo(0,0);
 }
-function rasca(sig){
- const P=['Nada','Casi','Un boli (sin tinta)','Ja','Otra tasa','Tu autoestima: 0'];
- dialogo('Rasca y pierde',`<p>Colabora con nuestra fundación benéfica: nuestro presidente. Rasca las seis casillas.</p><div class="rasca">${P.map((_,i)=>`<button data-r="${i}" aria-label="Rascar casilla ${i+1}">Rasca</button>`).join('')}</div><p id="rr" role="status" class="mini">Probabilidad de premio: hemos preferido no calcularla.</p>`,
- 'Comprar otro para «recuperar» (2 €)','Irme sin nada, que ya tengo costumbre',()=>{multa('Segundo rasca, tampoco',2,'Tampoco ha tocado. Te lo resumimos para ahorrar cartón.');sig()},sig);
- let n=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(b.classList.contains('v'))return;b.classList.add('v');b.textContent=P[b.dataset.r];b.removeAttribute('aria-label');if(++n===6)$('#rr').textContent='Enhorabuena: has completado la tarjeta. No hay premio por completar la tarjeta.'});
+/* Premios del rasca: [texto de la casilla, efecto opcional que devuelve el aviso] */
+const cobro=(n,p,m)=>()=>{multa(n,p);return m};
+const PREMIOS=[
+ ['Nada'],['Casi'],['Ja'],['Nada, pero en dorado'],['Un boli sin tinta'],['Un vale por otro vale'],['Autoestima: 0'],['Media galleta'],['Un cacahuete abierto'],['Un calcetín de Manolo'],['El otro calcetín, no'],
+ ['Foto firmada del presi'],['El móvil de Kevin (robado)'],['Saludos de «el Yonis»'],['Un tupper sin tapa'],['Una mirada de pena'],['Medio aplauso'],['Un «te lo dije»'],['Un clip usado'],['Un consejo: ahorra'],['Polvo de rasca'],['Una uña rota (tuya)'],
+ ['Un tornillo del 737'],['Una sandía del 747'],['Un puro a medias'],['La manta del zepelín'],['Un póster del A380'],['Un abrazo de Iker'],['El bocadillo de 2003'],['Una noche con Julián'],['Un hurón'],['Siga rascando'],['Cartón, sin más'],['Lo de antes, otra vez'],
+ ['Una multa: 3 €',cobro('Multa que te tocó en el rasca',3,'Te ha tocado una multa de 3 €. Es lo más grande que has ganado hoy.')],
+ ['Propina al presi: 5 €',cobro('Propina al presidente, por el rasca',5,'Has dejado 5 € de propina al presidente. Qué detalle. Ni te conoce.')],
+ ['¡0,01 €!',()=>{multa('Premio del rasca',-.01);multa('Gestión del premio del rasca',4.99);return '¡Has ganado 0,01 €! La gestión del premio cuesta 4,99 €. Eres rico por dentro.'}],
+ ['Un ex de regalo',()=>{S.ex=Math.min(12,S.ex+1);barra();return 'Te ha tocado un ex. Ya está sumado a tu equipaje emocional. Dice que has cambiado, y no para bien.'}],
+ ['Maleta 1 cm mayor',()=>{if(!S.bolsa||S.bolsa>59)return 'Tu maleta iba a crecer 1 cm, pero no ha podido. Ni eso te sale.';S.bolsa++;barra();return 'Tu maleta ha crecido 1 cm. Se cobra, claro.'}],
+ ['Otro rasca (míralo)',cobro('Rasca de regalo, no gratuito',1,'Te ha tocado un rasca gratis. Cuesta 1 €. Lo hemos rascado nosotros y no tenía nada.')]];
+const REMATES=['Enhorabuena: has completado la tarjeta. No hay premio por completar la tarjeta.','Seis de seis. Ninguna buena. Estadísticamente, tienes un don.','Fin del rasca. Barre lo que has soltado, que esto es una empresa seria.','Lo has rascado todo. El premio era el viaje interior.','Has perdido. Pero con una constancia admirable.','Nadie ha ganado nunca. Hubo uno en 2009 y todavía lo estamos buscando.'];
+function rasca(sig,n=0){
+ const bolsa=[...PREMIOS],P=Array.from({length:6},()=>bolsa.splice(Math.floor(Math.random()*bolsa.length),1)[0]),precio=2+n;
+ dialogo(n?`Rasca y pierde, intento ${n+1}`:'Rasca y pierde',`<p>${n?al(['Ese no era el bueno. Este tampoco, pero hay que descartarlo.','Vuelves. Sabíamos que volverías. Teníamos la tarjeta preparada.','Ya casi está. Llevamos diciéndolo desde 1998.']):'Colabora con nuestra fundación benéfica: nuestro presidente. Rasca las seis casillas.'}</p><div class="rasca">${P.map((_,i)=>`<button data-r="${i}" aria-label="Rascar casilla ${i+1}">Rasca</button>`).join('')}</div><p id="rr" role="status" class="mini">Probabilidad de premio: hemos preferido no calcularla.</p>`,
+ `Comprar otro para «recuperar» (${eur(precio)})`,'Irme sin nada, que ya tengo costumbre',()=>{multa(`Rasca n.º ${n+2}, tampoco`,precio);rasca(sig,n+1)},sig);
+ let h=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(b.classList.contains('v'))return;const [t,fx]=P[b.dataset.r];b.classList.add('v');b.textContent=t;b.removeAttribute('aria-label');
+  const m=fx?.();if(m)$('#rr').textContent=m;if(++h===6)$('#rr').textContent=(m?m+' ':'')+al(REMATES)});
 }
 function siguiente(){
  const p=S.paso,sig=()=>ir(p+1);
@@ -648,6 +667,7 @@ function veredicto(){
  if(S.ex>5)v.push(`${S.ex} ex y ninguno ha venido a despedirte. Hemos preguntado.`);
  if(S.lento)v.push('Te multamos por leer despacio, y aun así no entendiste dónde te metías.');
  v.push(t>350?`Por ${eur(t)} ibas en una aerolínea con dignidad. Pero claro, ponía 0,99 €.`:'Has intentado gastar poco y aun así te hemos desplumado. Es casi tierno.');
+ if(S.ni+S.be)v.push(`Has metido en esto a ${menores()}. ${S.ni+S.be>1?'De mayores contarán':'De mayor contará'} este viaje, pero a un profesional.`);
  if(S.visto.suerte)v.unshift('Ganaste el asiento del presi en la tragaperras y te multamos por ello. La única vez que tienes suerte en la vida, y sale a pagar.');
  if(S.visto.presi)v.unshift('Intentaste ganarle una subasta al dueño de la subasta. Lo tuyo es optimismo o golpe en la cabeza.');
  if(S.visto.juicio)v.unshift('Contrataste para demandarnos a un abogado que se apellida como nosotros. Ni el juez se lo creía.');
@@ -689,13 +709,15 @@ function inicio(){
  <label class="c">Crees que vas a<select id="d">${DEST.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select></label>
  <label class="c">Día del disgusto<input type="date" id="f" value="${S.f}" required></label>
  <label class="c">Víctimas<select id="px">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label>
+ <label class="c">Niños<select id="ni">${[0,1,2,3,4].map(n=>`<option>${n}</option>`).join('')}</select></label>
+ <label class="c">Bebés<select id="be">${[0,1,2,3,4].map(n=>`<option>${n}</option>`).join('')}</select></label>
  <button class="btn">Desplumadme</button></form><p class="mini" id="real"></p><div class="vivo" id="vivo" role="status"></div></div></section>
  <section class="w verdades"><div><b>0,99 €</b>es lo que vale el vuelo. Lo que cuesta es otra cosa y te la iremos contando.</div><div><b>94 km</b>separan de media nuestro aeropuerto del sitio que pone en el billete.</div><div><b>0</b>teléfonos de atención al cliente. Tuvimos uno. Llorabais mucho.</div></section>`;
- $('#o').value=S.o;$('#d').value=S.d;$('#px').value=S.pax;
- const lee=()=>{S.o=+$('#o').value;S.d=+$('#d').value;if($('#f').value)S.f=$('#f').value;S.pax=+$('#px').value};
- const r=()=>{lee();$('#real').textContent=`* El aeropuerto de destino es, en realidad, ${DEST[S.d][1]}.`;
+ $('#o').value=S.o;$('#d').value=S.d;$('#px').value=S.ad;$('#ni').value=S.ni;$('#be').value=S.be;
+ const lee=()=>{S.o=+$('#o').value;S.d=+$('#d').value;if($('#f').value)S.f=$('#f').value;S.ad=+$('#px').value;S.ni=+$('#ni').value;S.be=+$('#be').value;S.pax=S.ad+S.ni+S.be};
+ const r=()=>{lee();$('#real').textContent=`* El aeropuerto de destino es, en realidad, ${DEST[S.d][1]}.${S.ni+S.be?' Los menores pagan lo mismo que los adultos: ocupan menos, pero gritan más.':''}`;
   $('#vivo').innerHTML=`<div><span>Tus ${eur(.99*S.pax)} ya van por</span><b>${eur(total())}</b></div><ul>${lineas().slice(1).map(l=>`<li>${esc(l[0])}: ${eur(l[1])}</li>`).join('')}</ul>`};
- r();['#o','#d','#f','#px'].forEach(q=>$(q).onchange=r);
+ r();['#o','#d','#f','#px','#ni','#be'].forEach(q=>$(q).onchange=r);
  $('#fb').onsubmit=e=>{e.preventDefault();lee();ir(0)};
 }
 const fila=(id,on,n,d,p,sub='')=>`<button class="fila" id="${id}" aria-pressed="${on}"><h3>${n}</h3><p>${d}</p><span class="pr">${p}${sub?`<small>${sub}</small>`:''}</span></button>`;
@@ -711,7 +733,7 @@ const V=[
   const id=f+c,o=ocupado(id),k=o?(esManolo(id)?'oc man':claseDe(id)==='presi'?'oc presi':'oc'):f===a.ult?'wc':pi?.k?pi.k:(a.esp?.[id]?cabina(id)>=19:tipo(id)===1||tipo(id)===2)?'caro':'';
   const t=o?`Asiento ${id}, ocupado por ${a.ocup[id]}. Pujar por el sitio`:`Asiento ${id}, ${eur(S.echados[id]||cabina(id))}`;
   g+=`<button class="as ${k}" id="s${id}" data-s="${id}" title="${t}" aria-label="${t}" aria-pressed="${S.seat===id}">${id}</button>`})}
- return `<h2>¿Dónde quieres sufrir?</h2><p class="intro">${a.n}. ${a.plano||`Amarillo: ventanilla (22,99 €) o fila 1 con piernas (32,99 €). Blanco: desde 15,99 €. Gris: con aroma a baño, 11,99 €. Azul: ocupado, pero todo el mundo tiene un precio. Tócalo y puja para echarle. La fila 13 no existe: la vendimos.`}${S.pax>1?` Sois ${S.pax}: os sentaremos separados y os lo cobraremos.`:''}</p>
+ return `<h2>¿Dónde quieres sufrir?</h2><p class="intro">${a.n}. ${a.plano||`Amarillo: ventanilla (22,99 €) o fila 1 con piernas (32,99 €). Blanco: desde 15,99 €. Gris: con aroma a baño, 11,99 €. Azul: ocupado, pero todo el mundo tiene un precio. Tócalo y puja para echarle. La fila 13 no existe: la vendimos.`}${S.pax>1?` Sois ${S.pax}: os sentaremos separados y os lo cobraremos.${S.be?' Al bebé también, que vaya espabilando.':''}`:''}</p>
  <div class="promo"><div><h3>Asiento aleatorio en la tragaperras</h3><p>Deja tu futuro en manos del azar. Peor que tú no lo va a hacer. Primera tirada, 3 €; luego, cada vez más.</p></div><button class="btn" id="slot">Jugarme el asiento</button></div>
  <div class="zona"><div class="avion ${a.id}">${a.pisos?'':abre(a.cols)}${g}</div></div><div class="op">${a.raros.map(r=>fila('r'+r.id,S.seat===r.id,r.n,r.d,eur(r.p))).join('')}</div></div>`},
 ()=>`<h2>Mete la maleta en el medidor</h2><p class="intro">Si cabe, viaja gratis. Es un reto justo y transparente.</p>
@@ -783,6 +805,8 @@ function consecuencias(){
  if(S.comp)r.push(`${todos().length===1?'Como solo hay un sitio, encima':'A tu lado'} llevas ${/^(un |una |alguien)/.test(S.comp)&&!/^un(a tos| ronquido)/.test(S.comp)?'a ':''}${S.comp}. También venía en el premio.`);
  if(S.echados[S.seat]&&!esManolo(S.seat))r.push(a.adiosFin?.[S.seat]||VOZ[claseDe(S.seat)].final(a.ocup[S.seat].split(',')[0]));
  if(hay('piloto'))r.push(x('piloto')?'El piloto va sobrio. Por eso está tan asustado.':'Pilota Iker. Pide por megafonía un tutorial y que alguien le comparta datos.');
+ if(S.ni)r.push(S.ni>1?`Los ${S.ni} niños preguntan «¿falta mucho?» por turnos. Llevas 412. Aún no habéis despegado.`:'El niño pregunta «¿falta mucho?» 412 veces. Aún no habéis despegado.');
+ if(S.be)r.push(S.be>1?`Los ${S.be} bebés lloran por turnos, para no dejar huecos. Todo el pasaje te mira a ti, y hace bien.`:'El bebé llora de principio a fin. Es el único que ha entendido la situación.');
  r.push(...a.fin(x));
  if(!x('oxigeno'))r.push('Sin oxígeno, te pones azul. Te cobramos por uso indebido de los colores corporativos.');
  if(hay('wc')&&!x('wc')&&S.seat!=='WC')r.push('No compraste el baño. Tu fila pide que no vuelvas a sentarte nunca en ningún sitio.');
@@ -797,7 +821,7 @@ function final(){
  const [y,m,d]=S.f.split('-');
  $('#app').innerHTML=`<section class="final"><div class="w"><h1>Reserva confirmada. No hay devoluciones ni remordimientos.</h1>
  <div class="tarjeta"><div><span class="mini">Tarjeta de embarque de mentira</span><p class="ruta">${ORIG[S.o]} → ${DEST[S.d][0]}</p><dl class="datos">
- ${[['Bulto n.º 1',nom],['Fecha',`${d}/${m}/${y}`],['Salida',TARIFAS[S.tar].h+' (jaja)'],['Asiento',S.seatN],['Clase',TARIFAS[S.tar].n],['Aparato',A().n],['Puerta','La más lejana'],['Llegada','Ya veremos']].map(a=>`<div><dt>${a[0]}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl></div>
+ ${[['Bulto n.º 1',nom],...(S.pax>1?[['Bultos en total',grupo()]]:[]),['Fecha',`${d}/${m}/${y}`],['Salida',TARIFAS[S.tar].h+' (jaja)'],['Asiento',S.seatN],['Clase',TARIFAS[S.tar].n],['Aparato',A().n],['Puerta','La más lejana'],['Llegada','Ya veremos']].map(a=>`<div><dt>${a[0]}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl></div>
  <div class="tal"><div><b>Grupo de embarque</b><p style="font-size:44px;font-weight:900;line-height:1">Último</p></div><div class="barras" aria-hidden="true"></div><span style="font-size:13px">Parodia. No válida para volar ni para nada.</span></div></div></div></section>
  <section class="w res"><div><p>Has pagado</p><p class="gordo">${eur(t)}</p><p style="margin-top:8px;font-size:18px">Son ${veces.toLocaleString('es-ES')} veces el precio anunciado de ${eur(base)}. ${S.pax>1?`Sale a ${eur(t/S.pax)} por víctima, y las otras aún no lo saben. `:''}Tu cartera: ${salud(t)[0].replace(/^./,c=>c.toLowerCase())}.</p>
  <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol>${consecuencias().map(c=>`<li>${c}</li>`).join('')}</ol></div>
