@@ -106,6 +106,7 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 input[type=range]{width:100%;height:44px;accent-color:var(--azul)}
 .juicio{font-weight:700;color:var(--rojo);margin:6px 0 24px;min-height:3em}
 .paso{display:flex;align-items:center;gap:14px}.paso button{width:48px;height:48px;border-radius:50%;border:0;background:var(--azul);color:#fff;font-size:24px}.paso b{font-size:28px;min-width:1.5em;text-align:center}
+.paso button{flex:none}.fact{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-bottom:30px}.fact>div{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--linea);padding:14px 0}.fact p{font-size:15px;color:var(--gris);line-height:1.4}.fact span{font-weight:900}.fact .paso{flex:none;gap:4px}.fact .paso button{width:44px;height:44px}.fact .paso b{font-size:20px}
 .form{display:grid;gap:20px;max-width:620px}
 .form .mini{font-weight:400}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:8px 0}.chk input{width:22px;height:22px;flex:none;accent-color:var(--azul)}
@@ -145,7 +146,7 @@ footer{background:var(--noche);color:#d5def6;font-size:14px;padding-block:24px}
  .total{font-size:27px}#toast{bottom:auto;top:12px}
 }
 @media(max-width:640px){
- .vivo{grid-template-columns:minmax(0,1fr)}.promo{flex-direction:column;align-items:stretch}
+ .fact{grid-template-columns:minmax(0,1fr)}.vivo{grid-template-columns:minmax(0,1fr)}.promo{flex-direction:column;align-items:stretch}
  .verdades,.dos,.zona,.res,.tarjeta{grid-template-columns:minmax(0,1fr)}
  .verdades{gap:22px}.tarjeta .tal{border-left:0;border-top:4px dashed var(--azul)}
  .datos{grid-template-columns:1fr 1fr}
@@ -171,11 +172,25 @@ const PASOS=['Tarifa','Avión','Asiento','Maleta','Extras','Ofertas','Tus datos'
 const ORIG=['Madrid','Barcelona (es Girona)','Sevilla','Valencia','Bilbao','Donde Cristo perdió el mechero'];
 const DEST=[
  ['París','un prado con manga de viento a 94 km de París',24.99,'Suplemento por romanticismo barato'],
- ['Londres','técnicamente Gales',29.99,'Suplemento por lluvia incluida'],
+ ['Londres','una pista de Gales',29.99,'Suplemento por lluvia incluida'],
  ['Roma','una rotonda en Umbría',19.99,'Suplemento por ruinas (las tuyas)'],
  ['Bruselas','un polígono industrial con gofres',9.99,'Suplemento por ir a Bruselas queriendo'],
  ['Venecia','agua, pero no la de Venecia',34.99,'Suplemento por amerizaje'],
  ['Dublín','Dublín de verdad; ha sido un error y lo corregiremos',44.99,'Suplemento por llegar donde pone'],
+ ['Japón','el aparcamiento de un polígono de Osaka, junto a una máquina de refrescos',189.99,'Suplemento por 14 horas sin estirar las piernas',[['Tasa por otaku',49.99],['Tasa por tener que ducharte antes de subir',19.99]],'En la aduana japonesa ven tu camiseta y tu lista de figuras por comprar. No preguntan nada. Te hacen una reverencia de pésame.'],
+ ['Nueva York','Nueva Jersey, y da gracias',149.99,'Suplemento por decir «la Gran Manzana»',[['Tasa por la foto en Times Square',14.99],['Propina obligatoria sobre la propina',22.5]],'En Nueva York te piden propina por preguntar dónde está Nueva York.'],
+ ['Las Vegas','un casino de carretera en Teruel',129.99,'Suplemento por «lo que pasa allí»',[['Tasa por casarte borracho',39.99]],'Vuelves casado. No sabes con quién. Paga a medias, eso sí.'],
+ ['Benidorm','Benidorm, pero en obras',12.99,'Suplemento por buffet libre',[['Tasa por reservar tumbona a las 6:00',9.99]],'Tu toalla llevaba ahí desde las 6:00. Ahora hay un señor encima y dice que es suya.'],
+ ['Islandia','un congelador industrial de Vigo',79.99,'Suplemento por aurora boreal (nublado)',[['Tasa por pronunciar mal el volcán',17.99]],'La aurora boreal era un anuncio de neón. Muy bonito, eso sí.'],
+ ['Egipto','una cantera de Almería con un camello',69.99,'Suplemento por pirámide',[['Tasa por entender por fin la estafa piramidal',33.33]],'El camello te escupe. Es el trato más sincero que has recibido desde que reservaste.'],
+ ['Australia','el lado de abajo de Portugal',219.99,'Suplemento por ir boca abajo',[['Tasa por bicho que te va a picar',29.99]],'Te pica algo que no estaba catalogado. Le ponen tu nombre. Tu primer éxito.'],
+ ['Maldivas','una piscina hinchable en Cuenca',249.99,'Suplemento por luna de miel',[['Tasa por ir solo a un destino de pareja',44.99]],'La piscina hinchable pierde aire. Os tenéis mucha pena mutuamente.'],
+ ['Laponia','un centro comercial de Soria, con nieve de spray',99.99,'Suplemento por Papá Noel',[['Tasa por seguir en la lista de los malos',24.99]],'Papá Noel es Iker con barba. Te trae carbón y la factura del carbón.'],
+ ['Suiza','la puerta de un banco, por fuera',159.99,'Suplemento por mirar los precios',[['Tasa por respirar aire suizo',35]],'En Suiza pides un café. Usura Exprés te aprueba la financiación.'],
+ ['Albacete','Albacete. No hay truco',4.99,'Suplemento por honestidad',[['Tasa por no saber qué decir de Albacete',4.99]],'Albacete resulta ser estupendo. No sabemos cómo ha pasado y ya lo estamos investigando.'],
+ ['Triángulo de las Bermudas','un trozo de mapa que alguien ha borrado',66.66,'Suplemento por billete solo de ida',[['Tasa por desaparecer sin avisar',13.13]],'El avión desaparece del radar. También la factura del hotel. La nuestra no.'],
+ ['La Luna','un plató de televisión con arena',384.4,'Suplemento por 384.400 km',[['Tasa por gravedad reducida (precio no reducido)',59.99]],'Das un pequeño paso para el hombre y tropiezas con un foco del plató.'],
+ ['Casa de tu ex','el portal de enfrente, detrás de un coche',19.99,'Suplemento por no haberlo superado',[['Tasa por «solo pasaba por aquí»',29.99]],'Tu ex te ve por la ventana. Baja la persiana despacio, para que lo aprecies.'],
  ['Sorpresa','el sitio donde se acabe el queroseno',14.99,'Suplemento por intriga']];
 
 /* Recargos según la fecha elegida (por víctima). Siempre hay alguno: no existe el día bueno. */
@@ -336,7 +351,7 @@ AVIONES.push({id:'concorde',n:'Concorde',p:9999.99,sub:'y tú pones la gasolina'
   fin:x=>['El presi viaja en el 1D. Es el único con paracaídas. Dice que es «por protocolo».',...(juntoAlPresi()?['Haces de reposapiés del presi todo el vuelo. Te deja dos suelas marcadas en la camisa y te felicita por lo mullido que eres.']:[]),x('simulador')?'«El Yonis» ha hecho dos horas de simulador. En el móvil, y con anuncios. Pilota él.':'Nadie a bordo sabe pilotarlo. Se sortea. Te toca.',
    x('ruedas')?'Alguien miró las ruedas. Había tres. Te lo cuentan ya en el aire.':'Nadie lo ha revisado desde 2003. En la guantera aparece un bocadillo de entonces, en mejor estado que el avión.',
    x('morro')?'El morro baja, sube y vuelve a bajar. Has pagado por eso. Aplaudes tú solo.':'No pagaste el morro abatible. Se ve el cielo y nada más, que tranquiliza menos de lo que parece.',
-   x('boom')?'Pediste perdón por adelantado a 4 millones de vecinos. Dos lo han aceptado.':'El estallido sónico rompe 1.200 ventanas. Van a tu nombre.',
+   x('boom')?'Pediste perdón por adelantado a 4 millones de vecinos. Dos lo han aceptado.':'El estallido sónico rompe 1.200 ventanas. Los vecinos cobran a la compañía y la compañía te cobra a ti. La cadena alimentaria.',
    x('fianza')?'El primo de «el Yonis» sale libre y se sienta a tu lado. Te da las gracias. Te falta la cartera.':'No pagaste la fianza. «El Yonis» te manda una foto de tu portal. Sin texto.',
    x('silencio')?'La policía pregunta por el avión. Tú no sabes nada. Kevin, tampoco. «El Yonis» está de viaje.':'La policía ya te espera en destino. Un museo ha denunciado la desaparición de algo grande, blanco y puntiagudo.']});
 /* El A380 se puede pedir. Conseguirlo es otra cosa. */
@@ -402,7 +417,7 @@ const EXTRAS=[
  {id:'ruedas',fijo:1,solo:['concorde'],n:'Mirar si tiene ruedas',p:899.99,d:'Solo mirar. Si faltan, ponerlas es otro extra y no lo vendemos.'},
  {id:'fianza',fijo:1,solo:['concorde'],n:'Fianza del primo de «el Yonis»',p:3499.99,d:'Le han pillado con una navaja en el control. Era «para el bocadillo». «El Yonis» te «sugiere» que la pagues.'},
  {id:'silencio',fijo:1,solo:['concorde'],n:'No preguntar de dónde ha salido',p:2999.99,d:'Kevin lo recomienda. «El Yonis» también, pero con otro tono.'},
- {id:'boom',solo:['concorde'],n:'Disculpas por el estallido sónico',p:34.99,d:'Una carta a cada vecino. El sello lo pones tú.'},
+ {id:'boom',solo:['concorde'],n:'Disculpas por el estallido sónico',p:34.99,d:'Una carta a cada vecino, para que no reclamen las ventanas. Si no la pagas, reclamarán. Y ya sabes a quién le llega todo.'},
  {id:'agujeros',solo:['carguero'],n:'Agujeros para respirar',p:11.99,d:'Tres, hechos a boli. Pide que no te apilen boca abajo.'},
  {id:'red',solo:['catapulta'],n:'Red al otro lado',p:44.99,d:'De pesca, usada. Huele, pero para.'},
  {id:'botella',solo:['planeador','cessna'],n:'Botella vacía',p:4.99,d:'No hay baño. No vamos a dar más detalles. Tapón aparte.'},
@@ -440,6 +455,21 @@ const resto=()=>suma(lineas(true));
 const precioOf=o=>o.id==='prestamo'?interes():o.p;
 const txt=x=>typeof x==='function'?x():x;
 
+const FACTURA=[
+ {id:'m23',n:'Maleta de 23 kg',p:39.99,kg:1,d:'La pesamos nosotros, con el pie encima.',c:'Tu maleta de 23 kg vuela a Helsinki. Dicen que se lo está pasando muy bien.'},
+ {id:'m32',n:'Maleta de 32 kg',p:69.99,kg:1,d:'¿Te mudas o huyes? Hay tarifa para las dos cosas y es esta.',c:'La maleta de 32 kg sale por la cinta en tres entregas. Falta la segunda.'},
+ {id:'bici',n:'Bicicleta',p:59.99,d:'Desmontada. Si no la desmontas tú, la desmonta la pista.',c:'Tu bicicleta llega convertida en patinete. No hay hoja de reclamaciones para eso.'},
+ {id:'guitarra',n:'Guitarra',p:49.99,d:'Te cobramos por tocarla y por prometer que no lo harás.',c:'La guitarra llega con once piezas y sin cuerdas. La cabina lo celebra.'},
+ {id:'jamon',n:'Jamón entero',p:29.99,d:'Pasa un control de calidad de la tripulación. Suelen quedarse contentos.',c:'Del jamón te devuelven el hueso, muy bien envuelto. La tripulación te da las gracias.'},
+ {id:'nevera',n:'Nevera de playa llena',p:24.99,d:'Con filetes empanados desde ayer. Huele a infancia y a infracción.',c:'La nevera se abre en la bodega. El perro ha comido mejor que tú.'},
+ {id:'surf',n:'Tabla de surf',p:54.99,d:'Para un destino sin mar. No juzgamos. Cobramos.',c:'La tabla de surf se usó de rampa para bajar las demás maletas.'},
+ {id:'cactus',n:'Cactus «de apoyo emocional»',p:19.99,d:'Es el único que no se ha apartado de ti. Porque no puede.',c:'El cactus llega perfecto. Pregunta si puede quedarse con otra familia.'},
+ {id:'cunado',n:'Cuñado, como bulto especial',p:89.99,d:'Más barato que en cabina. Ya ha dicho que él lo sacaba por la mitad.',c:'Tu cuñado sale por la cinta de equipajes explicando cómo debería funcionar la cinta.'},
+ {id:'ataud',n:'Ataúd vacío',p:99.99,d:'Vacío a la ida. La vuelta no la preguntamos.',c:'El ataúd ha llegado intacto. La funeraria Hasta Luego te felicita por la previsión.'}];
+const kilos=()=>FACTURA.reduce((a,f)=>a+(f.kg?S.fact[f.id]||0:0),0);
+const bultos=()=>FACTURA.reduce((a,f)=>a+(S.fact[f.id]||0),0);
+const sinBodega=()=>['planeador','papel','catapulta'].includes(A().id);
+
 const PAGOS=[
  {n:'Tarjeta',p:9.99,c:'Tasa por pagar con tarjeta',d:'Recargo por usar el único método que funciona.'},
  {n:'Efectivo',p:14.99,c:'Tasa por tocar dinero sucio',d:'Lo contamos delante de ti, despacio, suspirando.'},
@@ -455,7 +485,7 @@ const PAISES=['Afganistán','Alemania','Bélgica','Brasil','Canadá','Dinamarca'
 const SIN=PAISES[13];
 
 const fecha=()=>{const d=new Date();d.setDate(d.getDate()+30);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),multas:[],echados:{},tiros:0,gastado:0,comp:'',visto:{},lento:0});
+const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),fact:{},multas:[],echados:{},tiros:0,gastado:0,comp:'',visto:{},lento:0});
 let S=nuevo(),seg=60,tToast;
 
 const letras=()=>[...S.nombre.replace(/\s/g,'')];
@@ -467,7 +497,7 @@ const menores=()=>[cuenta(S.ni,'niño','niños'),cuenta(S.be,'bebé','bebés')].
 const grupo=()=>[cuenta(S.ad,'adulto','adultos'),cuenta(S.ni,'niño','niños'),cuenta(S.be,'bebé','bebés')].filter(Boolean).join(', ');
 function lineas(sinPrestamo=false){
  const n=S.pax,por=n>1?` × ${n}`:'',D=DEST[S.d],p=S.paso,T=TARIFAS[S.tar];
- const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...(S.ni+S.be?[[`Descuento por ${menores()}`,0]]:[]),...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
+ const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...(D[4]||[]).map(([t,x])=>[t+por,x*n]),...(S.ni+S.be?[[`Descuento por ${menores()}`,0]]:[]),...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
  if(p>=0&&T.p)L.push([`Tarifa ${T.n}${por}`,T.p*n]);
  if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]));
  if(S.seat){L.push([`Asiento: ${S.seatN}`,S.seatP]);if(juntoAlPresi())L.push(['Tintorería: suelas del presi en tu ropa',249.99]);if(n>1){
@@ -478,7 +508,10 @@ function lineas(sinPrestamo=false){
   if(regazo)L.push([regazo>1?`${regazo} menores en brazos, cobrados como asiento`:'Menor en brazos, cobrado como asiento',pAzar()*regazo]);
   L.push(['Separaros a propósito',8*(n-1)])}}
  if(S.tiros)L.push([`Tragaperras: ${S.tiros} ${S.tiros>1?'tiradas':'tirada'}`,S.gastado]);
- if(p>=3){L.push([(S.bolsa?`Maleta de ${S.bolsa} cm`:'Sospechosamente sin maleta')+por,bolsaP()*n]);L.push([S.ex?`Equipaje emocional: ${S.ex} ex`:'Mentir sobre tus ex',S.ex?S.ex*8:16])}
+ if(p>=3){L.push([(S.bolsa?`Maleta de ${S.bolsa} cm`:'Sospechosamente sin maleta')+por,bolsaP()*n]);L.push([S.ex?`Equipaje emocional: ${S.ex} ex`:'Mentir sobre tus ex',S.ex?S.ex*8:16]);
+  FACTURA.forEach(f=>{const q=S.fact[f.id];if(q)L.push([`Facturar: ${f.n}${q>1?` × ${q}`:''}`,f.p*q])});
+  if(kilos())L.push([`Exceso de 1 kg${kilos()>1?` × ${kilos()}`:''} (siempre es 1 kg)`,11.99*kilos()]);
+  if(bultos()&&sinBodega())L.push(['Cuerda, porque esto no tiene bodega',14.99])}
  if(p>=4)extrasDe().forEach(e=>S.extras.has(e.id)&&L.push(e.fijo?[e.n,e.p]:[e.n+por,e.p*n]));
  if(p>=5)OFERTAS.forEach(o=>S.ofertas.has(o.id)&&(o.id!=='prestamo'?L.push([o.n,o.p]):sinPrestamo||L.push(['Intereses del préstamo (60 % de todo)',interes()])));
  if(p>=6){
@@ -632,7 +665,13 @@ const PURI=[
  [24.99,'Puri sube la puja. Ha sacado el monedero de las monedas pequeñas y te está mirando.'],
  [49.99,'Puri está llorando, pero sigue pujando. Lo del nieto era verdad: nos ha enseñado fotos.']];
 /* Si contrataste al abogado, hay juicio antes de la tarjeta de embarque. Se pierde siempre. */
+function vecinos(){
+ S.visto.ventanas=1;const paga=()=>multa('1.200 ventanas rotas por el estallido sónico',107988);
+ dialogo('Han llamado los vecinos','<p>No pagaste las disculpas por el estallido sónico. 1.200 ventanas rotas, a 89,99 € cada una. Los vecinos nos han pasado la factura. Nosotros la hemos leído con mucha atención, hemos tachado nuestro nombre y hemos puesto el tuyo.</p>',`Pagar las ventanas (${eur(107988)})`,'Decir que fue un trueno (+499,99 €)',
+  ()=>{paga();cierre()},()=>{paga();multa('Perito que certifica que no fue un trueno',499.99);toast('El perito dice que los truenos no llevan matrícula. Pagas las ventanas y al perito.');cierre()});
+}
 function cierre(){
+ if(A().id==='concorde'&&!S.extras.has('boom')&&!S.visto.ventanas)return vecinos();
  if(!S.ofertas.has('abogado')||S.visto.juicio)return ir(8);
  S.visto.juicio=1;const costas=()=>multa('Costas del juicio que ha perdido tu abogado',899.99);
  dialogo('Rácanair contra ti: has perdido','<p>Tu abogado ha abierto el alegato con «mi cliente es culpable». Demandabas tú. El juez es cuñado de los dos y ha llegado con la sentencia escrita.</p>','Pagar las costas (899,99 €)','Recurrir, que esto es un escándalo (+599,99 €)',()=>{costas();ir(8);toast('Costas pagadas. Tu abogado lo considera «una victoria moral». La minuta no es moral.')},()=>{
@@ -739,6 +778,8 @@ const V=[
 ()=>`<h2>Mete la maleta en el medidor</h2><p class="intro">Si cabe, viaja gratis. Es un reto justo y transparente.</p>
  <div class="medidor" aria-hidden="true"><div class="maleta" id="mal"></div><div class="caja" id="caj"></div></div>
  <label for="bol" style="display:block;margin-top:16px;font-weight:700">Alto de tu maleta: <span id="bt"></span></label><input type="range" id="bol" min="0" max="60" value="${S.bolsa}"><p class="juicio" id="ju" role="status"></p>
+ <h3>Facturar equipaje</h3><p class="intro" style="margin:6px 0 12px">${sinBodega()?`${A().n}: no hay bodega. Lo atamos por fuera con una cuerda, que se paga aparte.`:'Va a la bodega y, con suerte, al mismo país que tú.'} Precio por bulto. Cada maleta pesará 1 kg de más.</p>
+ <div class="fact">${FACTURA.map(f=>`<div><div><b>${f.n}</b><p>${f.d}</p><span>${eur(f.p)}</span></div><div class="paso"><button data-f="${f.id}" data-q="-1" aria-label="Quitar: ${f.n}">−</button><b id="q${f.id}" aria-live="polite">${S.fact[f.id]||0}</b><button data-f="${f.id}" data-q="1" aria-label="Añadir: ${f.n}">+</button></div></div>`).join('')}</div>
  <h3>Equipaje emocional</h3><p class="intro" style="margin:6px 0 12px">8 € por cada ex que sigas llevando encima. Se nota en la báscula.</p><div class="paso"><button id="em" aria-label="Quitar un ex">−</button><b id="ev">${S.ex}</b><button id="ep" aria-label="Añadir un ex">+</button><span id="et"></span></div>`,
 ()=>`<h2>Extras, antes llamados «volar»</h2><p class="intro">Hemos marcado algunos por ti. Alguien tiene que tomar las decisiones en tu vida.${S.pax>1?` Precios por víctima: sois ${S.pax}, así que multiplica.`:''}</p><div class="dos">${extrasDe().map(e=>fila('e'+e.id,S.extras.has(e.id),e.n,e.d,eur(e.p),[S.extras.has(e.id)?'Añadido':'',e.fijo&&S.pax>1?'por grupo':''].filter(Boolean).join(', '))).join('')}</div>`,
 ()=>`<h2>Ofertas especiales de nuestros afiliados</h2><p class="intro">Empresas de total confianza, en el sentido de que confían en que no leas esto. Ya te hemos metido tres en la cesta. De nada.</p><div class="dos">${OFERTAS.map(o=>fila('o'+o.id,S.ofertas.has(o.id),o.n,`<b>${o.a}.</b> ${txt(o.d)}`,eur(precioOf(o)),S.ofertas.has(o.id)?'En tu cesta':'')).join('')}</div>`,
@@ -775,6 +816,10 @@ function enlazar(){
    $('#caj').style.height=m*k*.8+'px';$('#caj').style.width=Math.max(m*k*.72-6,20)+'px';
    $('#ju').textContent=v===0?'¿Sin maleta? O huyes de algo o no tienes nada. 29,99 € en ambos casos.':`El medidor oficial mide hoy ${m} cm. Qué mala suerte, por 1 cm. Son ${eur(bolsaP())}${S.pax>1?` por víctima, y sois ${S.pax}`:''}.`;barra()};
   $('#bol').oninput=e=>{S.bolsa=+e.target.value;b()};b();
+  document.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{const {f,q}=e.dataset,v=Math.min(9,Math.max(0,(S.fact[f]||0)+ +q));
+   if(v===(S.fact[f]||0)){if(v)toast('Nueve es el máximo. Esto es un avión, no una mudanza.');return}
+   S.fact[f]=v;$('#q'+f).textContent=v;barra();
+   if(+q>0&&FACTURA.find(i=>i.id===f).kg)toast('Pesa 1 kg de más. Qué casualidad. 11,99 € por el kilo. No, no puedes sacar unos calcetines.')});
   const x=()=>{$('#ev').textContent=S.ex;$('#et').textContent=S.ex===0?'O mientes o nadie ha querido. 16 € por averiguarlo.':S.ex>5?'A estas alturas, el patrón eres tú.':S.ex===1?'Sigues mirando sus historias. Lo sabemos.':'Haberlo hablado en terapia, que es más barata.';barra()};
   on('em',()=>{S.ex=Math.max(0,S.ex-1);x()});on('ep',()=>{S.ex=Math.min(12,S.ex+1);x()});x();
  }
@@ -811,9 +856,12 @@ function consecuencias(){
  if(!x('oxigeno'))r.push('Sin oxígeno, te pones azul. Te cobramos por uso indebido de los colores corporativos.');
  if(hay('wc')&&!x('wc')&&S.seat!=='WC')r.push('No compraste el baño. Tu fila pide que no vuelvas a sentarte nunca en ningún sitio.');
  if(hay('alas')&&!x('alas'))r.push('Con una sola ala, el avión gira siempre a la izquierda. Ves mucho paisaje, el mismo.');
+ const finDest=x('aterrizar')&&!a.dest?.(x)&&DEST[S.d][5];
  const cobradas=OFERTAS.filter(o=>S.ofertas.has(o.id)).slice(0,4).map(o=>txt(o.c));
  r.push(x('aterrizar')?`Acabas en ${llega}. ${x('bus')?'El autobús tarda tres horas y es lo mejor del viaje.':'Sin autobús, echas a andar.'}`:'Sin aterrizaje, el aparato baja como puede. Sales en las noticias, pero con el apellido mal escrito.');
  if(!x('aterrizar'))r.push(x('rcp')?'La reanimación estaba pagada. El datáfono no tenía cobertura.':x('negra')?'Tus últimas palabras constan en la caja negra: «¿Esto lleva recargo?». Lo llevaba.':!hay('negra')?'No hay caja negra. Nadie sabrá nunca lo que dijiste, que fue «ay».':'No compraste las últimas palabras, así que en la caja negra solo sale el anuncio de colonia.');
+ r.push(...FACTURA.filter(f=>S.fact[f.id]).slice(0,3).map(f=>f.c));
+ if(finDest)r.push(finDest);
  return x('aterrizar')?r.concat(cobradas):r.concat(S.ofertas.size?['Los afiliados lamentan que no llegues. El cobro sí ha llegado.']:[]);
 }
 function final(){
