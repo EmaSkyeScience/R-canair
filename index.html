@@ -75,15 +75,14 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 .ludo{background:var(--rojo);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px}
 .maq{width:min(480px,calc(100vw - 32px));position:relative;overflow:hidden;display:grid;gap:12px;padding:14px 18px 14px;color:#fff;background:radial-gradient(circle at 50% 28%,#2f6fe0,#0b2f86 55%,#071d57);border:5px solid var(--am);border-radius:12px;text-align:center}
 .maq h2{font-size:clamp(27px,8vw,40px);font-style:italic;color:var(--am);text-shadow:0 3px 0 #b3261e,0 6px 14px #071d57;line-height:1.05}.lema{font-size:14px;margin-top:-8px}
-.maq .btn:not(.am){background:#fff;color:var(--azul)}.maq .btn.am{box-shadow:0 5px 0 #b98700}.maq .btn.am:active{transform:translateY(4px);box-shadow:0 1px 0 #b98700}.maq .triste{color:#d5e0fb;text-align:center}.maq #sm{min-height:3em}
+.maq .btn:not(.am){background:#fff;color:var(--azul)}.maq .btn.am{box-shadow:0 5px 0 #b98700}.maq .btn.am:active{transform:translateY(4px);box-shadow:0 1px 0 #b98700}.maq .triste{color:#d5e0fb;text-align:center}.maq #sm,.maq .ludo{display:grid;place-items:center}.maq #sm{min-height:72px}.maq .ludo{min-height:89px}.maq .ludo.sana{background:#ffffff1f;font-weight:400}.maq .btn{padding-inline:12px}@media(max-width:560px){.maq #sm{min-height:96px}.maq .ludo{min-height:112px}.maq .btn{min-height:68px}}@media(max-width:350px){.maq #sm{min-height:144px}.maq .ludo{min-height:134px}.maq h2{font-size:23px}.lema{font-size:13px}}
 .luces{display:flex;justify-content:space-between}.luces i{width:11px;height:11px;border-radius:50%;background:var(--am);box-shadow:0 0 9px var(--am);animation:luz 1.5s infinite}.luces i:nth-child(3n+2){animation-delay:.5s;background:#fff}.luces i:nth-child(3n){animation-delay:1s;background:#ff6b5e}.va .luces i{animation-duration:.75s}
 @keyframes luz{0%,40%{opacity:1}60%,90%{opacity:.25}}
 .mueble{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center}
 .palanca{height:112px;background:none;border:0;padding:0;position:relative}.palanca::before{content:"";position:absolute;left:4px;right:4px;bottom:12px;height:30px;border-radius:6px;background:linear-gradient(90deg,#8fa3cf,#fff,#8fa3cf)}.palanca i{position:absolute;left:14px;bottom:26px;width:7px;height:78px;border-radius:4px;background:linear-gradient(90deg,#8fa3cf,#fff);transform-origin:bottom;transition:transform .3s}.palanca i::before{content:"";position:absolute;left:-9px;top:-8px;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a90,#c81e1e 60%)}.va .palanca i{transform:scaleY(.25)}
 .led{display:grid;grid-template-columns:1fr 2fr 1fr;background:#1a0508;border-radius:8px;padding:8px;box-shadow:inset 0 0 0 2px #47121a}.led small{display:block;font-size:12px;color:#ffb3ab}.led b{color:#ff6b5e;font-size:clamp(14px,4.4vw,19px);white-space:nowrap;font-variant-numeric:tabular-nums}
-.cinta em{display:grid;place-items:center;height:96px;font-style:normal}.rod svg{width:54px;height:54px}.pleno .rod{animation:oro .8s 4}@keyframes oro{50%{box-shadow:inset 0 0 0 4px #fff,0 0 34px var(--am)}}
+.rod span{container-type:inline-size}.rod em{font-style:normal;white-space:nowrap;font-size:min(24px,calc(135cqw/var(--n,4)))}.cinta em{display:grid;place-items:center;height:96px;font-style:normal}.rod svg{width:54px;height:54px}.pleno .rod{animation:oro .8s 4}@keyframes oro{50%{box-shadow:inset 0 0 0 4px #fff,0 0 34px var(--am)}}
 .monedas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.monedas i{position:absolute;width:26px;opacity:0}.monedas .cae{top:-30px;animation:cae 1.7s ease-in}.monedas .sube{bottom:90px;animation:sube 1s ease-out}@keyframes cae{0%{opacity:1}90%{opacity:1}to{opacity:0;transform:translateY(660px) rotate(400deg)}}@keyframes sube{0%{opacity:1}to{opacity:0;transform:translateY(-300px) scale(.5)}}
-.ops{display:grid;gap:10px}
 .cheque{display:grid;grid-template-columns:1fr auto;gap:8px 14px;background:repeating-linear-gradient(-45deg,#e7eeff 0 9px,#dbe5ff 9px 18px);border:3px solid var(--azul);border-radius:8px;padding:16px;color:var(--tinta)}.cheque p,.cheque strong,.cheque small:last-child{grid-column:1/-1}.cheque small{font-size:14px}.cheque small:nth-child(2){text-align:right}.cheque strong{background:#fff;border:2px solid var(--azul);border-radius:4px;padding:6px 10px;font-size:clamp(23px,7vw,34px);font-weight:900;line-height:1.2}
 .cert{display:grid;justify-items:center;gap:6px;text-align:center;background:#fffbe9;border:3px double var(--azul);outline:7px solid var(--am2);outline-offset:0;margin:7px;padding:18px 14px}.cert b{font-size:24px;border-bottom:2px solid var(--azul);padding-inline:14px}.cert strong{font-size:27px;font-weight:900;font-style:italic;color:var(--azul);line-height:1.1}.cert small{font-size:14px}
 .rod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#071d57;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--am2)}
@@ -381,35 +380,21 @@ function pedirA380(n=0){
 }
 /* An-225: no se puede volar; se puede «financiar». */
 const MRIYA=[
- {p:49.99,c:'primera piedra',t:'El avión más grande del mundo se merece volver a volar. Con tu ayuda, compraremos el primer tornillo. Confía en nosotros: tenemos una hucha.',f:'El tornillo ha llegado. Sujeta un cuadro en el despacho del presidente.'},
- {p:99.99,c:'la hucha',t:'Resulta que no teníamos hucha. Hay que comprar una donde meter lo tuyo. Es un modelo sin ranura de salida.',f:'La hucha es preciosa. Tiene forma de cerdo y se parece a alguien.'},
- {p:149.99,c:'formulario 225-B',v:3,t:'Ahora, el papeleo. Entrega el formulario 225-B en la ventanilla correcta. No está señalizada, por tu seguridad.',f:'Formulario sellado. Lo han usado para calzar una mesa.'},
+ {p:49.99,c:'los planos',t:'El avión más grande del mundo se merece volver a volar. Lo primero son los planos. Los tiene un señor en un trastero. Dice que están completos. Dice muchas cosas.',f:'Han llegado los planos. Son de un chalé con embarcadero. «Será otra versión», opina el presidente.'},
+ {p:99.99,c:'el primer tornillo',t:'Con los planos en la mano, toca comprar el primer tornillo. Confía en nosotros: tenemos una hucha.',f:'El tornillo ha llegado. Sujeta un cuadro en el despacho del presidente.'},
+ {p:149.99,c:'la hucha',t:'Resulta que no teníamos hucha. Hay que comprar una donde meter lo tuyo. Es un modelo sin ranura de salida.',f:'La hucha es preciosa. Tiene forma de cerdo y se parece a alguien.'},
+ {p:299.99,c:'recuperar piezas',t:'Hay que recuperar piezas originales. Kevin y «el Yonis» conocen un sitio. Cierra por la noche, que es cuando van.',f:'Han recuperado una puerta, dos asientos y la radio de un coche. La radio aún estaba encendida.'},
  {p:499.99,c:'el fuselaje',t:'Toca el fuselaje: 84 metros. Por casualidad, es lo que mide la piscina que está haciendo el presidente.',f:'El fuselaje ya tiene agua, trampolín y luces de colores.'},
- {p:199.99,c:'examen de aptitud',q:[['18','No son 18. Las hemos contado con los dedos. Repites examen: 59,99 €.'],['32','Correcto. Pero no es lo que queríamos oír. Repites examen: 59,99 €.'],['Las que diga el presidente']],t:'Para seguir, hay que demostrar que sabes de aviones. Pregunta única: ¿cuántas ruedas tenía el An-225?',f:'¡Aprobado! Con criterio propio no se llega a nada en esta casa.'},
  {p:1499.99,c:'las alas',t:'Las alas: 88 metros de envergadura. El presidente ha pedido que sean de lona, a rayas y que se recojan con una manivela.',f:'Las alas dan una sombra estupenda en la terraza del presidente.'},
+ {p:1999.99,c:'las 32 ruedas',t:'Lleva 32 ruedas. El presidente propone cambiarlas por algo que se agarre mejor en mojado. Muy mojado.',f:'Han llegado 32 flotadores. El del presidente tiene cabeza de flamenco.'},
  {p:4999.99,c:'los seis motores',t:'Los motores. Son seis. El presidente dice que con dos y una cabina con minibar ya flota. Perdón: vuela.',f:'Han llegado dos motores. Son fueraborda.'},
- {p:299.99,c:'expediente perdido',v:5,t:'Se ha perdido tu expediente. Estaba debajo de la mesa, pero la mesa cojeaba. Vuelve a entregarlo. Ahora hay cinco ventanillas.',f:'Expediente recuperado. Tiene un cerco de café y una quiniela.'},
  {p:2499.99,c:'pintura azul y amarilla',t:'La pintura, azul y amarilla. Ya la teníamos, pero comprada dos veces cunde más. También hace falta pintura antialgas. No preguntes.',f:'Recién pintado. Huele a mar, que es rarísimo en un hangar.'},
  {p:9999.99,c:'gala de inauguración',t:'¡El último paso! Solo falta la gala: canapés, orquesta y una botella que se rompe contra el casco. Contra el morro. Contra el morro del avión.',f:'Proyecto terminado. Tiene dos motores, amarre en Mallorca y se llama «Antonov» para que no puedas quejarte. No estabas invitado a la gala.'}];
-/* Diálogo con varias respuestas; se quitan las que ya se han fallado. */
-function elige(tit,html,ops,no,ok,ko){
- dialogo(tit,`${html}<div class="ops">${ops.map(([i,t])=>`<button class="btn" data-op="${i}">${t}</button>`).join('')}</div>`,'',no,()=>{},ko);
- $('#si').remove();document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{$('#dlg').close();ok(+b.dataset.op)});
-}
-function financiar(fallos=[],aviso=''){
+function financiar(){
  const n=S.visto.mriya||0,m=MRIYA[n],pr=8+n*10,N=MRIYA.length;
- const html=`<p class="mini">Paso ${n+1} de ${N}</p>${aviso?`<p class="ludo" role="alert">${aviso}</p>`:''}<p>${m.t}</p><div><p class="mini">Avión reconstruido: 0 %. Presidente reconstruido: ${pr} %</p><div class="obra"><i style="width:${pr}%"></i></div></div>`;
- const tit='Financia la reconstrucción',no='No, que ese dinero no llega a ningún hangar';
- const deja=()=>toast(n?`Lo dejas en el paso ${n+1} de ${N}. No se devuelve nada. El presidente te espera, desde la tumbona.`:'Desconfiado. El presidente se ha llevado un disgusto. En su yate.');
- const hecho=()=>{S.visto.mriya=n+1;multa(`Reconstruir el An-225: ${m.c}`,m.p);pintar();toast(m.f);if(n+1<N)financiar()};
- const falla=(i,p,c,a)=>{multa(c,p);pintar();financiar([...fallos,i],a)};
- if(m.v){ // la ventanilla buena es siempre la última que pruebas
-  const ops=Array.from({length:m.v},(_,i)=>[i,`Ventanilla ${i+1}`]).filter(o=>!fallos.includes(o[0]));
-  return elige(tit,`${html}<p>Tasa del trámite: ${eur(m.p)}. Equivocarse, 19,99 € por ventanilla.</p>`,ops,no,i=>ops.length===1?hecho():falla(i,19.99,'Ventanilla equivocada del An-225',al(['Esta no era. Era la de al lado. La otra de al lado.','Cerrado por desayuno. Son las siete de la tarde.','Aquí solo se sellan los sellos. 19,99 €.','La funcionaria te ha mirado y ha bajado la persiana. Muy despacio.'])),deja)}
- if(m.q){
-  const ops=m.q.map((q,i)=>[i,q[0]]).filter(o=>!fallos.includes(o[0]));
-  return elige(tit,`${html}<p>Matrícula: ${eur(m.p)}.</p>`,ops,no,i=>m.q[i][1]?falla(i,59.99,'Repetir el examen del An-225',m.q[i][1]):hecho(),deja)}
- dialogo(tit,html,`Aportar ${eur(m.p)}`,no,hecho,deja);
+ dialogo('Financia la reconstrucción',`<p class="mini">Paso ${n+1} de ${N}</p><p>${m.t}</p><div><p class="mini">Avión reconstruido: 0 %. Presidente reconstruido: ${pr} %</p><div class="obra"><i style="width:${pr}%"></i></div></div>`,`Aportar ${eur(m.p)}`,'No, que ese dinero no llega a ningún hangar',
+  ()=>{S.visto.mriya=n+1;multa(`Reconstruir el An-225: ${m.c}`,m.p);pintar();toast(m.f);if(n+1<N)financiar()},
+  ()=>toast(n?`Lo dejas en el paso ${n+1} de ${N}. No se devuelve nada. El presidente te espera, desde la tumbona.`:'Desconfiado. El presidente se ha llevado un disgusto. En su yate.'));
 }
 const SITIO={MORRO:'Viajas sentado en el morro abatible. Cuando baja, tú también. A 2.180 km/h el flequillo no vuelve.',COLA:'Pasas el vuelo a caballo en la cola. Cada vez que estornudas, el aparato gira.',CLIP:'El clip aguanta. Tu espalda, no.',TAPON:'Sujetas la puerta dos horas seguidas. Al aterrizar te preguntan si puedes hacer también la vuelta.',GLOBO:'Viajas dentro del globo. Llevas una rebeca de lana y el pelo cada vez más de punta.',CAJA:'Viajas en una caja. Te dejan con un vecino y marcan «entregado».',CUERDA:'Eres el contrapeso. Bajas de golpe y otro sale volando. Buen trabajo en equipo.',PIEDRA:'La roca cae antes y con más elegancia.'};
 const VOZ={
@@ -637,20 +622,32 @@ function desahucio(id,n=0){
  ()=>{if(n){multa(`Perder una puja contra ${g.n.split(',')[0]}`,4.99,`El sitio no cambia de manos. Para ti, la vergüenza y 4,99 €.`)}});
 }
 
-const COMP={Bebé:'un bebé con pulmones de tenor',Ajo:'alguien que ha cenado ajo. Solo ajo',Pies:'unos pies que no son tuyos',Tos:'una tos sin diagnosticar',Charla:'un señor que te va a explicar las criptomonedas',Codos:'dos codos con muy mala intención',Ronca:'un ronquido homologado como motor'};
+/* Compañía que toca en la tragaperras, por aparato: [lo que sale en el rodillo, lo que significa] */
+const COMP_CABINA={Bebé:'un bebé con pulmones de tenor',Ajo:'alguien que ha cenado ajo. Solo ajo',Pies:'unos pies que no son tuyos',Tos:'una tos sin diagnosticar',Charla:'un señor que te va a explicar las criptomonedas',Codos:'dos codos con muy mala intención',Ronca:'un ronquido homologado como motor'};
+const COMPS={
+ a320:COMP_CABINA,
+ max:{Tuerca:'una tuerca que ha salido de algún sitio',Brisa:'una corriente de aire que no debería estar ahí',Alarma:'una alarma que Iker ha tapado con cinta',Manual:'un manual con las páginas importantes arrancadas',Bebé:COMP_CABINA.Bebé,Tos:COMP_CABINA.Tos,Codos:COMP_CABINA.Codos},
+ planeador:{Gaviota:'una gaviota que conoce mejor el camino',Avispa:'una avispa dentro de la cabina, cerrada',Buitre:'un buitre que lleva un rato volando en círculos',Calma:'el silencio del motor que no hay',Mapa:'un mapa de carreteras de 1987',Nube:'una nube que te ha tomado manía',Madre:'tu madre al teléfono, preguntando si has comido'},
+ cessna:{Siesta:'los ronquidos de Manolo, en estéreo',Pies:'los pies de Manolo, sin zapatos',Bocata:'medio bocadillo de Manolo, que es para luego',Radio:'una radio que pregunta si hay alguien despierto',Cabra:'una cabra que ha pagado menos que tú',Bidón:'un bidón de gasolina sin tapón',Mandos:'unos mandos que nadie está tocando'},
+ papel:{Grapa:'una grapa abierta, justo donde te sientas',Lluvia:'una nube con muy mala pinta',Tijera:'unas tijeras que miran el ala',Goma:'una goma de borrar que viene a por ti',Tinta:'una mancha de tinta que era la salida de emergencia',Niño:'el niño que lo dobló, que quiere que se lo devuelvas',Celo:'un trozo de celo, que es el fuselaje'},
+ zepelin:{Puro:'un puro encendido, y su dueño',Chispa:'una chispa suelta, de las simpáticas',Lana:'otra señora con jersey de lana',Manta:'una manta que tapa algo. No la levantes',Violín:'un violinista que no para ni para comer',Mechero:'un mechero de regalo, con nuestro logotipo',Siseo:'un siseo que viene de arriba'},
+ carguero:{Colada:'una lavadora que sigue centrifugando',Patito:'un patito de goma fugado de su contenedor',Sandía:'una sandía suelta, a la altura de la cabeza',Piano:'un piano mal atado',Palé:'un palé que cruje y se acerca',Caballo:'un relincho en la nuca',Queso:'algo que en 2014 era un queso'},
+ catapulta:{Vaca:'una vaca que ya ha hecho esto antes',Casco:'un casco con un agujero, del cliente anterior',Flecha:'una flecha perdida, de las medievales',Rey:'un señor disfrazado de rey que da la orden',Crujido:'un crujido de la cuerda que nadie más ha oído',Muralla:'una muralla, al final del trayecto',Gallina:'una gallina más tranquila que tú'},
+ concorde:{Caviar:'una lata de caviar de 2003',Champán:'un champán sin gas, como el avión',Óxido:'una mancha de óxido con forma de denuncia',Yonis:'«el Yonis», que también «pasaba por aquí»',Museo:'un conserje de museo que pregunta por su avión',Boom:'un estallido sónico que llega después que tú',Visón:'un abrigo de visón con más papeles que el avión'}};
+const comps=()=>COMPS[A().id]||COMP_CABINA;
 const CORTO={TREN:'Tren',BODEGA:'Perro',PIE:'De pie',ALA:'Ala',WC:'Váter',REGAZO:'Manolo',MORRO:'Morro',COLA:'Cola',CLIP:'Clip',TAPON:'Puerta',GLOBO:'Globo',CAJA:'Caja',CUERDA:'Cuerda',PIEDRA:'Roca'};
-/* Hasta el certificado sube 1 € por tirada; después, un 8 %, con tope. Es el camino corto al millón; el largo es llenar el Concorde y comprarlo todo. */
-const precioTiro=()=>S.tiros<10?3+S.tiros:Math.min(99999,Math.round(13*1.08**(S.tiros-10)));
+/* Hasta el certificado sube 1 € por tirada; después, un 3 %, con tope: el millón pide más de doscientas tiradas, o llenar el Concorde y comprarlo casi todo. */
+const precioTiro=()=>S.tiros<10?3+S.tiros:Math.min(99999,Math.round(13*1.03**(S.tiros-10)));
 function sorteo(){
- const a=A(),x=Math.random(),k=al(Object.keys(COMP));
+ const a=A(),x=Math.random(),C=comps(),k=al(Object.keys(C));
  if(x<.2){const q=al(a.raros),c=CORTO[q.id];return {c:[c,c,c],m:`¡Tres iguales! El premio gordo: ${q.n.toLowerCase()}. Enhorabuena, supongo.`,ok:()=>elegir(q.id,q.n,q.p),b:`Aceptar el premio (+${eur(q.p)})`}}
  const oc=todos().filter(ocupado).map(id=>({id,n:a.ocup[id]}));
  if(x<.35&&oc.length){const g=al(oc),[f,l]=parte(g.id);
   if(claseDe(g.id)==='presi')return {c:[f,l,'¡PRESI!'],m:'¡Te ha tocado el 1D, el asiento del presi! Nadie tiene tanta suerte sin mala intención. El asiento no te lo damos. La tasa por osadía, sí: 1.499,99 €.',fx:()=>{S.visto.suerte=1;multa('Osadía de tener demasiada suerte',1499.99)}};
-  return {c:[f,l,'Ocupado'],m:`El ${g.id} ya lo tiene ${g.n}. La tirada no vale. El cobro sí.`}}
+  return {c:[f,l,'Ocupado'],m:`El ${g.id} ya lo tiene ${g.n.replace(/^(Una?|El|La|Dos)\b/,x=>x.toLowerCase())}. La tirada no vale. El cobro sí.`}}
  const lib=sorteables().filter(i=>!S.echados[i]),mal=lib.filter(i=>parte(i)[0]===a.ult),ids=x<.75&&mal.length?mal:lib;
  const id=al(ids),[f,l]=parte(id);
- return {c:[f,l,k],m:`Te toca el ${id}, junto a ${COMP[k]}.${f===a.ult?' '+a.ultT:''}`,ok:()=>elegir(id,`${id} (de tragaperras)`,pAzar(),COMP[k]),b:`Quedármelo (+${eur(pAzar())})`};
+ return {c:[f,l,k],m:`Te toca el ${id}. De compañía, ${C[k]}.${f===a.ult?' '+a.ultT:''}`,ok:()=>elegir(id,`${id} (de tragaperras)`,pAzar(),C[k]),b:`Quedármelo (+${eur(pAzar())})`};
 }
 const SIMB=[
  '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ffcf1a" stroke="#d99e00" stroke-width="3"/><text x="20" y="28" text-anchor="middle" font-size="22" font-weight="900" fill="#0b2f86">€</text></svg>',
@@ -658,35 +655,46 @@ const SIMB=[
  '<svg viewBox="0 0 40 40"><path d="M13 27C14 15 20 8 30 5M27 25C28 16 28 10 30 5" stroke="#2c7a3f" stroke-width="3" fill="none"/><circle cx="12" cy="29" r="8" fill="#c81e1e"/><circle cx="27" cy="29" r="8" fill="#e23b3b"/></svg>',
  '<svg viewBox="0 0 40 40"><path d="M3 23l8-2 9 1-8-13h5l13 13 6 1c3 1 3 4 0 4H11z" fill="#0b2f86"/><path d="M4 14l5 0 5 8-6 1z" fill="#ffcf1a"/></svg>',
  '<svg viewBox="0 0 40 40"><rect x="5" y="13" width="30" height="21" rx="4" fill="#e0a800"/><path d="M14 13V7h12v6" stroke="#071d57" stroke-width="3" fill="none"/><path d="M13 13v21M27 13v21" stroke="#071d57" stroke-width="3"/></svg>'];
+const v40=x=>`<svg viewBox="0 0 40 40">${x}</svg>`;
+const SIMB_AVION={
+ planeador:v40('<path d="M9 28a7 7 0 010-14 10 10 0 0119-3 8 8 0 013 17z" fill="#8fb0f0"/><path d="M4 33h24M12 37h22" stroke="#0b2f86" stroke-width="2.5"/>'),
+ cessna:v40('<text x="4" y="36" font-size="26" font-weight="900" fill="#0b2f86">Z</text><text x="19" y="24" font-size="19" font-weight="900" fill="#2f6fe0">z</text><text x="30" y="14" font-size="14" font-weight="900" fill="#8fb0f0">z</text>'),
+ papel:v40('<path d="M3 20L37 5 27 35l-9-9z" fill="#dbe5ff" stroke="#0b2f86" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 26L37 5 14 22v11z" fill="#8fb0f0" stroke="#0b2f86" stroke-width="2.5" stroke-linejoin="round"/>'),
+ zepelin:v40('<path d="M20 3c3 8 12 12 12 22a12 12 0 01-24 0c0-6 4-8 5-13 3 2 4 4 4 6 3-4 4-9 3-15z" fill="#c81e1e"/><path d="M20 20c2 4 6 6 6 11a6 6 0 01-12 0c0-4 4-6 6-11z" fill="#ffcf1a"/>'),
+ carguero:v40('<path d="M4 12l16-7 16 7v18l-16 7-16-7z" fill="#e0a800"/><path d="M4 12l16 7 16-7M20 19v18" stroke="#071d57" stroke-width="2.5" fill="none"/>'),
+ catapulta:v40('<path d="M8 13l12-8 13 6 4 14-9 11H12L3 25z" fill="#8795bd"/><path d="M12 15l8-4M24 26l6-5M11 25l5 4" stroke="#5a668a" stroke-width="3"/>'),
+ concorde:v40('<path d="M20 1c3 6 3 11 3 15l14 17-14-3-1 7h-4l-1-7-14 3 14-17c0-4 0-9 3-15z" fill="#0b2f86"/><path d="M20 24v11" stroke="#ffcf1a" stroke-width="3"/>')};
+const rotulo=t=>`<em style="--n:${Math.max(4,String(t).length)}">${esc(String(t))}</em>`;
 function tragaperras(){
+ const simb=[...SIMB.slice(0,3),SIMB[4],SIMB_AVION[A().id]||SIMB[3],SIMB_AVION[A().id]||SIMB[3]];
  const d=$('#dlg');let res=null,gira=false;
- d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado: cada tirada, un 8 % más. No miramos.':'Premio garantizado para la casa'}</p>
- <div class="mueble"><div class="rod" aria-hidden="true"><span>${SIMB[1]}</span><span>${SIMB[1]}</span><span>0,99</span></div><button class="palanca" id="pal" tabindex="-1" aria-hidden="true"><i></i></button></div>
+ d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado: +3 % por tirada':'Premio garantizado para la casa'}</p>
+ <div class="mueble"><div class="rod" aria-hidden="true"><span>${SIMB[1]}</span><span>${simb[4]}</span><span>0,99</span></div><button class="palanca" id="pal" tabindex="-1" aria-hidden="true"><i></i></button></div>
  <div class="led" aria-hidden="true"><div><small>Tiradas</small><b id="lt"></b></div><div><small>Perdido</small><b id="lg"></b></div><div><small>Premio</small><b>JA JA</b></div></div>
- <p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status" hidden></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="monedas" aria-hidden="true"></div></div>`;
+ <p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status"></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" disabled>Aún no hay nada que quedarte</button><button class="triste" id="sale">Irme antes de hipotecar la casa</button><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="monedas" aria-hidden="true"></div></div>`;
  const M=d.querySelector('.maq'),R=[...d.querySelectorAll('.rod span')],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const bot=()=>{$('#tirar').textContent=`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`;$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);$('#lu').textContent=ludo();$('#lu').hidden=!ludo()};bot();
- const azarRod=[()=>al(GRANDE),()=>al([...'ABCDEF']),()=>al(Object.keys(COMP))];
+ const bot=()=>{$('#tirar').textContent=`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`;$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);const l=ludo();$('#lu').textContent=l||'Aún no tenemos nada que criticarte. Danos unas tiradas.';$('#lu').classList.toggle('sana',!l)};bot();
+ const azarRod=[()=>parte(al(todos()))[0],()=>parte(al(todos()))[1],()=>al(Object.keys(comps()))];
  const lluvia=(n,c)=>{if(calma)return;const m=d.querySelector('.monedas');m.innerHTML=Array.from({length:n},()=>`<i class="${c}" style="left:${Math.random()*94}%;animation-delay:${(Math.random()*.7).toFixed(2)}s">${SIMB[0]}</i>`).join('')};
  const cierra=f=>{if(gira)return;d.close();if(debeCert())certificado(f);else f?.()};
  const fin=()=>{
-  gira=false;M.classList.remove('va');R.forEach((e,i)=>{e.textContent=res.c[i];e.classList.add('para')});
+  gira=false;M.classList.remove('va');R.forEach((e,i)=>{e.innerHTML=rotulo(res.c[i]);e.classList.add('para')});
   $('#tirar').disabled=$('#sale').disabled=false;$('#sm').textContent=res.m;res.fx?.();bot();
   const gordo=res.c[0]===res.c[1]&&res.c[1]===res.c[2];M.classList.toggle('pleno',gordo);if(gordo)lluvia(26,'cae');
-  if(res.ok){$('#queda').hidden=false;$('#queda').textContent=res.b}
+  $('#queda').disabled=!res.ok;$('#queda').textContent=res.ok?res.b:'Esto no te lo puedes quedar';
   $('#tirar').focus()};
  const tira=()=>{
   if(gira)return;
   if(debeCert()){d.close();return certificado()}
   gira=true;S.gastado+=precioTiro();S.tiros++;barra();$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);
-  res=sorteo();$('#queda').hidden=true;$('#tirar').disabled=$('#sale').disabled=true;$('#sm').textContent='Girando. Como tu vida, pero con luces.';
+  res=sorteo();$('#queda').disabled=true;$('#queda').textContent='A ver qué toca…';$('#tirar').disabled=$('#sale').disabled=true;$('#sm').textContent='Girando. Como tu vida, pero con luces.';
   if(calma)return fin();
   M.classList.remove('pleno');M.classList.add('va');lluvia(7,'sube');
   R.forEach((e,i)=>{
-   const n=16+i*9,cosas=[e.innerHTML,...Array.from({length:n},(_,k)=>k%2?SIMB[Math.floor(Math.random()*SIMB.length)]:azarRod[i]()),esc(String(res.c[i]))];
-   e.classList.remove('para');e.innerHTML=`<div class="cinta">${cosas.reverse().map(c=>`<em>${c}</em>`).join('')}</div>`;
+   const n=16+i*9,cosas=[e.querySelector('em')?e.innerHTML:`<em>${e.innerHTML}</em>`,...Array.from({length:n},(_,k)=>k%2?`<em>${al(simb)}</em>`:rotulo(azarRod[i]())),rotulo(res.c[i])];
+   e.classList.remove('para');e.innerHTML=`<div class="cinta">${cosas.reverse().join('')}</div>`;
    const c=e.firstChild,h=e.clientHeight,y=h*(n+1);
-   const a=c.animate([{transform:`translateY(${-y}px)`},{transform:`translateY(${h*.12}px)`,offset:.93},{transform:'translateY(0)'}],{duration:(1100+i*550)*(S.tiros>25?.45:S.tiros>10?.7:1),easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
+   const a=c.animate([{transform:`translateY(${-y}px)`},{transform:`translateY(${h*.12}px)`,offset:.93},{transform:'translateY(0)'}],{duration:(1100+i*550)*(S.tiros>50?.35:S.tiros>25?.45:S.tiros>10?.7:1),easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
    if(i===2)a.onfinish=()=>d.open&&c.isConnected&&fin()})};
  $('#tirar').onclick=$('#pal').onclick=tira;
  $('#queda').onclick=()=>{const g=res;cierra(()=>{g.ok();toast('Asiento adjudicado. La casa siempre gana, y tú siempre vuelves.')})};
@@ -696,7 +704,7 @@ function tragaperras(){
 }
 
 /* Contra el presidente no se gana. Nunca. */
-const NIVEL=[[10,'Ludópata titulado','',59.99],[25,'Ludópata cum laude',' cum laude',149.99],[50,'Ludópata honoris causa',' honoris causa',499.99],[100,'Catedrático de la palanca',', cátedra',1999.99]];
+const NIVEL=[[10,'Ludópata titulado','',59.99],[25,'Ludópata cum laude',' cum laude',149.99],[50,'Ludópata honoris causa',' honoris causa',499.99],[100,'Catedrático de la palanca',', cátedra',1999.99],[200,'Caso clínico con honores',', caso clínico',4999.99]];
 const debeCert=()=>NIVEL[S.cert]&&S.tiros>=NIVEL[S.cert][0];
 const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudación, certifica que</small><b>${esc(S.nombre.trim()||'Quien firma')}</b><small>ha perdido ${eur(S.gastado)} en ${S.tiros} tiradas y obtiene el grado de</small><strong>${NIVEL[S.cert-1][1]}</strong>
  <svg viewBox="0 0 90 100" width="74" aria-hidden="true"><path d="M28 58l-12 38 16-7 9 11 6-34zM62 58l12 38-16-7-9 11-6-34z" fill="#c81e1e"/><circle cx="45" cy="38" r="36" fill="#ffcf1a" stroke="#e0a800" stroke-width="5" stroke-dasharray="7 4"/><circle cx="45" cy="38" r="26" fill="#0b2f86"/><text x="45" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="#ffcf1a">7€</text></svg>
@@ -704,7 +712,7 @@ const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudac
 function certificado(sig){
  const p=NIVEL[S.cert][3],plus=NIVEL[S.cert][2];S.cert++;
  const paga=()=>{multa(`Certificado de ludopatía${plus}: expedición y sello`,p);multa('Marco del certificado, obligatorio',19.99)};
- const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p><p>Ventaja de cliente certificado: cada tirada costará un 8 % más que la anterior. Parece poco. Eso pensaron todos.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
+ const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p><p>Ventaja de cliente certificado: cada tirada costará un 3 % más que la anterior. Parece poco. Eso pensaron todos.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
  dialogo(plus?'Has subido de grado':'Enhorabuena: ya es oficial',`${certHTML()}<p>Expedición y sello, ${eur(p)}. Marco obligatorio, 19,99 €. Es el primer título que te sacas en años.</p>`,'Firmar, y que lo vea mi madre','Negarlo todo (+29,99 €)',()=>{paga();vuelve()},()=>{paga();multa('Negarlo todo (primer síntoma)',29.99);toast('Negarlo es el primer síntoma. Lo hemos anotado en el certificado y te lo hemos cobrado.');vuelve()});
 }
 const LUDO=[
@@ -719,7 +727,10 @@ const LUDO=[
  [70,'Setenta tiradas. Tu avión ha despegado, ha aterrizado y ha preguntado por ti. No, por ti no ha preguntado.'],
  [85,'Ochenta y cinco tiradas. La palanca tiene ya la forma de tu mano. Tu mano, la de la palanca.'],
  [100,'Cien tiradas. Hemos puesto tu nombre a una sala. Es la sala donde está la máquina. No tiene salida.'],
- [120,'Ciento veinte tiradas. La máquina ha pedido un descanso. Tú no.']];
+ [120,'Ciento veinte tiradas. La máquina ha pedido un descanso. Tú no.'],
+ [150,'Ciento cincuenta tiradas. Un equipo de científicos te observa. Han apostado entre ellos.'],
+ [200,'Doscientas tiradas. Ya no queda nadie en la oficina. Hemos dejado la luz encendida por ti.'],
+ [250,'Doscientas cincuenta tiradas. Hasta nosotros estamos preocupados. Se nos pasa al mirar la caja.']];
 const ludo=()=>LUDO.filter(l=>S.tiros>=l[0]).pop()?.[1]||'';
 const PRESI=[
  [5199.99,()=>'Baja las gafas de sol, te mira y pregunta quién ha dejado subir a un cliente.'],
@@ -786,7 +797,7 @@ function veredicto(){
  if(S.visto.suerte)v.unshift('Ganaste el asiento del presi en la tragaperras y te multamos por ello. La única vez que tienes suerte en la vida, y sale a pagar.');
  if(S.visto.presi)v.unshift('Intentaste ganarle una subasta al dueño de la subasta. Lo tuyo es optimismo o golpe en la cabeza.');
  if(S.visto.juicio)v.unshift('Contrataste para demandarnos a un abogado que se apellida como nosotros. Ni el juez se lo creía.');
- if(S.visto.mriya)v.unshift(S.visto.mriya>=MRIYA.length?'Financiaste un An-225 entero, paso a paso, con examen y todo. Existe un yate con tu dinero y sin tu nombre.':'Diste dinero para reconstruir un An-225 y ni siquiera lo terminaste. El presidente te manda recuerdos desde cubierta.');
+ if(S.visto.mriya)v.unshift(S.visto.mriya>=MRIYA.length?'Financiaste un An-225 entero, paso a paso, sin sospechar nada. Existe un yate con tu dinero y sin tu nombre.':'Diste dinero para reconstruir un An-225 y ni siquiera lo terminaste. El presidente te manda recuerdos desde cubierta.');
  if(S.visto.millon)v.unshift('Has pagado más de un millón por un vuelo de 0,99 €. En la oficina hay una foto tuya. Le ponemos velas.');
  if(S.ofertas.size===OFERTAS.length)v.unshift('Compraste el Pack Pardillo entero. El nombre no era irónico.');
  return v.slice(0,5);
@@ -924,7 +935,7 @@ function consecuencias(){
  const x=id=>S.extras.has(id),r=[],a=A(),hay=id=>extrasDe().some(e=>e.id===id),llega=a.dest?.(x)||DEST[S.d][1];
  r.push(`Llegas al aeropuerto ${S.tar<2?'de madrugada':'con tres horas de antelación'} para salir a las ${TARIFAS[S.tar].h}. El aparato sale cuando le apetece.`);
  r.push({...SITIO,TREN:'Vas abrazado al tren de aterrizaje. Cuando se pliega, tú también.',ALA:'Pasas el vuelo en el ala. Una gaviota intenta comerte y desiste: muy poca carne, mucha deuda.',WC:'Viajas en el váter. Ciento ochenta personas te conocen ya mejor que tu pareja.',PIE:'Viajas de pie. La barra se suelta en la primera turbulencia y la cobramos como souvenir.',REGAZO:'Manolo se duerme encima de ti. Es el contacto físico más largo que has tenido en años.',BODEGA:'El perro de la bodega te huele, suspira y se cambia de sitio.',CUBO:a.peq?'Viajas en un cubo atado por fuera. Es, técnicamente, un asiento con vistas.':'Viajas en un cubo por el pasillo. Dos personas te tiran el vaso dentro.'}[S.seat]||(esManolo(S.seat)?`Viajas en el ${S.seat}, debajo de Manolo. Técnicamente el asiento es tuyo.`:a.sit?(a.sit.call?a.sit(S.seat):a.sit.replace('{s}',S.seat)):`Te sientas en el ${S.seat}. ${parte(S.seat)[0]===1?'Delante no hay nadie, así que reclina la pared.':'El de delante reclina hasta tu esternón.'}`));
- if(S.comp)r.push(`${todos().length===1?'Como solo hay un sitio, encima':'A tu lado'} llevas ${/^(un |una |alguien)/.test(S.comp)&&!/^un(a tos| ronquido)/.test(S.comp)?'a ':''}${S.comp}. También venía en el premio.`);
+ if(S.comp)r.push(`De compañía llevas lo que tocó en la máquina: ${S.comp}. También venía en el premio.`);
  if(S.echados[S.seat]&&!esManolo(S.seat))r.push(a.adiosFin?.[S.seat]||VOZ[claseDe(S.seat)].final(a.ocup[S.seat].split(',')[0]));
  if(hay('piloto'))r.push(x('piloto')?'El piloto va sobrio. Por eso está tan asustado.':'Pilota Iker. Pide por megafonía un tutorial y que alguien le comparta datos.');
  if(S.ni)r.push(S.ni>1?`Los ${S.ni} niños preguntan «¿falta mucho?» por turnos. Llevas 412. Aún no habéis despegado.`:'El niño pregunta «¿falta mucho?» 412 veces. Aún no habéis despegado.');
