@@ -53,6 +53,29 @@ aside ul,.recibo{list-style:none;margin:12px 0;padding:0;font-size:14px;max-heig
 aside li,.recibo li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #ffffff40}
 aside li span:last-child,.recibo li span:last-child{flex:none;font-variant-numeric:tabular-nums}
 .total{font-size:36px;font-weight:900;color:var(--am);line-height:1.1;font-variant-numeric:tabular-nums}
+.lin{display:grid;grid-template:'t t' auto 'c s' 1fr 'c v' auto/104px minmax(0,1fr);gap:2px 14px}.lin .total{grid-area:t}.lin .cartera{grid-area:c;align-self:center}.lin .vida{grid-area:v}#sal{grid-area:s;align-self:end;font-size:14px;line-height:1.35;min-height:4.05em;display:flex;align-items:flex-end}
+.cartera{position:relative}.cartera svg{display:block;width:100%;height:auto;overflow:hidden}.cartera .tr{fill:none;stroke:#2a1606;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.cartera.grande{width:210px;background:var(--azul);border-radius:12px;padding:12px;margin-top:14px}
+.robo{position:absolute;left:55%;top:25%;width:16px;height:16px;border-radius:50%;background:var(--am);border:2px solid #d99e00;opacity:0;pointer-events:none}
+[class^="k-"],[class*=" k-"]{transform-box:fill-box;transform-origin:center;animation:1.6s ease-in-out infinite}
+.k-bota{animation-name:kbota}@keyframes kbota{50%{transform:translateY(-7px)}}
+.k-tiembla{animation-name:ktiembla;animation-duration:.35s}@keyframes ktiembla{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+.k-cae{animation-name:kcae;animation-timing-function:ease-in}@keyframes kcae{0%{opacity:0}15%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
+.k-gira{animation-name:kgira;animation-duration:7s;animation-timing-function:linear}.tr .k-gira{animation-duration:1.6s}@keyframes kgira{to{transform:rotate(360deg)}}
+.k-balan{animation-name:kbalan;animation-duration:2.2s;transform-origin:50% 100%}@keyframes kbalan{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.k-orbita{animation-name:korbita;animation-duration:1.8s}@keyframes korbita{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+.k-late{animation-name:klate}@keyframes klate{50%{transform:scale(1.12)}}
+.k-parpa{animation-name:kparpa}@keyframes kparpa{50%{opacity:.25}}
+.k-flota{animation-name:kflota;animation-duration:3s}@keyframes kflota{50%{transform:translateY(-6px)}}
+.k-pulso{stroke-dasharray:70;animation-name:kpulso;animation-timing-function:linear}@keyframes kpulso{from{stroke-dashoffset:70}to{stroke-dashoffset:-70}}
+.k-llama{animation-name:kllama;animation-duration:.8s;transform-origin:50% 100%}@keyframes kllama{50%{transform:scale(.85,1.15)}}
+.k-asiente{animation-name:kasiente;transform-origin:50% 100%}@keyframes kasiente{50%{transform:rotate(-4deg)}}
+.k-desliza{animation-name:kdesliza;animation-duration:3.4s}@keyframes kdesliza{0%{transform:translateX(-7px)}70%{transform:translateX(12px)}}
+.k-mazo{animation-name:kmazo;animation-duration:1.3s;transform-origin:100% 100%}@keyframes kmazo{0%,60%,100%{transform:rotate(14deg)}75%{transform:rotate(-20deg)}}
+.k-escoba{animation-name:kescoba;animation-duration:.9s}@keyframes kescoba{50%{transform:translateX(-12px)}}
+.k-traga{animation-name:ktraga;animation-duration:1.9s;animation-timing-function:ease-in;--x:44px;--y:27px}.k-t2{--x:-44px;--y:29px}.k-t3{--x:-42px;--y:-31px}@keyframes ktraga{to{transform:translate(var(--x),var(--y)) scale(.1);opacity:.3}}
+.k-mece{animation-name:kmece;animation-duration:4s}@keyframes kmece{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(2px)}}
+.k-ola{animation-name:kola;animation-duration:3s;animation-timing-function:linear}.k-ola2{animation-duration:2.1s;animation-direction:reverse}@keyframes kola{to{transform:translateX(60px)}}
+#v225:disabled{opacity:1;cursor:default}
 .vida{height:12px;border-radius:6px;background:#ffffff30;overflow:hidden;margin:6px 0}
 .vida i{display:block;height:100%;background:var(--am);transition:width .4s}
 aside summary{cursor:pointer;padding:6px 0;font-weight:500}
@@ -154,7 +177,7 @@ footer{background:var(--noche);color:#d5def6;font-size:14px;padding-block:24px}
  .campos{grid-template-columns:1fr 1fr}.campos .btn{grid-column:1/-1}
  .cuerpo{grid-template-columns:minmax(0,1fr);padding-bottom:24px;gap:24px}
  aside{position:sticky;top:auto;bottom:8px;padding:12px 16px;z-index:5}
- aside .total{flex:none}#sal{text-align:right}aside .lin{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ aside .lin{grid-template:'c t' auto 'c s' auto 'c v' auto/72px minmax(0,1fr);gap:0 12px}aside .vida{margin:4px 0}#sal{min-height:2.7em}
  .total{font-size:27px}#toast{bottom:auto;top:12px}
 }
 @media(max-width:640px){
@@ -282,6 +305,18 @@ a380:nube(14,8,.9)+`<path d="M140 50l40-32h20l-16 34z" fill="#8fb0f0"/><path d="
 an225:nube(60,20,1.2)+nube(560,100,1.1)+`<g fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="8 5" stroke-linejoin="round"><path d="M70 88c4-28 40-40 84-40h300c50 0 90 0 128-8-30 40-84 72-146 74H150c-52 0-82-8-80-26z"/><path d="M250 50l100-34h28l-60 34M246 84h110l96 44h-36z"/><path d="M536 44V8h30l-6 34zM586 40h32V6h-24z"/><path d="M528 46h100l-10 8h-96z"/></g><path d="M72 92c80 10 260 8 372 4 50-4 90-22 122-44" fill="none" stroke="#4f9bff" stroke-width="5" stroke-dasharray="16 6"/><path d="M76 100c80 10 260 8 366 4 44-4 80-18 108-36" fill="none" stroke="#ffcf1a" stroke-width="5" stroke-dasharray="16 6"/>
 <path d="M88 76c6-9 15-14 28-15l5 14z" fill="#fff" opacity=".85"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 3">${[[236,102],[292,110],[348,118]].map(([x,y])=>`<rect x="${x}" y="${y-9}" width="42" height="18" rx="9"/><ellipse cx="${x+5}" cy="${y}" rx="4" ry="8"/>`).join('')}</g><g stroke="#fff" stroke-width="1.5" opacity=".7"><path d="M70 142h514M70 137v10M584 137v10"/></g><rect x="284" y="133" width="86" height="17" fill="#2460cf"/><text x="327" y="147" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="700" font-size="14" fill="#fff">84 metros</text>`
 };
+ICONO.yate=nube(40,16,1)+nube(520,10,1.1)+`<circle cx="600" cy="40" r="20" fill="#ffcf1a"/>
+<g class="k-mece"><path d="M330 26v64" stroke="#c9d8fa" stroke-width="4"/>
+<g><path d="M334 28h226l-12 13 12 13H334z" fill="#ffcf1a"/><text x="441" y="46" text-anchor="middle" font-size="14.5" textLength="196" lengthAdjust="spacingAndGlyphs" font-weight="900" fill="#071d57">¡Gracias por tu patronazgo!</text></g>
+<path d="M176 62h120l18 30H164z" fill="#fff"/><path d="M186 69h26v13h-32zM220 69h26v13h-26zM254 69h32l8 13h-40z" fill="#12398f"/>
+<path d="M150 62c20-14 44-18 66-18h62l22 18z" fill="#fff"/><path d="M150 62l14-12 14 12 14-15 14 15 14-18 14 18 14-18 14 18 14-18 14 18" fill="none" stroke="#c4231c" stroke-width="5"/>
+<path d="M92 90h440c22 0 44-3 66-10-14 28-40 46-76 46H140c-28 0-44-14-48-36z" fill="url(#gBlanco)"/><path d="M94 98c150 6 330 6 488-4l-10 12c-150 8-320 8-474 2z" fill="#0b2f86"/><path d="M99 110c150 5 310 5 466-1l-8 7c-140 5-300 5-452 1z" fill="#ffcf1a"/>
+<text x="480" y="107.5" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" transform="rotate(-1.5 480 104)">«ANTONOV»</text>
+<g fill="#2b3658"><rect x="70" y="86" width="18" height="26" rx="4"/><rect x="58" y="92" width="16" height="24" rx="4"/></g><path d="M66 116v12M80 112v14" stroke="#2b3658" stroke-width="5"/>
+<path d="M352 90l44-10 40 10z" fill="#4f9bff"/><path d="M356 88l22-20" stroke="#ffcf1a" stroke-width="7" stroke-linecap="round"/><path d="M378 86h34" stroke="#f0b98d" stroke-width="7" stroke-linecap="round"/><circle cx="380" cy="64" r="9" fill="#f0b98d"/><path d="M371 60c2-8 15-9 18-1z" fill="#fff"/><path d="M379 63h11" stroke="#071d57" stroke-width="4.5"/><path d="M392 82l8-14" stroke="#f0b98d" stroke-width="4"/><path d="M396 58h10l-5 9z" fill="#ff6b5e"/>
+<path d="M92 90V74h40M112 90V74h22" stroke="#c9d8fa" stroke-width="3" fill="none"/></g>
+<g class="k-flota"><ellipse cx="612" cy="126" rx="24" ry="8" fill="#ff8fb3"/><path d="M628 122c10-8-4-18 4-28 6-5 12 0 10 6" fill="none" stroke="#ff8fb3" stroke-width="6" stroke-linecap="round"/><circle cx="638" cy="96" r="1.6" fill="#071d57"/></g>
+<path class="k-ola" d="M-60 124${'q15-9 30 0t30 0'.repeat(13)}V160H-60z" fill="#1d55c4"/><path class="k-ola k-ola2" d="M-60 134${'q15-8 30 0t30 0'.repeat(13)}V160H-60z" fill="#4f9bff"/>`;
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[['gBlanco','#fff','#c9d8fa'],['gAzul','#2458c4','#071d57'],['gOro','#ffe05c','#f5b800'],['gPlata','#fff','#b4c0dd']].map(([i,a,b])=>`<linearGradient id="${i}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}</defs></svg>`;
 document.body.insertAdjacentHTML('afterbegin',DEFS);
 const A=()=>AVIONES[S.av];
@@ -390,6 +425,7 @@ const MRIYA=[
  {p:4999.99,c:'los seis motores',t:'Los motores. Son seis. El presidente dice que con dos y una cabina con minibar ya flota. Perdón: vuela.',f:'Han llegado dos motores. Son fueraborda.'},
  {p:2499.99,c:'pintura azul y amarilla',t:'La pintura, azul y amarilla. Ya la teníamos, pero comprada dos veces cunde más. También hace falta pintura antialgas. No preguntes.',f:'Recién pintado. Huele a mar, que es rarísimo en un hangar.'},
  {p:9999.99,c:'gala de inauguración',t:'¡El último paso! Solo falta la gala: canapés, orquesta y una botella que se rompe contra el casco. Contra el morro. Contra el morro del avión.',f:'Proyecto terminado. Tiene dos motores, amarre en Mallorca y se llama «Antonov» para que no puedas quejarte. No estabas invitado a la gala.'}];
+const mecenas=()=>S.visto.mriya>=MRIYA.length;
 function financiar(){
  const n=S.visto.mriya||0,m=MRIYA[n],pr=8+n*10,N=MRIYA.length;
  dialogo('Financia la reconstrucción',`<p class="mini">Paso ${n+1} de ${N}</p><p>${m.t}</p><div><p class="mini">Avión reconstruido: 0 %. Presidente reconstruido: ${pr} %</p><div class="obra"><i style="width:${pr}%"></i></div></div>`,`Aportar ${eur(m.p)}`,'No, que ese dinero no llega a ningún hangar',
@@ -545,13 +581,54 @@ function lineas(sinPrestamo=false){
  return L.concat(S.multas);
 }
 const total=()=>suma(lineas());
-const salud=t=>t>=100000?['Extinguida. Pagarán tus nietos',0]:t>=5000?['Embargada. Ya vienen a por el sofá',0]:t<30?['Sana, la pobre inocente',95]:t<100?['Sangrando un poco',72]:t<200?['Pidiendo a su madre',48]:t<350?['En la UCI, sin visitas',24]:t<550?['Con el cura al lado',9]:['Muerta. La has matado tú',0];
+/* La cartera: [hasta cuánto, qué le pasa, vida, dibujo] */
+const CARAS={
+ feliz:'<circle cx="50" cy="48" r="3"/><circle cx="68" cy="48" r="3"/><path d="M52 56q7 8 14 0" class="tr"/>',
+ susto:'<circle cx="50" cy="47" r="4.5" fill="#fff"/><circle cx="68" cy="47" r="4.5" fill="#fff"/><circle cx="50" cy="47" r="1.8"/><circle cx="68" cy="47" r="1.8"/><ellipse cx="59" cy="59" rx="3.5" ry="4.5"/>',
+ dolor:'<path d="M46 45l7 3-7 3M72 45l-7 3 7 3M52 60q3-4 6 0t7 0" class="tr"/>',
+ mareo:'<g class="tr"><path class="k-gira" d="M50 48m-5 0a5 5 0 1010 0 3 3 0 10-6 0"/><path class="k-gira" d="M68 48m-5 0a5 5 0 1010 0 3 3 0 10-6 0"/><path d="M52 60q3-4 6 0t7 0"/></g>',
+ llora:'<path d="M46 49q4-5 8 0M64 49q4-5 8 0M53 62q6-7 12 0" class="tr"/>',
+ mala:'<path d="M46 48h8M64 48h8M54 60h10" class="tr"/>',
+ x:'<path d="M46 44l8 8M54 44l-8 8M64 44l8 8M72 44l-8 8M54 61h10" class="tr"/>'};
+const bill=(c,p='#c07a36',o='#8f5520')=>`<rect x="30" y="30" width="60" height="42" rx="8" fill="${p}"/><path d="M30 40v-2a8 8 0 018-8h44a8 8 0 018 8v2z" fill="${o}"/><rect x="34" y="34" width="52" height="34" rx="5" fill="none" stroke="#f7d6a4" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M92 47H80a5 5 0 000 10h12z" fill="${o}"/><circle cx="82" cy="52" r="2.6" fill="#ffcf1a"/><g transform="translate(-4 0)">${CARAS[c]}</g>`;
+const mon=(x,y,k,d=0)=>`<g class="${k}" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="5" fill="#ffcf1a" stroke="#d99e00" stroke-width="1.5"/></g>`;
+const gota=(x,y,c,d=0)=>`<path class="k-cae" style="animation-delay:${d}s" d="M${x} ${y}c3 5 4 6 4 8a4 4 0 01-8 0c0-2 1-3 4-8z" fill="${c}"/>`;
+const CARTERA=[
+ [30,'Sana, la pobre inocente',95,`<g class="k-bota"><rect x="40" y="20" width="36" height="20" rx="2" fill="#7fc98a"/><circle cx="58" cy="28" r="5" fill="#4d9a5b"/>${bill('feliz')}</g>`],
+ [60,'Nerviosa. Ha visto la letra pequeña',84,`<g class="k-tiembla"><rect x="44" y="24" width="30" height="14" rx="2" fill="#7fc98a"/>${bill('susto')}</g>${gota(26,30,'#9fd0ff')}${gota(95,26,'#9fd0ff',.7)}`],
+ [100,'Sangrando un poco',72,`<g class="k-tiembla">${bill('dolor')}<path d="M36 62l14 7M50 61l-13 9" stroke="#ffe3c2" stroke-width="5" stroke-linecap="round"/></g>${gota(42,70,'#ff5a4d')}${gota(60,70,'#ff5a4d',.5)}${gota(76,70,'#ff5a4d',1)}`],
+ [150,'Mareada. Pregunta qué día es',60,`<g class="k-balan">${bill('mareo')}</g><g class="k-orbita">${['30 0','-15 9','-15 -9'].map(p=>`<path transform="translate(${60+ +p.split(' ')[0]} ${20+ +p.split(' ')[1]*.6})" d="M0-6l2 4 4 0-3 3 1 5-4-3-4 3 1-5-3-3 4 0z" fill="#ffcf1a"/>`).join('')}</g>`],
+ [200,'Pidiendo a su madre',48,`${bill('llora')}${gota(45,52,'#9fd0ff')}${gota(65,52,'#9fd0ff',.4)}${gota(45,52,'#9fd0ff',.8)}${gota(65,52,'#9fd0ff',1.1)}<g class="k-late"><path d="M86 8h26a5 5 0 015 5v9a5 5 0 01-5 5H98l-9 7 1-7h-4a5 5 0 01-5-5v-9a5 5 0 015-5z" fill="#fff"/><text x="99" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#0b2f86">¡MA!</text></g>`],
+ [275,'Pidiendo en un semáforo',36,`<path d="M104 88V40" stroke="#5a668a" stroke-width="5"/><rect x="95" y="6" width="18" height="38" rx="5" fill="#2b3658"/><circle class="k-parpa" cx="104" cy="15" r="5" fill="#ff5a4d"/><circle cx="104" cy="25" r="5" fill="#5c5230"/><circle cx="104" cy="35" r="5" fill="#2f5238"/><g transform="translate(-14 8)">${bill('llora')}</g><g class="k-balan"><rect x="24" y="66" width="44" height="18" rx="2" fill="#e8c48e"/><text x="46" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#5a3410">1 € plis</text></g>`],
+ [350,'En la UCI, sin visitas',24,`<rect x="4" y="6" width="50" height="24" rx="4" fill="#0a1a2e" stroke="#8795bd" stroke-width="2"/><path class="k-pulso" d="M8 19h10l3-8 5 14 4-9 2 3h18" fill="none" stroke="#6dff9a" stroke-width="2"/><path d="M102 88V12h-10v8" stroke="#c9d8fa" stroke-width="3" fill="none"/><rect x="86" y="20" width="12" height="17" rx="4" fill="#9fd0ff"/>${gota(92,38,'#9fd0ff')}<g transform="translate(2 8)">${bill('mala')}</g><path d="M14 66h88v14H14z" fill="#fff"/><path d="M14 66h88v5H14z" fill="#9fc0ff"/><path d="M18 80v8M98 80v8M14 50v30" stroke="#8795bd" stroke-width="4"/>`],
+ [550,'Con el cura al lado',9,`<g transform="translate(-4 6)" opacity=".9">${bill('mala','#a58a6d','#7b6248')}</g>${[14].map(x=>`<rect x="${x-5}" y="52" width="10" height="30" rx="2" fill="#fff6dc"/><path class="k-llama" d="M${x} 34c5 7 6 9 6 12a6 6 0 01-12 0c0-3 1-5 6-12z" fill="#ffcf1a"/>`).join('')}<path d="M6 84h108" stroke="#8795bd" stroke-width="3"/><g class="k-asiente"><path d="M94 83l4-39q7-6 14 0l5 39z" fill="#10131f"/><path d="M101 42h8v5h-8z" fill="#fff"/><circle cx="105" cy="33" r="9" fill="#f0b98d"/><path d="M96 31a9 9 0 0118 0q-9-5-18 0z" fill="#d5dbe8"/><path d="M99 33h4M107 33h4M102 38h6" stroke="#2a1606" stroke-width="1.6" stroke-linecap="round"/><path d="M90 55h16v12H90z" fill="#c4231c"/><path d="M98 57v8M95 60h6" stroke="#ffcf1a" stroke-width="1.8"/></g><g class="k-flota"><ellipse cx="60" cy="16" rx="17" ry="5" fill="none" stroke="#ffcf1a" stroke-width="3.5"/></g>`],
+ [1000,'Muerta. La has matado tú',0,`<path d="M32 82V38a28 28 0 0156 0v44z" fill="#a9b5d3"/><path d="M38 82V39a22 22 0 0144 0v43z" fill="#c9d3ea"/><text x="60" y="42" text-anchor="middle" font-size="13" font-weight="900" fill="#2b3658">D.E.P.</text><text x="60" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#2b3658">0,99 €</text><text x="60" y="68" text-anchor="middle" font-size="8.5" fill="#2b3658">(más tasas)</text><path d="M8 84h104" stroke="#3f8f55" stroke-width="7" stroke-linecap="round"/><g class="k-balan"><path d="M20 82V66" stroke="#3f8f55" stroke-width="2.5"/><circle cx="20" cy="63" r="5" fill="#ff8fb3"/><circle cx="20" cy="63" r="2" fill="#ffcf1a"/></g>`],
+ [2500,'Fantasma. Se te aparece a fin de mes',0,`<g class="k-flota" opacity=".85"><path d="M28 78V42a32 30 0 0164 0v36l-9-7-8 8-8-8-7 8-8-8-8 8-8-8z" fill="#eaf1ff"/><g transform="translate(1 -2)">${CARAS.susto}</g></g><g class="k-parpa"><text x="90" y="20" font-size="12" font-weight="900" fill="#ffcf1a">uuu</text><text x="4" y="30" font-size="11" font-weight="900" fill="#ffcf1a">uu</text></g>`],
+ [5000,'Zombi. Ha vuelto a por otro crédito',0,`<g class="k-balan"><path d="M88 50h22M88 60h20" stroke="#6fa85e" stroke-width="7" stroke-linecap="round"/>${bill('x','#7fae6a','#557d47')}<path d="M44 72v12M74 72v12" stroke="#6fa85e" stroke-width="7" stroke-linecap="round"/><path d="M36 32l8 6-6 6" fill="none" stroke="#c4231c" stroke-width="2.5"/></g><path d="M6 87h108" stroke="#5a668a" stroke-width="4"/>`],
+ [20000,'Embargada. Ya vienen a por el sofá',0,`<g class="k-desliza"><path d="M20 48a8 8 0 0116 0v10h48V48a8 8 0 0116 0v26H20z" fill="#ff6b5e"/><path d="M34 34h52v24H34z" fill="#d9493d"/><path d="M26 74v7M94 74v7" stroke="#5a3410" stroke-width="5"/><g transform="translate(26 12) scale(.56)">${bill('llora')}</g></g><g transform="translate(0 5) rotate(-9 60 20)"><rect x="17" y="6" width="86" height="19" rx="3" fill="#fff" stroke="#c4231c" stroke-width="3"/><text x="60" y="20" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c4231c">EMBARGADO</text></g>`],
+ [100000,'Subastada por piezas. Puja Puri',0,`<g transform="translate(-14 12)">${bill('susto')}<path d="M61 28l-5 12 8 8-7 12 5 14" stroke="#0b2f86" stroke-width="4" fill="none"/></g><g class="k-mazo"><path d="M80 44l26 26" stroke="#8f5520" stroke-width="6" stroke-linecap="round"/><rect x="66" y="26" width="24" height="17" rx="3" transform="rotate(45 78 34)" fill="#c98a45" stroke="#8f5520" stroke-width="2"/></g>`],
+ [400000,'Extinguida. Pagarán tus nietos',0,`<path d="M4 18h112v68H4z" fill="#8a6a48"/><path d="M4 18h112v14q-28 8-56 0T4 34z" fill="#5f9a56"/><path d="M4 74q28-8 56 0t56 0v12H4z" fill="#6d5236"/><g stroke="#f4ead2" stroke-width="3.5" fill="none" stroke-linecap="round"><rect x="32" y="40" width="54" height="30" rx="7"/><path d="M50 40v30M59 40v30M68 40v30M77 40v30"/><circle cx="41" cy="51" r="3"/></g><g class="k-escoba"><path d="M96 20L84 40" stroke="#ffcf1a" stroke-width="4"/><path d="M80 38l8 5-7 8-7-4z" fill="#f4ead2"/></g>`],
+ [1e6,'Agujero negro. Se traga hasta la luz',0,`<g class="k-gira"><path d="M60 45m-40 0a40 40 0 0180 0 32 32 0 01-64 0 24 24 0 0148 0 16 16 0 01-32 0" fill="none" stroke="#ffcf1a" stroke-width="4" stroke-linecap="round"/><path d="M60 45m40 0a40 40 0 01-80 0 32 32 0 0164 0" fill="none" stroke="#7fb0ff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g><circle cx="60" cy="45" r="14" fill="#020817"/>${mon(16,18,'k-traga')}${mon(104,16,'k-traga k-t2',.6)}${mon(102,76,'k-traga k-t3',1.2)}`],
+ [Infinity,'Beatificada. Patrona de los pardillos',0,`<g class="k-gira">${Array.from({length:12},(_,i)=>`<path d="M60 45L56 2h8z" transform="rotate(${i*30} 60 45)" fill="#ffcf1a" opacity="${i%2?.35:.75}"/>`).join('')}</g><g class="k-flota">${bill('feliz','#ffd94d','#e0a800')}<ellipse cx="60" cy="21" rx="17" ry="5" fill="none" stroke="#fff" stroke-width="3.5"/></g>`]];
+const estado=t=>CARTERA.findIndex(c=>t<c[0]);
+const salud=t=>CARTERA[estado(t)].slice(1,3);
+const dibujo=t=>`<svg viewBox="0 0 120 90" aria-hidden="true">${CARTERA[estado(t)][3]}</svg>`;
+let antes=0;
+/* Se redibuja solo al cambiar de estado; cada cobro le arranca una moneda. */
+function cartera(t){
+ const c=$('#car'),e=estado(t);
+ if(c.dataset.e!==String(e)){c.dataset.e=e;c.innerHTML=dibujo(t)+'<i class="robo"></i>'}
+ if(t>antes+.005&&c.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  c.firstChild.animate([{transform:'none'},{transform:'translateX(-5px) rotate(-5deg)'},{transform:'translateX(5px) rotate(5deg)'},{transform:'none'}],{duration:380});
+  c.lastChild.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate(34px,-44px) scale(.7)'}],{duration:800,easing:'ease-out'})}
+ antes=t;
+}
 const li=L=>L.map(l=>`<li><span>${esc(l[0])}</span><span>${eur(l[1])}</span></li>`).join('');
 
 function barra(){if($('#sig')){$('#sig').textContent=bro(BOT[S.paso]);$('#atras').textContent=bro('Volver atrás (2 €)')}
  if(!$('#tot'))return;
  const t=total(),[s,v]=salud(t);
- $('#tot').textContent=eur(t);$('#sal').textContent='Tu cartera: '+s;$('#vid').style.width=v+'%';$('#lin').innerHTML=li(lineas());
+ $('#tot').textContent=eur(t);$('#sal').textContent='Tu cartera: '+s;$('#vid').style.width=v+'%';cartera(t);$('#lin').innerHTML=li(lineas());
 }
 function toast(m){$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(tToast);tToast=setTimeout(()=>$('#toast').classList.remove('on'),4200)}
 function multa(n,p,m){S.multas.push([n,p]);barra();if(m)toast(m)}
@@ -872,7 +949,7 @@ const fila=(id,on,n,d,p,sub='')=>`<button class="fila" id="${id}" aria-pressed="
 const V=[
 ()=>`<h2>Elige cuánto respeto quieres</h2><p class="intro">${ORIG[S.o]} → ${DEST[S.d][0]} (${DEST[S.d][1]}). Los horarios están pensados para que no te venga bien ninguno.${S.pax>1?` Precios por víctima: sois ${S.pax}.`:''}</p><div class="op">${TARIFAS.map((t,i)=>fila('t'+i,S.tar===i,`${t.n}, sale a las ${t.h}`,t.d,t.p?'+'+eur(t.p):'Incluida',S.tar===i?'Elegida':'')).join('')}</div>`,
 ()=>`<h2>Elige en qué quieres jugártela</h2><p class="intro">Toda nuestra flota ha pasado la inspección. La inspección era de oído.${S.pax>1?` Precios por víctima: sois ${S.pax}.`:''}</p><div class="dos flota">${AVIONES.map((a,i)=>`<button class="fila" id="v${i}" aria-pressed="${S.av===i}"><svg viewBox="0 0 320 130" aria-hidden="true">${ICONO[a.id]}</svg><h3>${a.n}</h3><p>${a.d}</p><span class="pr">+${eur(a.p)}${S.av===i?'<small>Elegido</small>':a.sub?`<small>${a.sub}</small>`:''}</span></button>`).join('')}<button class="fila" id="va380" ${S.visto.a380?'disabled':''}><svg viewBox="0 0 320 130" aria-hidden="true">${ICONO.a380}</svg><h3>Airbus A380</h3><p>Dos pisos, silencio y sitio para las piernas. Puedes intentarlo, pero claro: nos haría una aerolínea hasta medio decente.</p><span class="pr">${S.visto.a380?'Denegado':'Pedirlo'}</span></button>
- <button class="fila ancha" id="v225" ${S.visto.mriya>=MRIYA.length?'disabled':''}><svg viewBox="0 0 660 150" aria-hidden="true">${ICONO.an225}</svg><h3>Antonov An-225</h3><p>El más grande que ha existido. Nunca fue nuestro, pero iba de azul y amarillo, así que a veces colábamos a alguno de estranquis y nadie notaba la diferencia. Ya no existe. Pero tú puedes financiar su reconstrucción, y nosotros podemos guardarte el dinero.</p><span class="pr">${S.visto.mriya>=MRIYA.length?'Financiado':S.visto.mriya?`Paso ${S.visto.mriya+1} de ${MRIYA.length}`:'Financiar'}<small>${S.visto.mriya>=MRIYA.length?'El yate, no el avión':'No se puede volar en él'}</small></span></button></div>`,
+ <button class="fila ancha" id="v225" ${mecenas()?'disabled':''}><svg viewBox="0 0 660 150" aria-hidden="true">${mecenas()?ICONO.yate:ICONO.an225}</svg><h3>${mecenas()?'¡Gracias por tu patronazgo!':'Antonov An-225'}</h3><p>${mecenas()?'Aquí tienes lo que has financiado. Tiene alas (de lona), 32 ruedas (flotan) y seis motores (dos). El presidente brinda por ti. No recuerda tu nombre, pero brinda.':'El más grande que ha existido. Nunca fue nuestro, pero iba de azul y amarillo, así que a veces colábamos a alguno de estranquis y nadie notaba la diferencia. Ya no existe. Pero tú puedes financiar su reconstrucción, y nosotros podemos guardarte el dinero.'}</p><span class="pr">${mecenas()?'Financiado':S.visto.mriya?`Paso ${S.visto.mriya+1} de ${MRIYA.length}`:'Financiar'}<small>${mecenas()?'El yate, no el avión':'No se puede volar en él'}</small></span></button></div>`,
 ()=>{
  let g='';const a=A(),abre=c=>`<div class="asientos" style="grid-template-columns:${c.map(x=>x?'minmax(0,1fr)':'22px').join(' ')}">`;
  for(const f of a.filas){const pi=piso(f);if(pi&&pi.filas[0]===f)g+=`${f>1?'</div>':''}<p class="planta">${pi.t}</p>${abre(pi.cols)}`;colsDe(f).forEach(c=>{
@@ -988,7 +1065,7 @@ function final(){
  <div class="tarjeta"><div><span class="mini">Tarjeta de embarque de mentira</span><p class="ruta">${ORIG[S.o]} → ${DEST[S.d][0]}</p><dl class="datos">
  ${[['Bulto n.º 1',nom+(curso()?', bro':'')],...(S.pax>1?[['Bultos en total',grupo()]]:[]),['Fecha',`${d}/${m}/${y}`],['Salida',TARIFAS[S.tar].h+' (jaja)'],['Asiento',S.seatN],['Clase',TARIFAS[S.tar].n],['Aparato',A().n],['Puerta','La más lejana'],['Llegada','Ya veremos']].map(a=>`<div><dt>${a[0]}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl></div>
  <div class="tal"><div><b>Grupo de embarque</b><p style="font-size:44px;font-weight:900;line-height:1">Último</p></div><div class="barras" aria-hidden="true"></div><span style="font-size:13px">Parodia. No válida para volar ni para nada.</span></div></div></div></section>
- <section class="w res"><div><p>Has pagado</p><p class="gordo">${eur(t)}</p><p style="margin-top:8px;font-size:18px">Son ${veces.toLocaleString('es-ES')} veces el precio anunciado de ${eur(base)}. ${S.pax>1?`Sale a ${eur(t/S.pax)} por víctima, y las otras aún no lo saben. `:''}Tu cartera: ${salud(t)[0].replace(/^./,c=>c.toLowerCase())}.</p>
+ <section class="w res"><div><p>Has pagado</p><p class="gordo">${eur(t)}</p><div class="cartera grande">${dibujo(t)}</div><p style="margin-top:8px;font-size:18px">Son ${veces.toLocaleString('es-ES')} veces el precio anunciado de ${eur(base)}. ${S.pax>1?`Sale a ${eur(t/S.pax)} por víctima, y las otras aún no lo saben. `:''}Tu cartera: ${salud(t)[0].replace(/^./,c=>c.toLowerCase())}.</p>
  <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol>${consecuencias().map(c=>`<li>${c}</li>`).join('')}</ol>${S.visto.millon?`<h2 style="margin:32px 0 14px">Tu primer millón (el nuestro, en realidad)</h2>${chequeHTML(t)}`:''}${S.cert?`<h2 style="margin:32px 0 14px">Para enmarcar (ya lo has pagado)</h2>${certHTML()}`:''}</div>
  <div><h2>El recibo de la vergüenza</h2><ul class="recibo">${li(lineas())}<li><b>Total</b><span><b>${eur(t)}</b></span></li></ul>
  <div class="acc"><button class="btn am" id="otra">Arruinarme otra vez</button><button class="btn" id="ree">Pedir reembolso</button><button class="btn" id="cop">Copiar resumen</button><button class="btn" id="fan">Tocar la fanfarria</button></div><p class="mini" style="margin-top:10px">La fanfarria es gratis. Se nos ha pasado cobrarla.</p></div></section>`;
@@ -1013,7 +1090,7 @@ function render(){
  if(p<0)return inicio();
  if(p>7)return final();
  $('#app').innerHTML=`<main class="w cuerpo"><div><div id="paso"></div><div class="pie"><button class="triste" id="atras">${bro('Volver atrás (2 €)')}</button><button class="btn am" id="sig">${bro(BOT[p])}</button></div></div>
- <aside aria-label="Total"><div class="lin"><div class="total" id="tot"></div><span id="sal" style="font-size:14px"></span></div><div class="vida"><i id="vid"></i></div><details id="det"${innerWidth>900?' open':''}><summary>De qué te estamos cobrando</summary><ul id="lin"></ul></details></aside></main>`;
+ <aside aria-label="Total"><div class="lin"><div class="total" id="tot"></div><div class="cartera" id="car"></div><span id="sal"></span><div class="vida"><i id="vid"></i></div></div><details id="det"${innerWidth>900?' open':''}><summary>De qué te estamos cobrando</summary><ul id="lin"></ul></details></aside></main>`;
  $('#sig').onclick=siguiente;
  $('#atras').onclick=()=>{S.multas.push(['Tasa de arrepentimiento',2]);ir(p-1);toast('Arrepentirse cuesta 2 €. Con tu historial, te saldría a cuenta un bono.')};
  pintar();
