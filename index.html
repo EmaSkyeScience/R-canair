@@ -72,6 +72,7 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 .as.caro{background:var(--am)}.as.wc{background:#a9b6d6}
 .as.oc{background:#3c5aa6;color:#fff}.as.oc:hover{background:var(--cielo)}.as.presi{outline:3px solid var(--am);outline-offset:1px}.as.man{outline:2px dashed var(--am);outline-offset:1px}
 .promo{background:var(--am);border-radius:10px;padding:18px;display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:24px}.promo .btn{flex:none}
+.ludo{background:var(--rojo);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px}
 .rod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--azul);padding:14px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--am2)}
 .rod span{background:linear-gradient(#b9c8ea,#fff 30% 70%,#b9c8ea);border-radius:6px;height:96px;display:grid;place-items:center;font-weight:900;font-size:clamp(17px,5vw,25px);overflow:hidden}.rod .gira{color:var(--cielo)}
 .btn:disabled{opacity:.55;cursor:wait}
@@ -270,6 +271,7 @@ const esManolo=id=>A().ocup[id]?.startsWith('Manolo');
 const todos=()=>A().filas.flatMap(f=>colsDe(f).filter(c=>c).map(c=>f+c));
 /* Asientos que pueden tocar por azar: los buenos, nunca. */
 const sorteables=()=>todos().filter(id=>!ocupado(id)&&!piso(parte(id)[0])?.noAzar);
+const juntoAlPresi=()=>A().id==='concorde'&&S.seat==='1C';
 const enHumo=()=>A().id==='zepelin'&&parseInt(S.seat)===6;
 const extrasDe=(a=A())=>EXTRAS.filter(e=>e.solo?e.solo.includes(a.id)&&(!e.si||e.si()):!(e.no||[]).includes(a.id)&&!(e.grande&&a.peq));
 const extrasBase=a=>new Set(extrasDe(a).filter(e=>e.on).map(e=>e.id));
@@ -323,6 +325,7 @@ const AVIONES=[
   fin:x=>['El vuelo dura once segundos. Es el más puntual de nuestra historia.',x('red')?'La red existe. Está veinte metros más a la izquierda.':'No compraste la red. En destino ya hay un hueco con tu silueta.'],dest:()=>'la granja de enfrente, por el tejado'}];
 AVIONES.push({id:'concorde',n:'Concorde',p:9999.99,sub:'y tú pones la gasolina',d:'Nadie sabe cómo lo hemos conseguido. Solo consta que hay un tal Kevin y «el Yonis» implicados. Los logotipos de la antigua aerolínea ya casi ni se ven, después de tacharlos por encima. Ehh... Espera, ¿antigua aerolínea? ¿Qué aerolínea? Sin mantenimiento desde que lo jubilaron y sin nadie que sepa pilotarlo. Buena suerte.',r:'Si alguien pregunta, el avión ya estaba aquí cuando llegamos.',
   lineas:[['Queroseno del Concorde, a tu cargo',68499.99],['Mantenimiento que nadie ha hecho desde 2003',186999.99],['Gracias a Kevin y a «el Yonis», en efectivo y sin recibo',19999.99]],
+  esp:{'1C':['reposapiés del presi',3999.99]},
   precios:[999.99,3999.99,2499.99,1499.99,1799.99],azar:666.66,cuerda:499.99,
   cols:['A','B','','C','D'],filas:[1,2,3,4,5,6,7,8,9,10],ult:10,ultN:'pegado a los motores',ultT:'Pegado a los motores. ¿Qué? ¡QUE PEGADO A LOS MOTORES!',malo:'10B',
   ocup:{'1A':'Un multimillonario que creía que esto era un museo','1D':'El presidente de Rácanair, con los pies en el asiento de al lado','10D':'Kevin, que «pasaba por aquí»'},tipos:{'1D':'presi','1A':'rico','10D':'kevin'},
@@ -330,7 +333,7 @@ AVIONES.push({id:'concorde',n:'Concorde',p:9999.99,sub:'y tú pones la gasolina'
   adiosFin:{'1A':'El multimillonario ha dejado una reseña: «Museo muy realista. Olía a miedo».','10D':'Kevin se ha bajado antes de despegar. Es la señal más clara que vas a recibir.'},
   raros:raros({id:'MORRO',p:299.99},{id:'PIE',p:199.99},{id:'WC',p:399.99}),
   plano:'Va casi vacío: hay que ser muy rico y muy tonto a la vez, y esa combinación suele tener avión propio. En el 1D va el presi, gratis; puedes pujar contra él, claro que puedes. Amarillo: ventanilla (2.499,99 €) o fila 1 (3.999,99 €). Blanco: 1.799,99 €. Gris: pegado a los motores, 999,99 €. Los sitios indignos también son de lujo. Azul: ocupado; tócalo y puja.',
-  fin:x=>['El presi viaja en el 1D. Es el único con paracaídas. Dice que es «por protocolo».',x('simulador')?'«El Yonis» ha hecho dos horas de simulador. En el móvil, y con anuncios. Pilota él.':'Nadie a bordo sabe pilotarlo. Se sortea. Te toca.',
+  fin:x=>['El presi viaja en el 1D. Es el único con paracaídas. Dice que es «por protocolo».',...(juntoAlPresi()?['Haces de reposapiés del presi todo el vuelo. Te deja dos suelas marcadas en la camisa y te felicita por lo mullido que eres.']:[]),x('simulador')?'«El Yonis» ha hecho dos horas de simulador. En el móvil, y con anuncios. Pilota él.':'Nadie a bordo sabe pilotarlo. Se sortea. Te toca.',
    x('ruedas')?'Alguien miró las ruedas. Había tres. Te lo cuentan ya en el aire.':'Nadie lo ha revisado desde 2003. En la guantera aparece un bocadillo de entonces, en mejor estado que el avión.',
    x('morro')?'El morro baja, sube y vuelve a bajar. Has pagado por eso. Aplaudes tú solo.':'No pagaste el morro abatible. Se ve el cielo y nada más, que tranquiliza menos de lo que parece.',
    x('boom')?'Pediste perdón por adelantado a 4 millones de vecinos. Dos lo han aceptado.':'El estallido sónico rompe 1.200 ventanas. Van a tu nombre.',
@@ -423,7 +426,7 @@ const OFERTAS=[
  {id:'cena',a:'Restaurante Trampa',n:'Cena romántica para dos',p:59.99,d:'Si viajas sin pareja, el camarero se sienta contigo y te cobra por horas.',c:'En la cena romántica, el camarero te dice que no eres tú, que es él. Y luego que sí, que eres tú.'},
  {id:'cambio',a:'Cambios Mordisco',n:'Cambio de 100 € por 61 €',p:39,d:'En la misma moneda. No preguntes, que hay cola.',c:'Llevas 61 € en el bolsillo que ayer eran 100. Lo llamas «experiencia».'},
  {id:'prestamo',a:'Usura Exprés',n:'Préstamo para pagar todo esto',p:89.9,d:()=>`Te dejamos ${eur(resto())} y nos devuelves ${eur(resto()+interes())}. Mañana. Cuanto más gastes, más te queremos: los intereses son el 60 % de todo lo que lleves, y crecen solos.`,c:()=>`Los de Usura Exprés te esperan en llegadas con un cartel con tu nombre y una cifra: ${eur(resto()+interes())}. Han traído a un amigo grande.`},
- {id:'abogado',a:'Primo y Asociados',n:'Abogado para demandarnos',p:89.99,d:'Es nuestro primo. Va a defenderte con el mismo cariño con el que te tratamos.',c:'Tu abogado nos demanda, pierde y nos invita a comer con tus honorarios.'},
+ {id:'abogado',a:'Primo y Asociados',n:'Abogado para demandarnos',p:89.99,d:'Es nuestro primo. Va a defenderte con el mismo cariño con el que te tratamos. Si pierde, las costas son tuyas. Va a perder.',c:'Tu abogado pierde el juicio en cuatro minutos. Tres eran el descanso. Luego nos invita a comer con tus honorarios.'},
  {id:'decesos',a:'Funeraria Hasta Luego',n:'Plan de decesos 2x1',p:24.99,d:'Trae a quien quieras. Muy recomendable si no has cogido el aterrizaje.',c:'La funeraria te llama cada media hora para preguntar si «ya».'},
  {id:'casa',a:'Alarmas El Butrón',n:'Vigilancia de tu casa vacía',p:19.99,d:'Avisamos a unos conocidos de que no estás. Ellos se pasan y echan un ojo. A la tele.',c:'Tu casa ha estado muy vigilada. Ya no queda nada que vigilar.'},
  {id:'curso',a:'Academia Lambo',n:'Curso «Hazte rico volando barato»',p:29.99,d:'Lo imparte alguien que vive con sus padres. Primera lección: vender cursos.',c:'Terminas el curso. Ahora vendes el curso.'},
@@ -464,7 +467,7 @@ function lineas(sinPrestamo=false){
  const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
  if(p>=0&&T.p)L.push([`Tarifa ${T.n}${por}`,T.p*n]);
  if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]));
- if(S.seat){L.push([`Asiento: ${S.seatN}`,S.seatP]);if(n>1){
+ if(S.seat){L.push([`Asiento: ${S.seatN}`,S.seatP]);if(juntoAlPresi())L.push(['Tintorería: suelas del presi en tu ropa',249.99]);if(n>1){
   const libres=sorteables().filter(x=>x!==S.seat).length,dentro=Math.min(n-1,libres),fuera=n-1-dentro;
   if(dentro)L.push([dentro>1?`Asiento al azar para otras ${dentro} víctimas`:'Asiento al azar para otra víctima',pAzar()*dentro]);
   if(fuera)L.push([fuera>1?`${fuera} víctimas que no caben, a remolque con una cuerda`:'Víctima que no cabe, a remolque con una cuerda',(A().cuerda||3.99)*fuera]);
@@ -529,7 +532,7 @@ function siguiente(){
   if(!S.visto.puja){S.visto.puja=1;return subasta(0,sig)}}
  if(p===7){
   if(!$('#acepto').checked){toast('Tienes que aceptar las condiciones que no has leído. Nosotros tampoco las hemos leído.');$('#acepto').focus();return}
-  return dialogo('Última oportunidad de tener dignidad',`<p>Vas a pagar <b>${eur(total())}</b> por un vuelo de 0,99 €. ¿Quieres que te enviemos la tarjeta de embarque o prefieres adivinarla?</p>`,'Enviármela (20 €)','La imprimo yo, que para eso tengo un padre con impresora (55 €)',()=>{multa('Tarjeta de embarque digital',20);ir(8)},()=>{multa('Tarjeta impresa en el papel equivocado',55);ir(8)});
+  return dialogo('Última oportunidad de tener dignidad',`<p>Vas a pagar <b>${eur(total())}</b> por un vuelo de 0,99 €. ¿Quieres que te enviemos la tarjeta de embarque o prefieres adivinarla?</p>`,'Enviármela (20 €)','La imprimo yo, que para eso tengo un padre con impresora (55 €)',()=>{multa('Tarjeta de embarque digital',20);cierre()},()=>{multa('Tarjeta impresa en el papel equivocado',55);cierre()});
  }
  sig();
 }
@@ -554,14 +557,17 @@ function sorteo(){
  const a=A(),x=Math.random(),k=al(Object.keys(COMP));
  if(x<.2){const q=al(a.raros),c=CORTO[q.id];return {c:[c,c,c],m:`¡Tres iguales! El premio gordo: ${q.n.toLowerCase()}. Enhorabuena, supongo.`,ok:()=>elegir(q.id,q.n,q.p),b:`Aceptar el premio (+${eur(q.p)})`}}
  const oc=todos().filter(ocupado).map(id=>({id,n:a.ocup[id]}));
- if(x<.35&&oc.length){const g=al(oc),[f,l]=parte(g.id);return {c:[f,l,'Ocupado'],m:`El ${g.id} ya lo tiene ${g.n}. La tirada no vale. El cobro sí.`}}
+ if(x<.35&&oc.length){const g=al(oc),[f,l]=parte(g.id);
+  if(claseDe(g.id)==='presi')return {c:[f,l,'¡PRESI!'],m:'¡Te ha tocado el 1D, el asiento del presi! Nadie tiene tanta suerte sin mala intención. El asiento no te lo damos. La tasa por osadía, sí: 1.499,99 €.',fx:()=>{S.visto.suerte=1;multa('Osadía de tener demasiada suerte',1499.99)}};
+  return {c:[f,l,'Ocupado'],m:`El ${g.id} ya lo tiene ${g.n}. La tirada no vale. El cobro sí.`}}
  const lib=sorteables().filter(i=>!S.echados[i]),mal=lib.filter(i=>parte(i)[0]===a.ult),ids=x<.75&&mal.length?mal:lib;
  const id=al(ids),[f,l]=parte(id);
  return {c:[f,l,k],m:`Te toca el ${id}, junto a ${COMP[k]}.${f===a.ult?' '+a.ultT:''}`,ok:()=>elegir(id,`${id} (de tragaperras)`,pAzar(),COMP[k]),b:`Quedármelo (+${eur(pAzar())})`};
 }
 function tragaperras(){
  const d=$('#dlg');let res=null,gira=false;
- d.innerHTML=`<div class="t"><h2 id="dt">La Desplumadora</h2></div><div class="b"><div class="rod" aria-hidden="true"><span>7</span><span>7</span><span>0,99</span></div><p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button></div>`;
+ d.innerHTML=`<div class="t"><h2 id="dt">La Desplumadora</h2></div><div class="b"><div class="rod" aria-hidden="true"><span>7</span><span>7</span><span>0,99</span></div><p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status" hidden></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button></div>`;
+ $('#lu').textContent=ludo();$('#lu').hidden=!ludo();
  const R=[...d.querySelectorAll('.rod span')],bot=()=>$('#tirar').textContent=`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`;bot();
  const azarRod=[()=>al(GRANDE),()=>al([...'ABCDEF']),()=>al(Object.keys(COMP))];
  const cierra=f=>{if(gira)return;d.close();f?.()};
@@ -571,7 +577,7 @@ function tragaperras(){
   const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
   const paso=()=>{t++;R.forEach((e,i)=>{const fin=calma||t>=10+i*7;e.textContent=fin?res.c[i]:azarRod[i]();e.classList.toggle('gira',!fin)});
    if(!calma&&t<24)return setTimeout(paso,70);
-   gira=false;$('#tirar').disabled=$('#sale').disabled=false;$('#sm').textContent=res.m;bot();
+   gira=false;$('#tirar').disabled=$('#sale').disabled=false;$('#sm').textContent=res.m;res.fx?.();$('#lu').textContent=ludo();$('#lu').hidden=!ludo();bot();
    if(res.ok){$('#queda').hidden=false;$('#queda').textContent=res.b}
    $('#tirar').focus()};
   paso()};
@@ -582,6 +588,14 @@ function tragaperras(){
 }
 
 /* Contra el presidente no se gana. Nunca. */
+const LUDO=[
+ [5,'Cinco tiradas. Aún puedes decir que era curiosidad.'],
+ [8,'Ocho tiradas. Esto ya no es buscar asiento, esto es ludopatía con cinturón.'],
+ [12,'Doce tiradas. La máquina te ha puesto nombre. Tu familia también, pero otro.'],
+ [16,'Dieciséis tiradas. Hay jubilados en el bar de tu barrio diciendo que lo tuyo es un problema.'],
+ [20,'Veinte tiradas. Hemos llamado a la dirección para que te vean. Han traído palomitas.'],
+ [30,'Treinta tiradas. El asiento más caro costaba menos. Lo sabes. Y vas a tirar otra vez.']];
+const ludo=()=>LUDO.filter(l=>S.tiros>=l[0]).pop()?.[1]||'';
 const PRESI=[
  [5199.99,()=>'Baja las gafas de sol, te mira y pregunta quién ha dejado subir a un cliente.'],
  [9999.99,()=>`Sube la puja sin sacar la cartera. ${S.visto.mriya?'Paga con lo que diste para el An-225.':'Paga con lo que te vamos a cobrar por la maleta.'}`],
@@ -598,6 +612,14 @@ const PURI=[
  [9.99,'Hemos vendido tu sitio dos veces. La otra dueña es Puri, 74 años, que va a ver a su nieto recién nacido. Que gane quien más pague.'],
  [24.99,'Puri sube la puja. Ha sacado el monedero de las monedas pequeñas y te está mirando.'],
  [49.99,'Puri está llorando, pero sigue pujando. Lo del nieto era verdad: nos ha enseñado fotos.']];
+/* Si contrataste al abogado, hay juicio antes de la tarjeta de embarque. Se pierde siempre. */
+function cierre(){
+ if(!S.ofertas.has('abogado')||S.visto.juicio)return ir(8);
+ S.visto.juicio=1;const costas=()=>multa('Costas del juicio que ha perdido tu abogado',899.99);
+ dialogo('Rácanair contra ti: has perdido','<p>Tu abogado ha abierto el alegato con «mi cliente es culpable». Demandabas tú. El juez es cuñado de los dos y ha llegado con la sentencia escrita.</p>','Pagar las costas (899,99 €)','Recurrir, que esto es un escándalo (+599,99 €)',()=>{costas();ir(8);toast('Costas pagadas. Tu abogado lo considera «una victoria moral». La minuta no es moral.')},()=>{
+  costas();multa('Recurso, también perdido',599.99);
+  dialogo('Recurso rechazado','<p>Tu abogado se ha equivocado de sala y ha ganado el divorcio de otra persona. Enhorabuena a ella. Tú debes las costas y el recurso.</p>','Aceptar mi derrota','Pedir otro abogado',()=>ir(8),()=>{ir(8);toast('El otro abogado también es nuestro primo. Son muchos hermanos.')})});
+}
 function subasta(n,sig){
  const [p,txt]=PURI[n];
  dialogo('Tu sitio sale a subasta',`<p>En juego: <b>${esc(S.seatN)}</b>.</p><p>${txt}</p>`,n<2?`Pujar ${eur(p)} contra la anciana`:`Hundir a Puri por ${eur(p)}`,'Cederle el sitio, que aún me queda algo dentro',
@@ -619,22 +641,26 @@ function veredicto(){
  if(S.puri)v.push('Has dejado en tierra a una abuela por un asiento en Rácanair. Ni siquiera era un buen asiento.');
  if(S.puri===0)v.push('Cediste tu sitio a una abuela y te cobramos por ello. Los buenos no ganan: vuelan en un cubo.');
  const ne=Object.keys(S.echados).length;if(ne)v.push(ne>1?`Has desahuciado ${ne} asientos en un solo vuelo. Los bancos ya preguntan por ti.`:'Has ganado un asiento a golpe de tarjeta. En algo tenías que ganar, claro.');
- if(S.tiros>2)v.push(`${S.tiros} tiradas y ${eur(S.gastado)} en una tragaperras para sentarte. Hay teléfonos de ayuda. El nuestro no es uno.`);
+ if(S.tiros>=8)v.unshift(`${S.tiros} tiradas y ${eur(S.gastado)} en la tragaperras. Eso se llama ludopatía. Te lo dice una aerolínea que vive de ti, imagínate cómo estás.`);
+ else if(S.tiros>2)v.push(`${S.tiros} tiradas y ${eur(S.gastado)} en una tragaperras para sentarte. Hay teléfonos de ayuda. El nuestro no es uno.`);
  if(RAROS.some(r=>r.id===S.seat))v.push(`Tu dignidad estaba a la venta y salió por ${eur(S.seatP)}. Hemos pagado más por un cruasán.`);
  if(!S.extras.has('aterrizar'))v.push('Ahorraste 39,99 € en aterrizar. Tus herederos agradecerán el detalle, si es que queda algo.');
  if(S.ex>5)v.push(`${S.ex} ex y ninguno ha venido a despedirte. Hemos preguntado.`);
  if(S.lento)v.push('Te multamos por leer despacio, y aun así no entendiste dónde te metías.');
  v.push(t>350?`Por ${eur(t)} ibas en una aerolínea con dignidad. Pero claro, ponía 0,99 €.`:'Has intentado gastar poco y aun así te hemos desplumado. Es casi tierno.');
+ if(S.visto.suerte)v.unshift('Ganaste el asiento del presi en la tragaperras y te multamos por ello. La única vez que tienes suerte en la vida, y sale a pagar.');
  if(S.visto.presi)v.unshift('Intentaste ganarle una subasta al dueño de la subasta. Lo tuyo es optimismo o golpe en la cabeza.');
+ if(S.visto.juicio)v.unshift('Contrataste para demandarnos a un abogado que se apellida como nosotros. Ni el juez se lo creía.');
  if(S.visto.mriya)v.unshift('Diste dinero para reconstruir un An-225. El presidente te manda recuerdos desde cubierta.');
  if(S.ofertas.size===OFERTAS.length)v.unshift('Compraste el Pack Pardillo entero. El nombre no era irónico.');
- return v.slice(0,4);
+ return v.slice(0,5);
 }
 function azar(){
  const id=A().malo;elegir(id,`${id}, al azar (casualmente el peor)`,pAzar());
  toast(`No has elegido, como con todo en tu vida. Te toca el ${id}, casualmente el peor. Ha sido aleatorio.`);
 }
 function elegir(id,n,p,comp=''){S.comp=comp;S.seat=id;S.seatN=n;S.seatP=p;const humo=enHumo()&&!S.extras.has('aire');if(humo)S.extras.add('aire');else if(!enHumo())S.extras.delete('aire');pintar();
+ if(juntoAlPresi())toast('El presi te pone las piernas encima sin mirarte. Traía los zapatos llenos de barro. 249,99 € de tintorería, a tu cargo.');
  if(humo)toast('Compartimento de fumadores. Te hemos añadido el aire, 29,99 €. Puedes quitarlo en Extras y averiguar qué pasa.')}
 
 /* ---------- pantallas ---------- */
