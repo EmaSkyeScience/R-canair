@@ -73,8 +73,19 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 .as.oc{background:#3c5aa6;color:#fff}.as.oc:hover{background:var(--cielo)}.as.presi{outline:3px solid var(--am);outline-offset:1px}.as.man{outline:2px dashed var(--am);outline-offset:1px}
 .promo{background:var(--am);border-radius:10px;padding:18px;display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:24px}.promo .btn{flex:none}
 .ludo{background:var(--rojo);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px}
-.rod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--azul);padding:14px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--am2)}
-.rod span{background:linear-gradient(#b9c8ea,#fff 30% 70%,#b9c8ea);border-radius:6px;height:96px;display:grid;place-items:center;font-weight:900;font-size:clamp(17px,5vw,25px);overflow:hidden}.rod .gira{color:var(--cielo)}
+.maq{width:min(480px,calc(100vw - 32px));position:relative;overflow:hidden;display:grid;gap:12px;padding:14px 18px 14px;color:#fff;background:radial-gradient(circle at 50% 28%,#2f6fe0,#0b2f86 55%,#071d57);border:5px solid var(--am);border-radius:12px;text-align:center}
+.maq h2{font-size:clamp(27px,8vw,40px);font-style:italic;color:var(--am);text-shadow:0 3px 0 #b3261e,0 6px 14px #071d57;line-height:1.05}.lema{font-size:14px;margin-top:-8px}
+.maq .btn:not(.am){background:#fff;color:var(--azul)}.maq .btn.am{box-shadow:0 5px 0 #b98700}.maq .btn.am:active{transform:translateY(4px);box-shadow:0 1px 0 #b98700}.maq .triste{color:#d5e0fb;text-align:center}.maq #sm{min-height:3em}
+.luces{display:flex;justify-content:space-between}.luces i{width:11px;height:11px;border-radius:50%;background:var(--am);box-shadow:0 0 9px var(--am);animation:luz 1.5s infinite}.luces i:nth-child(3n+2){animation-delay:.5s;background:#fff}.luces i:nth-child(3n){animation-delay:1s;background:#ff6b5e}.va .luces i{animation-duration:.75s}
+@keyframes luz{0%,40%{opacity:1}60%,90%{opacity:.25}}
+.mueble{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center}
+.palanca{height:112px;background:none;border:0;padding:0;position:relative}.palanca::before{content:"";position:absolute;left:4px;right:4px;bottom:12px;height:30px;border-radius:6px;background:linear-gradient(90deg,#8fa3cf,#fff,#8fa3cf)}.palanca i{position:absolute;left:14px;bottom:26px;width:7px;height:78px;border-radius:4px;background:linear-gradient(90deg,#8fa3cf,#fff);transform-origin:bottom;transition:transform .3s}.palanca i::before{content:"";position:absolute;left:-9px;top:-8px;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a90,#c81e1e 60%)}.va .palanca i{transform:scaleY(.25)}
+.led{display:grid;grid-template-columns:repeat(3,1fr);background:#1a0508;border-radius:8px;padding:8px;box-shadow:inset 0 0 0 2px #47121a}.led small{display:block;font-size:12px;color:#ffb3ab}.led b{color:#ff6b5e;font-size:19px;font-variant-numeric:tabular-nums}
+.cinta em{display:grid;place-items:center;height:96px;font-style:normal}.rod svg{width:54px;height:54px}.pleno .rod{animation:oro .8s 4}@keyframes oro{50%{box-shadow:inset 0 0 0 4px #fff,0 0 34px var(--am)}}
+.monedas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.monedas i{position:absolute;width:26px;opacity:0}.monedas .cae{top:-30px;animation:cae 1.7s ease-in}.monedas .sube{bottom:90px;animation:sube 1s ease-out}@keyframes cae{0%{opacity:1}90%{opacity:1}to{opacity:0;transform:translateY(660px) rotate(400deg)}}@keyframes sube{0%{opacity:1}to{opacity:0;transform:translateY(-300px) scale(.5)}}
+.cert{display:grid;justify-items:center;gap:6px;text-align:center;background:#fffbe9;border:3px double var(--azul);outline:7px solid var(--am2);outline-offset:0;margin:7px;padding:18px 14px}.cert b{font-size:24px;border-bottom:2px solid var(--azul);padding-inline:14px}.cert strong{font-size:27px;font-weight:900;font-style:italic;color:var(--azul);line-height:1.1}.cert small{font-size:14px}
+.rod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#071d57;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--am2)}
+.rod span{background:linear-gradient(#b9c8ea,#fff 30% 70%,#b9c8ea);border-radius:6px;height:96px;display:grid;align-items:start;justify-items:stretch;font-weight:900;font-size:clamp(15px,4.6vw,24px);overflow:hidden;color:var(--tinta);box-shadow:inset 0 12px 14px -8px #071d5799,inset 0 -12px 14px -8px #071d5799}.rod span:not(:has(.cinta)){place-items:center}
 .btn:disabled{opacity:.55;cursor:wait}
 .as[aria-pressed=true]{background:var(--rojo);color:#fff}
 .pas{color:#fff;font-size:13px;display:grid;place-items:center}
@@ -151,7 +162,7 @@ footer{background:var(--noche);color:#d5def6;font-size:14px;padding-block:24px}
  .verdades{gap:22px}.tarjeta .tal{border-left:0;border-top:4px dashed var(--azul)}
  .datos{grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -485,7 +496,7 @@ const PAISES=['Afganistán','Alemania','Bélgica','Brasil','Canadá','Dinamarca'
 const SIN=PAISES[13];
 
 const fecha=()=>{const d=new Date();d.setDate(d.getDate()+30);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),fact:{},multas:[],echados:{},tiros:0,gastado:0,comp:'',visto:{},lento:0});
+const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),fact:{},multas:[],echados:{},tiros:0,gastado:0,cert:0,comp:'',visto:{},lento:0});
 let S=nuevo(),seg=60,tToast;
 
 const letras=()=>[...S.nombre.replace(/\s/g,'')];
@@ -616,30 +627,61 @@ function sorteo(){
  const id=al(ids),[f,l]=parte(id);
  return {c:[f,l,k],m:`Te toca el ${id}, junto a ${COMP[k]}.${f===a.ult?' '+a.ultT:''}`,ok:()=>elegir(id,`${id} (de tragaperras)`,pAzar(),COMP[k]),b:`Quedármelo (+${eur(pAzar())})`};
 }
+const SIMB=[
+ '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#ffcf1a" stroke="#d99e00" stroke-width="3"/><text x="20" y="28" text-anchor="middle" font-size="22" font-weight="900" fill="#0b2f86">€</text></svg>',
+ '<svg viewBox="0 0 40 40"><text x="20" y="34" text-anchor="middle" font-size="38" font-weight="900" font-style="italic" fill="#c81e1e">7</text></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M13 27C14 15 20 8 30 5M27 25C28 16 28 10 30 5" stroke="#2c7a3f" stroke-width="3" fill="none"/><circle cx="12" cy="29" r="8" fill="#c81e1e"/><circle cx="27" cy="29" r="8" fill="#e23b3b"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M3 23l8-2 9 1-8-13h5l13 13 6 1c3 1 3 4 0 4H11z" fill="#0b2f86"/><path d="M4 14l5 0 5 8-6 1z" fill="#ffcf1a"/></svg>',
+ '<svg viewBox="0 0 40 40"><rect x="5" y="13" width="30" height="21" rx="4" fill="#e0a800"/><path d="M14 13V7h12v6" stroke="#071d57" stroke-width="3" fill="none"/><path d="M13 13v21M27 13v21" stroke="#071d57" stroke-width="3"/></svg>'];
 function tragaperras(){
  const d=$('#dlg');let res=null,gira=false;
- d.innerHTML=`<div class="t"><h2 id="dt">La Desplumadora</h2></div><div class="b"><div class="rod" aria-hidden="true"><span>7</span><span>7</span><span>0,99</span></div><p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status" hidden></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button></div>`;
- $('#lu').textContent=ludo();$('#lu').hidden=!ludo();
- const R=[...d.querySelectorAll('.rod span')],bot=()=>$('#tirar').textContent=`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`;bot();
+ d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado. Pasa, que no miramos.':'Premio garantizado para la casa'}</p>
+ <div class="mueble"><div class="rod" aria-hidden="true"><span>${SIMB[1]}</span><span>${SIMB[1]}</span><span>0,99</span></div><button class="palanca" id="pal" tabindex="-1" aria-hidden="true"><i></i></button></div>
+ <div class="led" aria-hidden="true"><div><small>Tiradas</small><b id="lt"></b></div><div><small>Perdido</small><b id="lg"></b></div><div><small>Premio</small><b>JA JA</b></div></div>
+ <p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status" hidden></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="monedas" aria-hidden="true"></div></div>`;
+ const M=d.querySelector('.maq'),R=[...d.querySelectorAll('.rod span')],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const bot=()=>{$('#tirar').textContent=`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`;$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);$('#lu').textContent=ludo();$('#lu').hidden=!ludo()};bot();
  const azarRod=[()=>al(GRANDE),()=>al([...'ABCDEF']),()=>al(Object.keys(COMP))];
- const cierra=f=>{if(gira)return;d.close();f?.()};
- $('#tirar').onclick=()=>{
-  if(gira)return;gira=true;S.gastado+=precioTiro();S.tiros++;barra();
+ const lluvia=(n,c)=>{if(calma)return;const m=d.querySelector('.monedas');m.innerHTML=Array.from({length:n},()=>`<i class="${c}" style="left:${Math.random()*94}%;animation-delay:${(Math.random()*.7).toFixed(2)}s">${SIMB[0]}</i>`).join('')};
+ const cierra=f=>{if(gira)return;d.close();if(debeCert())certificado(f);else f?.()};
+ const fin=()=>{
+  gira=false;M.classList.remove('va');R.forEach((e,i)=>{e.textContent=res.c[i];e.classList.add('para')});
+  $('#tirar').disabled=$('#sale').disabled=false;$('#sm').textContent=res.m;res.fx?.();bot();
+  const gordo=res.c[0]===res.c[1]&&res.c[1]===res.c[2];M.classList.toggle('pleno',gordo);if(gordo)lluvia(26,'cae');
+  if(res.ok){$('#queda').hidden=false;$('#queda').textContent=res.b}
+  $('#tirar').focus()};
+ const tira=()=>{
+  if(gira)return;
+  if(debeCert()){d.close();return certificado()}
+  gira=true;S.gastado+=precioTiro();S.tiros++;barra();$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);
   res=sorteo();$('#queda').hidden=true;$('#tirar').disabled=$('#sale').disabled=true;$('#sm').textContent='Girando. Como tu vida, pero con luces.';
-  const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
-  const paso=()=>{t++;R.forEach((e,i)=>{const fin=calma||t>=10+i*7;e.textContent=fin?res.c[i]:azarRod[i]();e.classList.toggle('gira',!fin)});
-   if(!calma&&t<24)return setTimeout(paso,70);
-   gira=false;$('#tirar').disabled=$('#sale').disabled=false;$('#sm').textContent=res.m;res.fx?.();$('#lu').textContent=ludo();$('#lu').hidden=!ludo();bot();
-   if(res.ok){$('#queda').hidden=false;$('#queda').textContent=res.b}
-   $('#tirar').focus()};
-  paso()};
- $('#queda').onclick=()=>cierra(()=>{res.ok();toast('Asiento adjudicado. La casa siempre gana, y tú siempre vuelves.')});
+  if(calma)return fin();
+  M.classList.remove('pleno');M.classList.add('va');lluvia(7,'sube');
+  R.forEach((e,i)=>{
+   const n=16+i*9,cosas=[e.innerHTML,...Array.from({length:n},(_,k)=>k%2?SIMB[Math.floor(Math.random()*SIMB.length)]:azarRod[i]()),esc(String(res.c[i]))];
+   e.classList.remove('para');e.innerHTML=`<div class="cinta">${cosas.reverse().map(c=>`<em>${c}</em>`).join('')}</div>`;
+   const c=e.firstChild,h=e.clientHeight,y=h*(n+1);
+   const a=c.animate([{transform:`translateY(${-y}px)`},{transform:`translateY(${h*.12}px)`,offset:.93},{transform:'translateY(0)'}],{duration:1100+i*550,easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
+   if(i===2)a.onfinish=()=>d.open&&c.isConnected&&fin()})};
+ $('#tirar').onclick=$('#pal').onclick=tira;
+ $('#queda').onclick=()=>{const g=res;cierra(()=>{g.ok();toast('Asiento adjudicado. La casa siempre gana, y tú siempre vuelves.')})};
  $('#sale').onclick=()=>cierra(()=>S.tiros&&toast(`Te vas con ${eur(S.gastado)} menos y las mismas ganas de volver.`));
  d.oncancel=e=>{e.preventDefault();$('#sale').click()};
- d.showModal();
+ d.showModal();$('#tirar').focus();
 }
 
 /* Contra el presidente no se gana. Nunca. */
+const NIVEL=[[10,'Ludópata titulado','',59.99],[25,'Ludópata cum laude',' cum laude',149.99]];
+const debeCert=()=>NIVEL[S.cert]&&S.tiros>=NIVEL[S.cert][0];
+const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudación, certifica que</small><b>${esc(S.nombre.trim()||'Quien firma')}</b><small>ha perdido ${eur(S.gastado)} en ${S.tiros} tiradas y obtiene el grado de</small><strong>${NIVEL[S.cert-1][1]}</strong>
+ <svg viewBox="0 0 90 100" width="74" aria-hidden="true"><path d="M28 58l-12 38 16-7 9 11 6-34zM62 58l12 38-16-7-9 11-6-34z" fill="#c81e1e"/><circle cx="45" cy="38" r="36" fill="#ffcf1a" stroke="#e0a800" stroke-width="5" stroke-dasharray="7 4"/><circle cx="45" cy="38" r="26" fill="#0b2f86"/><text x="45" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="#ffcf1a">7€</text></svg>
+ <small>Válido en todos los bares. No válido en ningún casino.</small></div>`;
+function certificado(sig){
+ const p=NIVEL[S.cert][3],plus=NIVEL[S.cert][2];S.cert++;
+ const paga=()=>{multa(`Certificado de ludopatía${plus}: expedición y sello`,p);multa('Marco del certificado, obligatorio',19.99)};
+ const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
+ dialogo(plus?'Has subido de grado':'Enhorabuena: ya es oficial',`${certHTML()}<p>Expedición y sello, ${eur(p)}. Marco obligatorio, 19,99 €. Es el primer título que te sacas en años.</p>`,'Firmar, y que lo vea mi madre','Negarlo todo (+29,99 €)',()=>{paga();vuelve()},()=>{paga();multa('Negarlo todo (primer síntoma)',29.99);toast('Negarlo es el primer síntoma. Lo hemos anotado en el certificado y te lo hemos cobrado.');vuelve()});
+}
 const LUDO=[
  [5,'Cinco tiradas. Aún puedes decir que era curiosidad.'],
  [8,'Ocho tiradas. Esto ya no es buscar asiento, esto es ludopatía con cinturón.'],
@@ -661,9 +703,11 @@ function pujaPresi(n=0){
 }
 
 const PURI=[
- [9.99,'Hemos vendido tu sitio dos veces. La otra dueña es Puri, 74 años, que va a ver a su nieto recién nacido. Que gane quien más pague.'],
- [24.99,'Puri sube la puja. Ha sacado el monedero de las monedas pequeñas y te está mirando.'],
- [49.99,'Puri está llorando, pero sigue pujando. Lo del nieto era verdad: nos ha enseñado fotos.']];
+ ()=>'Hemos vendido tu sitio dos veces. La otra dueña es Puri, 74 años, que va a ver a su nieto recién nacido. Que gane quien más pague.',
+ b=>b<100?'Puri sube la puja. Ha sacado el monedero de las monedas pequeñas y te está mirando.':b<900?'Puri sube la puja. Ha empeñado el anillo de boda y te está mirando.':'Puri sube la puja. Acaba de vender el piso por teléfono y te está mirando.',
+ b=>`Puri está llorando, pero sigue pujando${b<900?'':' con la herencia del nieto'}. Lo del nieto era verdad: nos ha enseñado fotos.`];
+/* Seis cifras crecientes: puja de Puri y tu respuesta, tres rondas. La primera es lo que cuesta el asiento. */
+const pujasPuri=b=>{let u=0;return [1,1.2,1.5,1.8,2.2,2.6].map((k,i)=>{u=i?Math.max(Math.ceil(b*k),Math.floor(u)+2)-.01:Math.max(b,.99);return Math.round(u*100)/100})};
 /* Si contrataste al abogado, hay juicio antes de la tarjeta de embarque. Se pierde siempre. */
 function vecinos(){
  S.visto.ventanas=1;const paga=()=>multa('1.200 ventanas rotas por el estallido sónico',107988);
@@ -679,8 +723,8 @@ function cierre(){
   dialogo('Recurso rechazado','<p>Tu abogado se ha equivocado de sala y ha ganado el divorcio de otra persona. Enhorabuena a ella. Tú debes las costas y el recurso.</p>','Aceptar mi derrota','Pedir otro abogado',()=>ir(8),()=>{ir(8);toast('El otro abogado también es nuestro primo. Son muchos hermanos.')})});
 }
 function subasta(n,sig){
- const [p,txt]=PURI[n];
- dialogo('Tu sitio sale a subasta',`<p>En juego: <b>${esc(S.seatN)}</b>.</p><p>${txt}</p>`,n<2?`Pujar ${eur(p)} contra la anciana`:`Hundir a Puri por ${eur(p)}`,'Cederle el sitio, que aún me queda algo dentro',
+ const b=S.seatP,P=pujasPuri(b),suya=P[n*2],p=P[n*2+1],txt=PURI[n](b);
+ dialogo('Tu sitio sale a subasta',`<p>En juego: <b>${esc(S.seatN)}</b>, que te ha costado ${eur(b)}.</p><p>${txt}</p><p>Puri ofrece <b>${eur(suya)}</b>.</p>`,n<2?`Pujar ${eur(p)} contra la anciana`:`Hundir a Puri por ${eur(p)}`,'Cederle el sitio, que aún me queda algo dentro',
  ()=>{if(n<2)return subasta(n+1,sig);S.puri=1;multa('Ganarle una subasta a una abuela',p);sig();toast('Has ganado. Puri se queda en tierra. Su nieto se llamaba como tú.')},
  ()=>{S.puri=0;S.seat='CUBO';S.comp='';S.seatN=A().peq?'Cubo de fregar, atado por fuera':'Cubo de fregar, en el pasillo';S.seatP=0;multa('Tasa por buena persona',12.99);sig();toast('Qué bonito. 12,99 € por buena persona y viajas en un cubo. Puri ni te ha dado las gracias.')});
 }
@@ -699,14 +743,15 @@ function veredicto(){
  if(S.puri)v.push('Has dejado en tierra a una abuela por un asiento en Rácanair. Ni siquiera era un buen asiento.');
  if(S.puri===0)v.push('Cediste tu sitio a una abuela y te cobramos por ello. Los buenos no ganan: vuelan en un cubo.');
  const ne=Object.keys(S.echados).length;if(ne)v.push(ne>1?`Has desahuciado ${ne} asientos en un solo vuelo. Los bancos ya preguntan por ti.`:'Has ganado un asiento a golpe de tarjeta. En algo tenías que ganar, claro.');
- if(S.tiros>=8)v.unshift(`${S.tiros} tiradas y ${eur(S.gastado)} en la tragaperras. Eso se llama ludopatía. Te lo dice una aerolínea que vive de ti, imagínate cómo estás.`);
- else if(S.tiros>2)v.push(`${S.tiros} tiradas y ${eur(S.gastado)} en una tragaperras para sentarte. Hay teléfonos de ayuda. El nuestro no es uno.`);
+ if(S.tiros>=8&&!S.cert)v.unshift(`${S.tiros} tiradas y ${eur(S.gastado)} en la tragaperras. Eso se llama ludopatía. Te lo dice una aerolínea que vive de ti, imagínate cómo estás.`);
+ else if(S.tiros>2&&!S.cert)v.push(`${S.tiros} tiradas y ${eur(S.gastado)} en una tragaperras para sentarte. Hay teléfonos de ayuda. El nuestro no es uno.`);
  if(RAROS.some(r=>r.id===S.seat))v.push(`Tu dignidad estaba a la venta y salió por ${eur(S.seatP)}. Hemos pagado más por un cruasán.`);
  if(!S.extras.has('aterrizar'))v.push('Ahorraste 39,99 € en aterrizar. Tus herederos agradecerán el detalle, si es que queda algo.');
  if(S.ex>5)v.push(`${S.ex} ex y ninguno ha venido a despedirte. Hemos preguntado.`);
  if(S.lento)v.push('Te multamos por leer despacio, y aun así no entendiste dónde te metías.');
  v.push(t>350?`Por ${eur(t)} ibas en una aerolínea con dignidad. Pero claro, ponía 0,99 €.`:'Has intentado gastar poco y aun así te hemos desplumado. Es casi tierno.');
  if(S.ni+S.be)v.push(`Has metido en esto a ${menores()}. ${S.ni+S.be>1?'De mayores contarán':'De mayor contará'} este viaje, pero a un profesional.`);
+ if(S.cert)v.unshift(`Tienes un certificado de ludopatía${NIVEL[S.cert-1][2]} con marco. Ningún casino te quiere ver. Nosotros te hemos guardado el sitio.`);
  if(S.visto.suerte)v.unshift('Ganaste el asiento del presi en la tragaperras y te multamos por ello. La única vez que tienes suerte en la vida, y sale a pagar.');
  if(S.visto.presi)v.unshift('Intentaste ganarle una subasta al dueño de la subasta. Lo tuyo es optimismo o golpe en la cabeza.');
  if(S.visto.juicio)v.unshift('Contrataste para demandarnos a un abogado que se apellida como nosotros. Ni el juez se lo creía.');
@@ -872,7 +917,7 @@ function final(){
  ${[['Bulto n.º 1',nom],...(S.pax>1?[['Bultos en total',grupo()]]:[]),['Fecha',`${d}/${m}/${y}`],['Salida',TARIFAS[S.tar].h+' (jaja)'],['Asiento',S.seatN],['Clase',TARIFAS[S.tar].n],['Aparato',A().n],['Puerta','La más lejana'],['Llegada','Ya veremos']].map(a=>`<div><dt>${a[0]}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl></div>
  <div class="tal"><div><b>Grupo de embarque</b><p style="font-size:44px;font-weight:900;line-height:1">Último</p></div><div class="barras" aria-hidden="true"></div><span style="font-size:13px">Parodia. No válida para volar ni para nada.</span></div></div></div></section>
  <section class="w res"><div><p>Has pagado</p><p class="gordo">${eur(t)}</p><p style="margin-top:8px;font-size:18px">Son ${veces.toLocaleString('es-ES')} veces el precio anunciado de ${eur(base)}. ${S.pax>1?`Sale a ${eur(t/S.pax)} por víctima, y las otras aún no lo saben. `:''}Tu cartera: ${salud(t)[0].replace(/^./,c=>c.toLowerCase())}.</p>
- <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol>${consecuencias().map(c=>`<li>${c}</li>`).join('')}</ol></div>
+ <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol>${consecuencias().map(c=>`<li>${c}</li>`).join('')}</ol>${S.cert?`<h2 style="margin:32px 0 14px">Para enmarcar (ya lo has pagado)</h2>${certHTML()}`:''}</div>
  <div><h2>El recibo de la vergüenza</h2><ul class="recibo">${li(lineas())}<li><b>Total</b><span><b>${eur(t)}</b></span></li></ul>
  <div class="acc"><button class="btn am" id="otra">Arruinarme otra vez</button><button class="btn" id="ree">Pedir reembolso</button><button class="btn" id="cop">Copiar resumen</button><button class="btn" id="fan">Tocar la fanfarria</button></div><p class="mini" style="margin-top:10px">La fanfarria es gratis. Se nos ha pasado cobrarla.</p></div></section>`;
  $('#otra').onclick=()=>{S=nuevo();ir(-1)};
