@@ -83,6 +83,7 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 .led{display:grid;grid-template-columns:repeat(3,1fr);background:#1a0508;border-radius:8px;padding:8px;box-shadow:inset 0 0 0 2px #47121a}.led small{display:block;font-size:12px;color:#ffb3ab}.led b{color:#ff6b5e;font-size:19px;font-variant-numeric:tabular-nums}
 .cinta em{display:grid;place-items:center;height:96px;font-style:normal}.rod svg{width:54px;height:54px}.pleno .rod{animation:oro .8s 4}@keyframes oro{50%{box-shadow:inset 0 0 0 4px #fff,0 0 34px var(--am)}}
 .monedas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.monedas i{position:absolute;width:26px;opacity:0}.monedas .cae{top:-30px;animation:cae 1.7s ease-in}.monedas .sube{bottom:90px;animation:sube 1s ease-out}@keyframes cae{0%{opacity:1}90%{opacity:1}to{opacity:0;transform:translateY(660px) rotate(400deg)}}@keyframes sube{0%{opacity:1}to{opacity:0;transform:translateY(-300px) scale(.5)}}
+.cheque{display:grid;grid-template-columns:1fr auto;gap:8px 14px;background:repeating-linear-gradient(-45deg,#e7eeff 0 9px,#dbe5ff 9px 18px);border:3px solid var(--azul);border-radius:8px;padding:16px;color:var(--tinta)}.cheque p,.cheque strong,.cheque small:last-child{grid-column:1/-1}.cheque small{font-size:14px}.cheque small:nth-child(2){text-align:right}.cheque strong{background:#fff;border:2px solid var(--azul);border-radius:4px;padding:6px 10px;font-size:clamp(23px,7vw,34px);font-weight:900;line-height:1.2}
 .cert{display:grid;justify-items:center;gap:6px;text-align:center;background:#fffbe9;border:3px double var(--azul);outline:7px solid var(--am2);outline-offset:0;margin:7px;padding:18px 14px}.cert b{font-size:24px;border-bottom:2px solid var(--azul);padding-inline:14px}.cert strong{font-size:27px;font-weight:900;font-style:italic;color:var(--azul);line-height:1.1}.cert small{font-size:14px}
 .rod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#071d57;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--am2)}
 .rod span{background:linear-gradient(#b9c8ea,#fff 30% 70%,#b9c8ea);border-radius:6px;height:96px;display:grid;align-items:start;justify-items:stretch;font-weight:900;font-size:clamp(15px,4.6vw,24px);overflow:hidden;color:var(--tinta);box-shadow:inset 0 12px 14px -8px #071d5799,inset 0 -12px 14px -8px #071d5799}.rod span:not(:has(.cinta)){place-items:center}
@@ -350,7 +351,7 @@ const AVIONES=[
   sit:'Te acomodas en la cuchara. Alguien dice «a la de tres» y suelta a la de dos.',
   fin:x=>['El vuelo dura once segundos. Es el más puntual de nuestra historia.',x('red')?'La red existe. Está veinte metros más a la izquierda.':'No compraste la red. En destino ya hay un hueco con tu silueta.'],dest:()=>'la granja de enfrente, por el tejado'}];
 AVIONES.push({id:'concorde',n:'Concorde',p:9999.99,sub:'y tú pones la gasolina',d:'Nadie sabe cómo lo hemos conseguido. Solo consta que hay un tal Kevin y «el Yonis» implicados. Los logotipos de la antigua aerolínea ya casi ni se ven, después de tacharlos por encima. Ehh... Espera, ¿antigua aerolínea? ¿Qué aerolínea? Sin mantenimiento desde que lo jubilaron y sin nadie que sepa pilotarlo. Buena suerte.',r:'Si alguien pregunta, el avión ya estaba aquí cuando llegamos.',
-  lineas:[['Queroseno del Concorde, a tu cargo',68499.99],['Mantenimiento que nadie ha hecho desde 2003',186999.99],['Gracias a Kevin y a «el Yonis», en efectivo y sin recibo',19999.99]],
+  lineas:[['Queroseno del Concorde, a tu cargo',68499.99,'por víctima'],['Mantenimiento que nadie ha hecho desde 2003',186999.99],['Gracias a Kevin y a «el Yonis», en efectivo y sin recibo',19999.99]],
   esp:{'1C':['reposapiés del presi',3999.99]},
   precios:[999.99,3999.99,2499.99,1499.99,1799.99],azar:666.66,cuerda:499.99,
   cols:['A','B','','C','D'],filas:[1,2,3,4,5,6,7,8,9,10],ult:10,ultN:'pegado a los motores',ultT:'Pegado a los motores. ¿Qué? ¡QUE PEGADO A LOS MOTORES!',malo:'10B',
@@ -510,7 +511,7 @@ function lineas(sinPrestamo=false){
  const n=S.pax,por=n>1?` × ${n}`:'',D=DEST[S.d],p=S.paso,T=TARIFAS[S.tar];
  const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...(D[4]||[]).map(([t,x])=>[t+por,x*n]),...(S.ni+S.be?[[`Descuento por ${menores()}`,0]]:[]),...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
  if(p>=0&&T.p)L.push([`Tarifa ${T.n}${por}`,T.p*n]);
- if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]));
+ if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]).map(([t,x,pv])=>pv?[t+por,x*n]:[t,x]));
  if(S.seat){L.push([`Asiento: ${S.seatN}`,S.seatP]);if(juntoAlPresi())L.push(['Tintorería: suelas del presi en tu ropa',249.99]);if(n>1){
   const libres=sorteables().filter(x=>x!==S.seat).length,dentro=Math.min(n-1,libres),sobran=n-1-dentro,
    fuera=Math.min(sobran,S.ad-1),regazo=sobran-fuera; // a la cuerda, solo adultos; los menores, en brazos
@@ -756,6 +757,7 @@ function veredicto(){
  if(S.visto.presi)v.unshift('Intentaste ganarle una subasta al dueño de la subasta. Lo tuyo es optimismo o golpe en la cabeza.');
  if(S.visto.juicio)v.unshift('Contrataste para demandarnos a un abogado que se apellida como nosotros. Ni el juez se lo creía.');
  if(S.visto.mriya)v.unshift('Diste dinero para reconstruir un An-225. El presidente te manda recuerdos desde cubierta.');
+ if(S.visto.millon)v.unshift('Has pagado más de un millón por un vuelo de 0,99 €. En la oficina hay una foto tuya. Le ponemos velas.');
  if(S.ofertas.size===OFERTAS.length)v.unshift('Compraste el Pack Pardillo entero. El nombre no era irónico.');
  return v.slice(0,5);
 }
@@ -909,6 +911,15 @@ function consecuencias(){
  if(finDest)r.push(finDest);
  return x('aterrizar')?r.concat(cobradas):r.concat(S.ofertas.size?['Los afiliados lamentan que no llegues. El cobro sí ha llegado.']:[]);
 }
+/* Factura de siete cifras: te «felicitan», cobrando. */
+const chequeHTML=t=>`<div class="cheque"><small>Banco de Tus Nietos</small><small>Cheque gigante, pero al revés</small><p>Páguese a <b>Rácanair</b> la cantidad de</p><strong>${eur(t)}</strong><p>Lo paga: <b>${esc(S.nombre.trim())}</b></p><small>Concepto: vuelo «desde 0,99 €»</small></div>`;
+function felicita(){
+ S.visto.millon=1;const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ dialogo('¡«Felicidades»! Has llegado al millón',`${chequeHTML(total())}<p>Siempre dijiste que tu nombre iría unido a un millón. No aclaraste en qué dirección.</p><p>La plantilla te aplaude en pie. Iker ha llorado. El presi bautizará su nuevo yate en tu honor: «El Pardillo». No puedes subir.</p>${calma?'':`<div class="monedas" aria-hidden="true">${Array.from({length:30},()=>`<i class="cae" style="left:${Math.random()*94}%;animation-delay:${(Math.random()*1.4).toFixed(2)}s">${SIMB[0]}</i>`).join('')}</div>`}`,
+  'Aceptar la felicitación (9999,99 €)','No quiero que me feliciten (+4999,99 €)',
+  ()=>{multa('«Felicitación» por tu primer millón',9999.99);multa('Llavero conmemorativo',49.99);ir(8);toast('Te enviamos un llavero. Es de plástico. Los gastos de envío, no.')},
+  ()=>{multa('«Felicitación» por tu primer millón',9999.99);multa('Falsa modestia',4999.99);ir(8);toast('Te hemos felicitado igual. La modestia se cobra aparte.')});
+}
 function final(){
  const t=total(),base=.99*S.pax,veces=Math.round(t/base),nom=S.nombre.trim();
  const [y,m,d]=S.f.split('-');
@@ -917,12 +928,13 @@ function final(){
  ${[['Bulto n.º 1',nom],...(S.pax>1?[['Bultos en total',grupo()]]:[]),['Fecha',`${d}/${m}/${y}`],['Salida',TARIFAS[S.tar].h+' (jaja)'],['Asiento',S.seatN],['Clase',TARIFAS[S.tar].n],['Aparato',A().n],['Puerta','La más lejana'],['Llegada','Ya veremos']].map(a=>`<div><dt>${a[0]}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl></div>
  <div class="tal"><div><b>Grupo de embarque</b><p style="font-size:44px;font-weight:900;line-height:1">Último</p></div><div class="barras" aria-hidden="true"></div><span style="font-size:13px">Parodia. No válida para volar ni para nada.</span></div></div></div></section>
  <section class="w res"><div><p>Has pagado</p><p class="gordo">${eur(t)}</p><p style="margin-top:8px;font-size:18px">Son ${veces.toLocaleString('es-ES')} veces el precio anunciado de ${eur(base)}. ${S.pax>1?`Sale a ${eur(t/S.pax)} por víctima, y las otras aún no lo saben. `:''}Tu cartera: ${salud(t)[0].replace(/^./,c=>c.toLowerCase())}.</p>
- <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol>${consecuencias().map(c=>`<li>${c}</li>`).join('')}</ol>${S.cert?`<h2 style="margin:32px 0 14px">Para enmarcar (ya lo has pagado)</h2>${certHTML()}`:''}</div>
+ <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol>${consecuencias().map(c=>`<li>${c}</li>`).join('')}</ol>${S.visto.millon?`<h2 style="margin:32px 0 14px">Tu primer millón (el nuestro, en realidad)</h2>${chequeHTML(t)}`:''}${S.cert?`<h2 style="margin:32px 0 14px">Para enmarcar (ya lo has pagado)</h2>${certHTML()}`:''}</div>
  <div><h2>El recibo de la vergüenza</h2><ul class="recibo">${li(lineas())}<li><b>Total</b><span><b>${eur(t)}</b></span></li></ul>
  <div class="acc"><button class="btn am" id="otra">Arruinarme otra vez</button><button class="btn" id="ree">Pedir reembolso</button><button class="btn" id="cop">Copiar resumen</button><button class="btn" id="fan">Tocar la fanfarria</button></div><p class="mini" style="margin-top:10px">La fanfarria es gratis. Se nos ha pasado cobrarla.</p></div></section>`;
  $('#otra').onclick=()=>{S=nuevo();ir(-1)};
  $('#cop').onclick=async()=>{try{await navigator.clipboard.writeText(`He reservado un vuelo de ${eur(base)} con Rácanair y he pagado ${eur(t)} (${veces} veces más). Aparato: ${A().n}. Asiento: ${S.seatN}. ${S.extras.has('aterrizar')?'Al menos incluye aterrizaje.':'No incluye aterrizaje.'}`);toast('Copiado. Mándaselo a quien aún te respete, para que deje de hacerlo.')}catch{toast('Tu navegador no deja copiar. Hasta él se avergüenza.')}};
  $('#fan').onclick=fanfarria;$('#ree').onclick=()=>reembolso();$('#ree').hidden=S.multas.some(m=>m[1]===-.03);
+ if(t>=1e6&&!S.visto.millon)felicita();
 }
 let ac;
 function fanfarria(){
