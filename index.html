@@ -83,6 +83,7 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 .led{display:grid;grid-template-columns:1fr 2fr 1fr;background:#1a0508;border-radius:8px;padding:8px;box-shadow:inset 0 0 0 2px #47121a}.led small{display:block;font-size:12px;color:#ffb3ab}.led b{color:#ff6b5e;font-size:clamp(14px,4.4vw,19px);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cinta em{display:grid;place-items:center;height:96px;font-style:normal}.rod svg{width:54px;height:54px}.pleno .rod{animation:oro .8s 4}@keyframes oro{50%{box-shadow:inset 0 0 0 4px #fff,0 0 34px var(--am)}}
 .monedas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.monedas i{position:absolute;width:26px;opacity:0}.monedas .cae{top:-30px;animation:cae 1.7s ease-in}.monedas .sube{bottom:90px;animation:sube 1s ease-out}@keyframes cae{0%{opacity:1}90%{opacity:1}to{opacity:0;transform:translateY(660px) rotate(400deg)}}@keyframes sube{0%{opacity:1}to{opacity:0;transform:translateY(-300px) scale(.5)}}
+.ops{display:grid;gap:10px}
 .cheque{display:grid;grid-template-columns:1fr auto;gap:8px 14px;background:repeating-linear-gradient(-45deg,#e7eeff 0 9px,#dbe5ff 9px 18px);border:3px solid var(--azul);border-radius:8px;padding:16px;color:var(--tinta)}.cheque p,.cheque strong,.cheque small:last-child{grid-column:1/-1}.cheque small{font-size:14px}.cheque small:nth-child(2){text-align:right}.cheque strong{background:#fff;border:2px solid var(--azul);border-radius:4px;padding:6px 10px;font-size:clamp(23px,7vw,34px);font-weight:900;line-height:1.2}
 .cert{display:grid;justify-items:center;gap:6px;text-align:center;background:#fffbe9;border:3px double var(--azul);outline:7px solid var(--am2);outline-offset:0;margin:7px;padding:18px 14px}.cert b{font-size:24px;border-bottom:2px solid var(--azul);padding-inline:14px}.cert strong{font-size:27px;font-weight:900;font-style:italic;color:var(--azul);line-height:1.1}.cert small{font-size:14px}
 .rod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#071d57;padding:12px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--am2)}
@@ -380,13 +381,35 @@ function pedirA380(n=0){
 }
 /* An-225: no se puede volar; se puede «financiar». */
 const MRIYA=[
- [49.99,'Reconstruir el An-225: primera piedra','El avión más grande del mundo se merece volver a volar. Con tu ayuda, compraremos el primer tornillo. Confía en nosotros: tenemos una hucha.','El tornillo ha llegado. Sujeta un cuadro en el despacho del presidente.'],
- [499.99,'Reconstruir el An-225: el fuselaje','¡Vamos muy bien! Ahora toca el fuselaje: 84 metros. Por casualidad, es lo que mide la piscina que está haciendo el presidente.','El fuselaje ya tiene agua, trampolín y luces de colores.'],
- [4999.99,'Reconstruir el An-225: los seis motores','Solo faltan los motores. Son seis. El presidente dice que con dos y una cabina con minibar ya flota. Perdón: vuela.','Proyecto terminado. Tiene dos motores, amarre en Mallorca y se llama «Antonov» para que no puedas quejarte.']];
-function financiar(){
- const n=S.visto.mriya||0,[p,c,t,f]=MRIYA[n];
- dialogo('Financia la reconstrucción',`<p>${t}</p><div><p class="mini">Avión reconstruido: 0 %. Presidente reconstruido: ${[12,45,80][n]} %</p><div class="obra"><i style="width:${[12,45,80][n]}%"></i></div></div>`,`Aportar ${eur(p)}`,'No, que ese dinero no llega a ningún hangar',()=>{
-  S.visto.mriya=n+1;multa(c,p);pintar();toast(f);if(n<2)financiar()},()=>toast('Desconfiado. El presidente se ha llevado un disgusto. En su yate.'));
+ {p:49.99,c:'primera piedra',t:'El avión más grande del mundo se merece volver a volar. Con tu ayuda, compraremos el primer tornillo. Confía en nosotros: tenemos una hucha.',f:'El tornillo ha llegado. Sujeta un cuadro en el despacho del presidente.'},
+ {p:99.99,c:'la hucha',t:'Resulta que no teníamos hucha. Hay que comprar una donde meter lo tuyo. Es un modelo sin ranura de salida.',f:'La hucha es preciosa. Tiene forma de cerdo y se parece a alguien.'},
+ {p:149.99,c:'formulario 225-B',v:3,t:'Ahora, el papeleo. Entrega el formulario 225-B en la ventanilla correcta. No está señalizada, por tu seguridad.',f:'Formulario sellado. Lo han usado para calzar una mesa.'},
+ {p:499.99,c:'el fuselaje',t:'Toca el fuselaje: 84 metros. Por casualidad, es lo que mide la piscina que está haciendo el presidente.',f:'El fuselaje ya tiene agua, trampolín y luces de colores.'},
+ {p:199.99,c:'examen de aptitud',q:[['18','No son 18. Las hemos contado con los dedos. Repites examen: 59,99 €.'],['32','Correcto. Pero no es lo que queríamos oír. Repites examen: 59,99 €.'],['Las que diga el presidente']],t:'Para seguir, hay que demostrar que sabes de aviones. Pregunta única: ¿cuántas ruedas tenía el An-225?',f:'¡Aprobado! Con criterio propio no se llega a nada en esta casa.'},
+ {p:1499.99,c:'las alas',t:'Las alas: 88 metros de envergadura. El presidente ha pedido que sean de lona, a rayas y que se recojan con una manivela.',f:'Las alas dan una sombra estupenda en la terraza del presidente.'},
+ {p:4999.99,c:'los seis motores',t:'Los motores. Son seis. El presidente dice que con dos y una cabina con minibar ya flota. Perdón: vuela.',f:'Han llegado dos motores. Son fueraborda.'},
+ {p:299.99,c:'expediente perdido',v:5,t:'Se ha perdido tu expediente. Estaba debajo de la mesa, pero la mesa cojeaba. Vuelve a entregarlo. Ahora hay cinco ventanillas.',f:'Expediente recuperado. Tiene un cerco de café y una quiniela.'},
+ {p:2499.99,c:'pintura azul y amarilla',t:'La pintura, azul y amarilla. Ya la teníamos, pero comprada dos veces cunde más. También hace falta pintura antialgas. No preguntes.',f:'Recién pintado. Huele a mar, que es rarísimo en un hangar.'},
+ {p:9999.99,c:'gala de inauguración',t:'¡El último paso! Solo falta la gala: canapés, orquesta y una botella que se rompe contra el casco. Contra el morro. Contra el morro del avión.',f:'Proyecto terminado. Tiene dos motores, amarre en Mallorca y se llama «Antonov» para que no puedas quejarte. No estabas invitado a la gala.'}];
+/* Diálogo con varias respuestas; se quitan las que ya se han fallado. */
+function elige(tit,html,ops,no,ok,ko){
+ dialogo(tit,`${html}<div class="ops">${ops.map(([i,t])=>`<button class="btn" data-op="${i}">${t}</button>`).join('')}</div>`,'',no,()=>{},ko);
+ $('#si').remove();document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{$('#dlg').close();ok(+b.dataset.op)});
+}
+function financiar(fallos=[],aviso=''){
+ const n=S.visto.mriya||0,m=MRIYA[n],pr=8+n*10,N=MRIYA.length;
+ const html=`<p class="mini">Paso ${n+1} de ${N}</p>${aviso?`<p class="ludo" role="alert">${aviso}</p>`:''}<p>${m.t}</p><div><p class="mini">Avión reconstruido: 0 %. Presidente reconstruido: ${pr} %</p><div class="obra"><i style="width:${pr}%"></i></div></div>`;
+ const tit='Financia la reconstrucción',no='No, que ese dinero no llega a ningún hangar';
+ const deja=()=>toast(n?`Lo dejas en el paso ${n+1} de ${N}. No se devuelve nada. El presidente te espera, desde la tumbona.`:'Desconfiado. El presidente se ha llevado un disgusto. En su yate.');
+ const hecho=()=>{S.visto.mriya=n+1;multa(`Reconstruir el An-225: ${m.c}`,m.p);pintar();toast(m.f);if(n+1<N)financiar()};
+ const falla=(i,p,c,a)=>{multa(c,p);pintar();financiar([...fallos,i],a)};
+ if(m.v){ // la ventanilla buena es siempre la última que pruebas
+  const ops=Array.from({length:m.v},(_,i)=>[i,`Ventanilla ${i+1}`]).filter(o=>!fallos.includes(o[0]));
+  return elige(tit,`${html}<p>Tasa del trámite: ${eur(m.p)}. Equivocarse, 19,99 € por ventanilla.</p>`,ops,no,i=>ops.length===1?hecho():falla(i,19.99,'Ventanilla equivocada del An-225',al(['Esta no era. Era la de al lado. La otra de al lado.','Cerrado por desayuno. Son las siete de la tarde.','Aquí solo se sellan los sellos. 19,99 €.','La funcionaria te ha mirado y ha bajado la persiana. Muy despacio.'])),deja)}
+ if(m.q){
+  const ops=m.q.map((q,i)=>[i,q[0]]).filter(o=>!fallos.includes(o[0]));
+  return elige(tit,`${html}<p>Matrícula: ${eur(m.p)}.</p>`,ops,no,i=>m.q[i][1]?falla(i,59.99,'Repetir el examen del An-225',m.q[i][1]):hecho(),deja)}
+ dialogo(tit,html,`Aportar ${eur(m.p)}`,no,hecho,deja);
 }
 const SITIO={MORRO:'Viajas sentado en el morro abatible. Cuando baja, tú también. A 2.180 km/h el flequillo no vuelve.',COLA:'Pasas el vuelo a caballo en la cola. Cada vez que estornudas, el aparato gira.',CLIP:'El clip aguanta. Tu espalda, no.',TAPON:'Sujetas la puerta dos horas seguidas. Al aterrizar te preguntan si puedes hacer también la vuelta.',GLOBO:'Viajas dentro del globo. Llevas una rebeca de lana y el pelo cada vez más de punta.',CAJA:'Viajas en una caja. Te dejan con un vecino y marcan «entregado».',CUERDA:'Eres el contrapeso. Bajas de golpe y otro sale volando. Buen trabajo en equipo.',PIEDRA:'La roca cae antes y con más elegancia.'};
 const VOZ={
@@ -616,8 +639,8 @@ function desahucio(id,n=0){
 
 const COMP={Bebé:'un bebé con pulmones de tenor',Ajo:'alguien que ha cenado ajo. Solo ajo',Pies:'unos pies que no son tuyos',Tos:'una tos sin diagnosticar',Charla:'un señor que te va a explicar las criptomonedas',Codos:'dos codos con muy mala intención',Ronca:'un ronquido homologado como motor'};
 const CORTO={TREN:'Tren',BODEGA:'Perro',PIE:'De pie',ALA:'Ala',WC:'Váter',REGAZO:'Manolo',MORRO:'Morro',COLA:'Cola',CLIP:'Clip',TAPON:'Puerta',GLOBO:'Globo',CAJA:'Caja',CUERDA:'Cuerda',PIEDRA:'Roca'};
-/* Hasta el certificado sube 1 € por tirada; después, un 35 %, con tope. Es el camino corto al millón; el largo es llenar el Concorde y comprarlo todo. */
-const precioTiro=()=>S.tiros<10?3+S.tiros:Math.min(99999,Math.round(13*1.35**(S.tiros-10)));
+/* Hasta el certificado sube 1 € por tirada; después, un 8 %, con tope. Es el camino corto al millón; el largo es llenar el Concorde y comprarlo todo. */
+const precioTiro=()=>S.tiros<10?3+S.tiros:Math.min(99999,Math.round(13*1.08**(S.tiros-10)));
 function sorteo(){
  const a=A(),x=Math.random(),k=al(Object.keys(COMP));
  if(x<.2){const q=al(a.raros),c=CORTO[q.id];return {c:[c,c,c],m:`¡Tres iguales! El premio gordo: ${q.n.toLowerCase()}. Enhorabuena, supongo.`,ok:()=>elegir(q.id,q.n,q.p),b:`Aceptar el premio (+${eur(q.p)})`}}
@@ -637,7 +660,7 @@ const SIMB=[
  '<svg viewBox="0 0 40 40"><rect x="5" y="13" width="30" height="21" rx="4" fill="#e0a800"/><path d="M14 13V7h12v6" stroke="#071d57" stroke-width="3" fill="none"/><path d="M13 13v21M27 13v21" stroke="#071d57" stroke-width="3"/></svg>'];
 function tragaperras(){
  const d=$('#dlg');let res=null,gira=false;
- d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado: cada tirada, un 35 % más. No miramos.':'Premio garantizado para la casa'}</p>
+ d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado: cada tirada, un 8 % más. No miramos.':'Premio garantizado para la casa'}</p>
  <div class="mueble"><div class="rod" aria-hidden="true"><span>${SIMB[1]}</span><span>${SIMB[1]}</span><span>0,99</span></div><button class="palanca" id="pal" tabindex="-1" aria-hidden="true"><i></i></button></div>
  <div class="led" aria-hidden="true"><div><small>Tiradas</small><b id="lt"></b></div><div><small>Perdido</small><b id="lg"></b></div><div><small>Premio</small><b>JA JA</b></div></div>
  <p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status" hidden></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="monedas" aria-hidden="true"></div></div>`;
@@ -663,7 +686,7 @@ function tragaperras(){
    const n=16+i*9,cosas=[e.innerHTML,...Array.from({length:n},(_,k)=>k%2?SIMB[Math.floor(Math.random()*SIMB.length)]:azarRod[i]()),esc(String(res.c[i]))];
    e.classList.remove('para');e.innerHTML=`<div class="cinta">${cosas.reverse().map(c=>`<em>${c}</em>`).join('')}</div>`;
    const c=e.firstChild,h=e.clientHeight,y=h*(n+1);
-   const a=c.animate([{transform:`translateY(${-y}px)`},{transform:`translateY(${h*.12}px)`,offset:.93},{transform:'translateY(0)'}],{duration:1100+i*550,easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
+   const a=c.animate([{transform:`translateY(${-y}px)`},{transform:`translateY(${h*.12}px)`,offset:.93},{transform:'translateY(0)'}],{duration:(1100+i*550)*(S.tiros>25?.45:S.tiros>10?.7:1),easing:'cubic-bezier(.2,.6,.3,1)',fill:'both'});
    if(i===2)a.onfinish=()=>d.open&&c.isConnected&&fin()})};
  $('#tirar').onclick=$('#pal').onclick=tira;
  $('#queda').onclick=()=>{const g=res;cierra(()=>{g.ok();toast('Asiento adjudicado. La casa siempre gana, y tú siempre vuelves.')})};
@@ -673,7 +696,7 @@ function tragaperras(){
 }
 
 /* Contra el presidente no se gana. Nunca. */
-const NIVEL=[[10,'Ludópata titulado','',59.99],[25,'Ludópata cum laude',' cum laude',149.99]];
+const NIVEL=[[10,'Ludópata titulado','',59.99],[25,'Ludópata cum laude',' cum laude',149.99],[50,'Ludópata honoris causa',' honoris causa',499.99],[100,'Catedrático de la palanca',', cátedra',1999.99]];
 const debeCert=()=>NIVEL[S.cert]&&S.tiros>=NIVEL[S.cert][0];
 const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudación, certifica que</small><b>${esc(S.nombre.trim()||'Quien firma')}</b><small>ha perdido ${eur(S.gastado)} en ${S.tiros} tiradas y obtiene el grado de</small><strong>${NIVEL[S.cert-1][1]}</strong>
  <svg viewBox="0 0 90 100" width="74" aria-hidden="true"><path d="M28 58l-12 38 16-7 9 11 6-34zM62 58l12 38-16-7-9 11-6-34z" fill="#c81e1e"/><circle cx="45" cy="38" r="36" fill="#ffcf1a" stroke="#e0a800" stroke-width="5" stroke-dasharray="7 4"/><circle cx="45" cy="38" r="26" fill="#0b2f86"/><text x="45" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="#ffcf1a">7€</text></svg>
@@ -681,7 +704,7 @@ const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudac
 function certificado(sig){
  const p=NIVEL[S.cert][3],plus=NIVEL[S.cert][2];S.cert++;
  const paga=()=>{multa(`Certificado de ludopatía${plus}: expedición y sello`,p);multa('Marco del certificado, obligatorio',19.99)};
- const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p><p>Ventaja de cliente certificado: cada tirada costará un 35 % más que la anterior.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
+ const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p><p>Ventaja de cliente certificado: cada tirada costará un 8 % más que la anterior. Parece poco. Eso pensaron todos.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
  dialogo(plus?'Has subido de grado':'Enhorabuena: ya es oficial',`${certHTML()}<p>Expedición y sello, ${eur(p)}. Marco obligatorio, 19,99 €. Es el primer título que te sacas en años.</p>`,'Firmar, y que lo vea mi madre','Negarlo todo (+29,99 €)',()=>{paga();vuelve()},()=>{paga();multa('Negarlo todo (primer síntoma)',29.99);toast('Negarlo es el primer síntoma. Lo hemos anotado en el certificado y te lo hemos cobrado.');vuelve()});
 }
 const LUDO=[
@@ -691,8 +714,12 @@ const LUDO=[
  [16,'Dieciséis tiradas. Hay jubilados en el bar de tu barrio diciendo que lo tuyo es un problema.'],
  [20,'Veinte tiradas. Hemos llamado a la dirección para que te vean. Han traído palomitas.'],
  [30,'Treinta tiradas. El asiento más caro costaba menos. Lo sabes. Y vas a tirar otra vez.'],
- [35,'Treinta y cinco tiradas. Ya no juegas por el asiento. Juegas por ver si llegas al millón. De deuda.'],
- [40,'Cuarenta tiradas. El presi ha pedido que te traigan una silla cómoda. No es amabilidad: es para que no te levantes.']];
+ [40,'Cuarenta tiradas. El presi ha pedido que te traigan una silla cómoda. No es amabilidad: es para que no te levantes.'],
+ [55,'Cincuenta y cinco tiradas. Ya no juegas por el asiento. Juegas por ver si llegas al millón. De deuda.'],
+ [70,'Setenta tiradas. Tu avión ha despegado, ha aterrizado y ha preguntado por ti. No, por ti no ha preguntado.'],
+ [85,'Ochenta y cinco tiradas. La palanca tiene ya la forma de tu mano. Tu mano, la de la palanca.'],
+ [100,'Cien tiradas. Hemos puesto tu nombre a una sala. Es la sala donde está la máquina. No tiene salida.'],
+ [120,'Ciento veinte tiradas. La máquina ha pedido un descanso. Tú no.']];
 const ludo=()=>LUDO.filter(l=>S.tiros>=l[0]).pop()?.[1]||'';
 const PRESI=[
  [5199.99,()=>'Baja las gafas de sol, te mira y pregunta quién ha dejado subir a un cliente.'],
@@ -759,7 +786,7 @@ function veredicto(){
  if(S.visto.suerte)v.unshift('Ganaste el asiento del presi en la tragaperras y te multamos por ello. La única vez que tienes suerte en la vida, y sale a pagar.');
  if(S.visto.presi)v.unshift('Intentaste ganarle una subasta al dueño de la subasta. Lo tuyo es optimismo o golpe en la cabeza.');
  if(S.visto.juicio)v.unshift('Contrataste para demandarnos a un abogado que se apellida como nosotros. Ni el juez se lo creía.');
- if(S.visto.mriya)v.unshift('Diste dinero para reconstruir un An-225. El presidente te manda recuerdos desde cubierta.');
+ if(S.visto.mriya)v.unshift(S.visto.mriya>=MRIYA.length?'Financiaste un An-225 entero, paso a paso, con examen y todo. Existe un yate con tu dinero y sin tu nombre.':'Diste dinero para reconstruir un An-225 y ni siquiera lo terminaste. El presidente te manda recuerdos desde cubierta.');
  if(S.visto.millon)v.unshift('Has pagado más de un millón por un vuelo de 0,99 €. En la oficina hay una foto tuya. Le ponemos velas.');
  if(S.ofertas.size===OFERTAS.length)v.unshift('Compraste el Pack Pardillo entero. El nombre no era irónico.');
  return v.slice(0,5);
@@ -814,7 +841,7 @@ const fila=(id,on,n,d,p,sub='')=>`<button class="fila" id="${id}" aria-pressed="
 const V=[
 ()=>`<h2>Elige cuánto respeto quieres</h2><p class="intro">${ORIG[S.o]} → ${DEST[S.d][0]} (${DEST[S.d][1]}). Los horarios están pensados para que no te venga bien ninguno.${S.pax>1?` Precios por víctima: sois ${S.pax}.`:''}</p><div class="op">${TARIFAS.map((t,i)=>fila('t'+i,S.tar===i,`${t.n}, sale a las ${t.h}`,t.d,t.p?'+'+eur(t.p):'Incluida',S.tar===i?'Elegida':'')).join('')}</div>`,
 ()=>`<h2>Elige en qué quieres jugártela</h2><p class="intro">Toda nuestra flota ha pasado la inspección. La inspección era de oído.${S.pax>1?` Precios por víctima: sois ${S.pax}.`:''}</p><div class="dos flota">${AVIONES.map((a,i)=>`<button class="fila" id="v${i}" aria-pressed="${S.av===i}"><svg viewBox="0 0 320 130" aria-hidden="true">${ICONO[a.id]}</svg><h3>${a.n}</h3><p>${a.d}</p><span class="pr">+${eur(a.p)}${S.av===i?'<small>Elegido</small>':a.sub?`<small>${a.sub}</small>`:''}</span></button>`).join('')}<button class="fila" id="va380" ${S.visto.a380?'disabled':''}><svg viewBox="0 0 320 130" aria-hidden="true">${ICONO.a380}</svg><h3>Airbus A380</h3><p>Dos pisos, silencio y sitio para las piernas. Puedes intentarlo, pero claro: nos haría una aerolínea hasta medio decente.</p><span class="pr">${S.visto.a380?'Denegado':'Pedirlo'}</span></button>
- <button class="fila ancha" id="v225" ${S.visto.mriya>2?'disabled':''}><svg viewBox="0 0 660 150" aria-hidden="true">${ICONO.an225}</svg><h3>Antonov An-225</h3><p>El más grande que ha existido. Nunca fue nuestro, pero iba de azul y amarillo, así que a veces colábamos a alguno de estranquis y nadie notaba la diferencia. Ya no existe. Pero tú puedes financiar su reconstrucción, y nosotros podemos guardarte el dinero.</p><span class="pr">${S.visto.mriya>2?'Financiado':'Financiar'}<small>${S.visto.mriya>2?'El yate, no el avión':'No se puede volar en él'}</small></span></button></div>`,
+ <button class="fila ancha" id="v225" ${S.visto.mriya>=MRIYA.length?'disabled':''}><svg viewBox="0 0 660 150" aria-hidden="true">${ICONO.an225}</svg><h3>Antonov An-225</h3><p>El más grande que ha existido. Nunca fue nuestro, pero iba de azul y amarillo, así que a veces colábamos a alguno de estranquis y nadie notaba la diferencia. Ya no existe. Pero tú puedes financiar su reconstrucción, y nosotros podemos guardarte el dinero.</p><span class="pr">${S.visto.mriya>=MRIYA.length?'Financiado':S.visto.mriya?`Paso ${S.visto.mriya+1} de ${MRIYA.length}`:'Financiar'}<small>${S.visto.mriya>=MRIYA.length?'El yate, no el avión':'No se puede volar en él'}</small></span></button></div>`,
 ()=>{
  let g='';const a=A(),abre=c=>`<div class="asientos" style="grid-template-columns:${c.map(x=>x?'minmax(0,1fr)':'22px').join(' ')}">`;
  for(const f of a.filas){const pi=piso(f);if(pi&&pi.filas[0]===f)g+=`${f>1?'</div>':''}<p class="planta">${pi.t}</p>${abre(pi.cols)}`;colsDe(f).forEach(c=>{
@@ -849,7 +876,7 @@ function pintar(){
 function enlazar(){
  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn};
  if(S.paso===0)TARIFAS.forEach((t,i)=>on('t'+i,()=>{S.tar=i;pintar();toast(t.r)}));
- on('va380',()=>pedirA380());on('v225',financiar);
+ on('va380',()=>pedirA380());on('v225',()=>financiar());
  if(S.paso===1)AVIONES.forEach((a,i)=>on('v'+i,()=>{if(S.av!==i){S.av=i;S.seat=null;S.seatN='';S.seatP=0;S.comp='';S.echados={};S.extras=extrasBase(a)}pintar();toast(a.r)}));
  if(S.paso===2){
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
