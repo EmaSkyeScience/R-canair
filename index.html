@@ -80,7 +80,7 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 @keyframes luz{0%,40%{opacity:1}60%,90%{opacity:.25}}
 .mueble{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center}
 .palanca{height:112px;background:none;border:0;padding:0;position:relative}.palanca::before{content:"";position:absolute;left:4px;right:4px;bottom:12px;height:30px;border-radius:6px;background:linear-gradient(90deg,#8fa3cf,#fff,#8fa3cf)}.palanca i{position:absolute;left:14px;bottom:26px;width:7px;height:78px;border-radius:4px;background:linear-gradient(90deg,#8fa3cf,#fff);transform-origin:bottom;transition:transform .3s}.palanca i::before{content:"";position:absolute;left:-9px;top:-8px;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a90,#c81e1e 60%)}.va .palanca i{transform:scaleY(.25)}
-.led{display:grid;grid-template-columns:repeat(3,1fr);background:#1a0508;border-radius:8px;padding:8px;box-shadow:inset 0 0 0 2px #47121a}.led small{display:block;font-size:12px;color:#ffb3ab}.led b{color:#ff6b5e;font-size:19px;font-variant-numeric:tabular-nums}
+.led{display:grid;grid-template-columns:1fr 2fr 1fr;background:#1a0508;border-radius:8px;padding:8px;box-shadow:inset 0 0 0 2px #47121a}.led small{display:block;font-size:12px;color:#ffb3ab}.led b{color:#ff6b5e;font-size:clamp(14px,4.4vw,19px);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cinta em{display:grid;place-items:center;height:96px;font-style:normal}.rod svg{width:54px;height:54px}.pleno .rod{animation:oro .8s 4}@keyframes oro{50%{box-shadow:inset 0 0 0 4px #fff,0 0 34px var(--am)}}
 .monedas{position:absolute;inset:0;pointer-events:none;overflow:hidden}.monedas i{position:absolute;width:26px;opacity:0}.monedas .cae{top:-30px;animation:cae 1.7s ease-in}.monedas .sube{bottom:90px;animation:sube 1s ease-out}@keyframes cae{0%{opacity:1}90%{opacity:1}to{opacity:0;transform:translateY(660px) rotate(400deg)}}@keyframes sube{0%{opacity:1}to{opacity:0;transform:translateY(-300px) scale(.5)}}
 .cheque{display:grid;grid-template-columns:1fr auto;gap:8px 14px;background:repeating-linear-gradient(-45deg,#e7eeff 0 9px,#dbe5ff 9px 18px);border:3px solid var(--azul);border-radius:8px;padding:16px;color:var(--tinta)}.cheque p,.cheque strong,.cheque small:last-child{grid-column:1/-1}.cheque small{font-size:14px}.cheque small:nth-child(2){text-align:right}.cheque strong{background:#fff;border:2px solid var(--azul);border-radius:4px;padding:6px 10px;font-size:clamp(23px,7vw,34px);font-weight:900;line-height:1.2}
@@ -146,7 +146,7 @@ dialog .t{background:var(--am);padding:22px}dialog .b{padding:22px;display:grid;
 .res .recibo{max-height:none}.res .recibo li{border-color:var(--linea)}
 .res ol{padding-left:22px;display:grid;gap:12px;margin:14px 0}
 .ver{list-style:none;padding:20px;margin:14px 0;background:var(--am);border-radius:10px;display:grid;gap:12px;font-weight:500}
-.gordo{font-size:clamp(40px,6vw,66px);font-weight:900;color:var(--azul);line-height:1}
+.gordo{font-size:clamp(30px,min(6vw,11vw),66px);font-weight:900;color:var(--azul);line-height:1}
 .acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 footer{background:var(--noche);color:#d5def6;font-size:14px;padding-block:24px}
 [hidden]{display:none!important}
@@ -351,7 +351,7 @@ const AVIONES=[
   sit:'Te acomodas en la cuchara. Alguien dice «a la de tres» y suelta a la de dos.',
   fin:x=>['El vuelo dura once segundos. Es el más puntual de nuestra historia.',x('red')?'La red existe. Está veinte metros más a la izquierda.':'No compraste la red. En destino ya hay un hueco con tu silueta.'],dest:()=>'la granja de enfrente, por el tejado'}];
 AVIONES.push({id:'concorde',n:'Concorde',p:9999.99,sub:'y tú pones la gasolina',d:'Nadie sabe cómo lo hemos conseguido. Solo consta que hay un tal Kevin y «el Yonis» implicados. Los logotipos de la antigua aerolínea ya casi ni se ven, después de tacharlos por encima. Ehh... Espera, ¿antigua aerolínea? ¿Qué aerolínea? Sin mantenimiento desde que lo jubilaron y sin nadie que sepa pilotarlo. Buena suerte.',r:'Si alguien pregunta, el avión ya estaba aquí cuando llegamos.',
-  lineas:[['Queroseno del Concorde, a tu cargo',68499.99,'por víctima'],['Mantenimiento que nadie ha hecho desde 2003',186999.99],['Gracias a Kevin y a «el Yonis», en efectivo y sin recibo',19999.99]],
+  peso:9999.99,lineas:[['Queroseno del Concorde, a tu cargo',68499.99],['Mantenimiento que nadie ha hecho desde 2003',186999.99],['Gracias a Kevin y a «el Yonis», en efectivo y sin recibo',19999.99]],
   esp:{'1C':['reposapiés del presi',3999.99]},
   precios:[999.99,3999.99,2499.99,1499.99,1799.99],azar:666.66,cuerda:499.99,
   cols:['A','B','','C','D'],filas:[1,2,3,4,5,6,7,8,9,10],ult:10,ultN:'pegado a los motores',ultT:'Pegado a los motores. ¿Qué? ¡QUE PEGADO A LOS MOTORES!',malo:'10B',
@@ -511,7 +511,7 @@ function lineas(sinPrestamo=false){
  const n=S.pax,por=n>1?` × ${n}`:'',D=DEST[S.d],p=S.paso,T=TARIFAS[S.tar];
  const L=[[`Vuelo «desde 0,99 €» × ${n}`,.99*n],[D[3]+por,D[2]*n],...(D[4]||[]).map(([t,x])=>[t+por,x*n]),...(S.ni+S.be?[[`Descuento por ${menores()}`,0]]:[]),...recargosFecha(S.f).map(([t,x])=>[t+por,x*n])];
  if(p>=0&&T.p)L.push([`Tarifa ${T.n}${por}`,T.p*n]);
- if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]).map(([t,x,pv])=>pv?[t+por,x*n]:[t,x]));
+ if(p>=1)L.push([`Aparato: ${A().n}${por}`,A().p*n],...(A().lineas||[]),...(A().peso&&n>1?[[`Más queroseno, por el peso de ${n>2?`tus ${n-1} acompañantes`:'tu acompañante'}`,A().peso*(n-1)]]:[]));
  if(S.seat){L.push([`Asiento: ${S.seatN}`,S.seatP]);if(juntoAlPresi())L.push(['Tintorería: suelas del presi en tu ropa',249.99]);if(n>1){
   const libres=sorteables().filter(x=>x!==S.seat).length,dentro=Math.min(n-1,libres),sobran=n-1-dentro,
    fuera=Math.min(sobran,S.ad-1),regazo=sobran-fuera; // a la cuerda, solo adultos; los menores, en brazos
@@ -616,7 +616,8 @@ function desahucio(id,n=0){
 
 const COMP={Bebé:'un bebé con pulmones de tenor',Ajo:'alguien que ha cenado ajo. Solo ajo',Pies:'unos pies que no son tuyos',Tos:'una tos sin diagnosticar',Charla:'un señor que te va a explicar las criptomonedas',Codos:'dos codos con muy mala intención',Ronca:'un ronquido homologado como motor'};
 const CORTO={TREN:'Tren',BODEGA:'Perro',PIE:'De pie',ALA:'Ala',WC:'Váter',REGAZO:'Manolo',MORRO:'Morro',COLA:'Cola',CLIP:'Clip',TAPON:'Puerta',GLOBO:'Globo',CAJA:'Caja',CUERDA:'Cuerda',PIEDRA:'Roca'};
-const precioTiro=()=>3+S.tiros;
+/* Hasta el certificado sube 1 € por tirada; después, un 35 %, con tope. Es el camino corto al millón; el largo es llenar el Concorde y comprarlo todo. */
+const precioTiro=()=>S.tiros<10?3+S.tiros:Math.min(99999,Math.round(13*1.35**(S.tiros-10)));
 function sorteo(){
  const a=A(),x=Math.random(),k=al(Object.keys(COMP));
  if(x<.2){const q=al(a.raros),c=CORTO[q.id];return {c:[c,c,c],m:`¡Tres iguales! El premio gordo: ${q.n.toLowerCase()}. Enhorabuena, supongo.`,ok:()=>elegir(q.id,q.n,q.p),b:`Aceptar el premio (+${eur(q.p)})`}}
@@ -636,7 +637,7 @@ const SIMB=[
  '<svg viewBox="0 0 40 40"><rect x="5" y="13" width="30" height="21" rx="4" fill="#e0a800"/><path d="M14 13V7h12v6" stroke="#071d57" stroke-width="3" fill="none"/><path d="M13 13v21M27 13v21" stroke="#071d57" stroke-width="3"/></svg>'];
 function tragaperras(){
  const d=$('#dlg');let res=null,gira=false;
- d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado. Pasa, que no miramos.':'Premio garantizado para la casa'}</p>
+ d.innerHTML=`<div class="maq"><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><h2 id="dt">La Desplumadora</h2><p class="lema">${S.cert?'Cliente certificado: cada tirada, un 35 % más. No miramos.':'Premio garantizado para la casa'}</p>
  <div class="mueble"><div class="rod" aria-hidden="true"><span>${SIMB[1]}</span><span>${SIMB[1]}</span><span>0,99</span></div><button class="palanca" id="pal" tabindex="-1" aria-hidden="true"><i></i></button></div>
  <div class="led" aria-hidden="true"><div><small>Tiradas</small><b id="lt"></b></div><div><small>Perdido</small><b id="lg"></b></div><div><small>Premio</small><b>JA JA</b></div></div>
  <p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status" hidden></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" hidden></button><button class="triste" id="sale">Irme antes de hipotecar la casa</button><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="monedas" aria-hidden="true"></div></div>`;
@@ -680,7 +681,7 @@ const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudac
 function certificado(sig){
  const p=NIVEL[S.cert][3],plus=NIVEL[S.cert][2];S.cert++;
  const paga=()=>{multa(`Certificado de ludopatía${plus}: expedición y sello`,p);multa('Marco del certificado, obligatorio',19.99)};
- const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
+ const vuelve=()=>dialogo('Ya no podrás entrar en ningún casino','<p>Probablemente. Hemos mandado tu foto a todos, por tu bien. Salías mal.</p><p>Nosotros, en cambio, estaremos encantados de mirar a otro lado. Aquí tienes la palanca. No hemos visto nada.</p><p>Ventaja de cliente certificado: cada tirada costará un 35 % más que la anterior.</p>','Volver a la máquina (mirar a otro lado: 9,99 €)','Seguir con mi vida, lo que quede',()=>{multa('Mirar a otro lado mientras vuelves a jugar',9.99);tragaperras()},()=>sig?.());
  dialogo(plus?'Has subido de grado':'Enhorabuena: ya es oficial',`${certHTML()}<p>Expedición y sello, ${eur(p)}. Marco obligatorio, 19,99 €. Es el primer título que te sacas en años.</p>`,'Firmar, y que lo vea mi madre','Negarlo todo (+29,99 €)',()=>{paga();vuelve()},()=>{paga();multa('Negarlo todo (primer síntoma)',29.99);toast('Negarlo es el primer síntoma. Lo hemos anotado en el certificado y te lo hemos cobrado.');vuelve()});
 }
 const LUDO=[
@@ -689,7 +690,9 @@ const LUDO=[
  [12,'Doce tiradas. La máquina te ha puesto nombre. Tu familia también, pero otro.'],
  [16,'Dieciséis tiradas. Hay jubilados en el bar de tu barrio diciendo que lo tuyo es un problema.'],
  [20,'Veinte tiradas. Hemos llamado a la dirección para que te vean. Han traído palomitas.'],
- [30,'Treinta tiradas. El asiento más caro costaba menos. Lo sabes. Y vas a tirar otra vez.']];
+ [30,'Treinta tiradas. El asiento más caro costaba menos. Lo sabes. Y vas a tirar otra vez.'],
+ [35,'Treinta y cinco tiradas. Ya no juegas por el asiento. Juegas por ver si llegas al millón. De deuda.'],
+ [40,'Cuarenta tiradas. El presi ha pedido que te traigan una silla cómoda. No es amabilidad: es para que no te levantes.']];
 const ludo=()=>LUDO.filter(l=>S.tiros>=l[0]).pop()?.[1]||'';
 const PRESI=[
  [5199.99,()=>'Baja las gafas de sol, te mira y pregunta quién ha dejado subir a un cliente.'],
@@ -915,7 +918,7 @@ function consecuencias(){
 const chequeHTML=t=>`<div class="cheque"><small>Banco de Tus Nietos</small><small>Cheque gigante, pero al revés</small><p>Páguese a <b>Rácanair</b> la cantidad de</p><strong>${eur(t)}</strong><p>Lo paga: <b>${esc(S.nombre.trim())}</b></p><small>Concepto: vuelo «desde 0,99 €»</small></div>`;
 function felicita(){
  S.visto.millon=1;const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
- dialogo('¡«Felicidades»! Has llegado al millón',`${chequeHTML(total())}<p>Siempre dijiste que tu nombre iría unido a un millón. No aclaraste en qué dirección.</p><p>La plantilla te aplaude en pie. Iker ha llorado. El presi bautizará su nuevo yate en tu honor: «El Pardillo». No puedes subir.</p>${calma?'':`<div class="monedas" aria-hidden="true">${Array.from({length:30},()=>`<i class="cae" style="left:${Math.random()*94}%;animation-delay:${(Math.random()*1.4).toFixed(2)}s">${SIMB[0]}</i>`).join('')}</div>`}`,
+ dialogo('¡«Felicidades»! Has llegado al millón',`${chequeHTML(total())}<p>Siempre dijiste que tu nombre iría unido a un millón. No aclaraste en qué dirección.</p><p>La plantilla te aplaude en pie. Iker ha llorado.${S.tiros>9?` ${S.tiros} tiradas en la tragaperras: eso no es vicio, es constancia.`:''} El presi bautizará su nuevo yate en tu honor: «El Pardillo». No puedes subir.</p>${calma?'':`<div class="monedas" aria-hidden="true">${Array.from({length:30},()=>`<i class="cae" style="left:${Math.random()*94}%;animation-delay:${(Math.random()*1.4).toFixed(2)}s">${SIMB[0]}</i>`).join('')}</div>`}`,
   'Aceptar la felicitación (9999,99 €)','No quiero que me feliciten (+4999,99 €)',
   ()=>{multa('«Felicitación» por tu primer millón',9999.99);multa('Llavero conmemorativo',49.99);ir(8);toast('Te enviamos un llavero. Es de plástico. Los gastos de envío, no.')},
   ()=>{multa('«Felicitación» por tu primer millón',9999.99);multa('Falsa modestia',4999.99);ir(8);toast('Te hemos felicitado igual. La modestia se cobra aparte.')});
