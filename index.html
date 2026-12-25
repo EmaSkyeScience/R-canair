@@ -129,6 +129,9 @@ aside li span:last-child,.recibo li span:last-child{flex:none;font-variant-numer
 .k-tropieza{transform-origin:50% 100%;animation-name:ktropieza;animation-duration:3.4s}@keyframes ktropieza{0%{transform:translateX(-34px)}15%{transform:translate(-22px,-16px)}30%{transform:translateX(-10px)}42%{transform:translate(0,-12px)}55%{transform:translate(8px,0)}68%,92%{transform:translate(12px,2px) rotate(82deg)}100%{transform:translateX(-34px)}}
 .k-persi{transform-origin:50% 0;transform:scaleY(.35);animation-name:kpersi;animation-duration:5s}@keyframes kpersi{0%,15%{transform:scaleY(0)}75%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 .k-gira1{transform-box:view-box;transform-origin:60px 45px;animation:kgira1 4s linear infinite}@keyframes kgira1{to{transform:rotate(-360deg)}}
+.k-hucha{animation-name:khucha;animation-duration:3.6s;animation-timing-function:ease-in}@keyframes khucha{0%{transform:translateY(-90px) rotate(-20deg)}35%{transform:none;opacity:1}38%,99%{transform:scale(1.1,.6);opacity:0}100%{transform:translateY(-90px);opacity:0}}
+.k-cachos{opacity:0;animation-name:kcachos;animation-duration:3.6s}@keyframes kcachos{0%,35%{opacity:0;transform:scale(.6)}42%{opacity:1;transform:scale(1.2)}48%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.k-muerde{animation-name:kmuerde;animation-duration:3.6s}@keyframes kmuerde{0%{transform:translate(-50px,14px)}45%,55%{transform:translate(14px,-8px)}65%{transform:translate(18px,-14px) rotate(-16deg)}72%{transform:translate(16px,-10px) rotate(8deg)}100%{transform:translate(20px,-110px) rotate(-70deg)}}
 .k-mira{animation-name:kmira;animation-duration:3s}@keyframes kmira{0%,100%{transform:translateX(16px)}30%,75%{transform:translateX(-6px) rotate(-6deg)}}
 .k-mece{animation-name:kmece;animation-duration:4s}@keyframes kmece{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(2px)}}
 .k-ola{animation-name:kola;animation-duration:3s;animation-timing-function:linear}.k-ola2{animation-duration:2.1s;animation-direction:reverse}@keyframes kola{to{transform:translateX(60px)}}
@@ -225,7 +228,7 @@ dialog .t{background:var(--am);padding:22px}dialog .b{padding:22px;display:grid;
 .res{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-block:44px}
 .res .recibo{max-height:none}.res .recibo li{border-color:var(--linea)}
 .res ol{padding-left:22px;display:grid;gap:12px;margin:14px 0}
-.res .viaje{list-style:none;padding:0;gap:14px;counter-reset:v}.viaje li{counter-increment:v;position:relative;display:grid;grid-template-columns:clamp(116px,34%,168px) minmax(0,1fr);gap:14px;align-items:start}
+.res .viaje{list-style:none;padding:0;gap:14px;counter-reset:v}.viaje li{counter-increment:v;position:relative}.viaje li,.ver li{display:grid;grid-template-columns:clamp(116px,34%,168px) minmax(0,1fr);gap:14px;align-items:start}
 .viaje li::before{content:counter(v);position:absolute;left:-6px;top:-6px;z-index:1;min-width:24px;height:24px;border-radius:12px;background:var(--azul);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
 .vin{display:block;width:100%;height:auto;overflow:hidden;border-radius:8px;border:2px solid var(--azul);background:linear-gradient(#2f6fe0,#8fb8f8)}.vin:not(.on) *{animation-play-state:paused!important}
 .ver{list-style:none;padding:20px;margin:14px 0;background:var(--am);border-radius:10px;display:grid;gap:12px;font-weight:500}
@@ -602,7 +605,7 @@ const PAISES=['Afganistán','Alemania','Bélgica','Brasil','Canadá','Dinamarca'
 const SIN=PAISES[13];
 
 const fecha=()=>{const d=new Date();d.setDate(d.getDate()+30);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),fact:{},multas:[],echados:{},tiros:0,gastado:0,cert:0,comp:'',visto:{},lento:0});
+const nuevo=()=>({paso:-1,o:0,d:0,f:fecha(),pax:1,ad:1,ni:0,be:0,tar:0,seat:null,seatN:'',seatP:0,bolsa:40,ex:1,av:3,extras:extrasBase(AVIONES[3]),nombre:'Paco Martínez',sueldo:0,pais:'',pub:true,pago:0,ofertas:new Set(OFERTAS.filter(o=>o.on).map(o=>o.id)),fact:{},multas:[],echados:{},tiros:0,gastado:0,osadia:0,cert:0,comp:'',visto:{},lento:0});
 let S=nuevo(),seg=60,tToast;
 
 const letras=()=>[...S.nombre.replace(/\s/g,'')];
@@ -803,7 +806,7 @@ function sorteo(){
  if(x<.2){const q=al(a.raros),c=CORTO[q.id];return {c:[c,c,c],m:`¡Tres iguales! El premio gordo: ${q.n.toLowerCase()}. Enhorabuena, supongo.`,ok:()=>elegir(q.id,q.n,q.p),b:`Aceptar el premio (+${eur(q.p)})`}}
  const oc=todos().filter(ocupado).map(id=>({id,n:a.ocup[id]}));
  if(x<.35&&oc.length){const g=al(oc),[f,l]=parte(g.id);
-  if(claseDe(g.id)==='presi')return {c:[f,l,'¡PRESI!'],m:'¡Te ha tocado el 1D, el asiento del presi! Nadie tiene tanta suerte sin mala intención. El asiento no te lo damos. La tasa por osadía, sí: 1.499,99 €.',fx:()=>{S.visto.suerte=1;multa('Osadía de tener demasiada suerte',1499.99)}};
+  if(claseDe(g.id)==='presi')return {c:[f,l,'¡PRESI!'],m:'¡Te ha tocado el 1D, el asiento del presi! Nadie tiene tanta suerte sin mala intención. El asiento no te lo damos. La tasa por osadía, sí: 1.499,99 €.',fx:()=>{S.visto.suerte=1;S.osadia+=1499.99;multa('Osadía de tener demasiada suerte',1499.99)}};
   return {c:[f,l,'Ocupado'],m:`El ${g.id} ya lo tiene ${g.n.replace(/^(Una?|El|La|Dos)\b/,x=>x.toLowerCase())}. La tirada no vale. El cobro sí.`}}
  const lib=sorteables().filter(i=>!S.echados[i]),mal=lib.filter(i=>parte(i)[0]===a.ult),ids=x<.75&&mal.length?mal:lib;
  const id=al(ids),[f,l]=parte(id);
@@ -833,7 +836,7 @@ function tragaperras(){
  <div class="led" aria-hidden="true"><div><small>Tiradas</small><b id="lt"></b></div><div><small>Perdido</small><b id="lg"></b></div><div><small>Premio</small><b>JA JA</b></div></div>
  <p id="sm" role="status">Fila, letra y compañía. La máquina está trucada, pero con cariño.</p><p class="ludo" id="lu" role="status"></p><button class="btn am" id="tirar"></button><button class="btn" id="queda" disabled>Aún no hay nada que quedarte</button><button class="triste" id="sale">${bro('Irme antes de hipotecar la casa')}</button><div class="luces" aria-hidden="true">${'<i></i>'.repeat(15)}</div><div class="monedas" aria-hidden="true"></div></div>`;
  const M=d.querySelector('.maq'),R=[...d.querySelectorAll('.rod span')],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const bot=()=>{$('#tirar').textContent=bro(`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`);$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);const l=ludo();$('#lu').textContent=l||'Aún no tenemos nada que criticarte. Danos unas tiradas.';$('#lu').classList.toggle('sana',!l)};bot();
+ const bot=()=>{$('#tirar').textContent=bro(`${S.tiros?'Otra tirada, que esta es la buena':'Tirar de la palanca'} (${eur(precioTiro())})`);$('#lt').textContent=S.tiros;$('#lg').textContent=eur(perdido());const l=ludo();$('#lu').textContent=l||'Aún no tenemos nada que criticarte. Danos unas tiradas.';$('#lu').classList.toggle('sana',!l)};bot();
  const azarRod=[()=>parte(al(todos()))[0],()=>parte(al(todos()))[1],()=>al(Object.keys(comps()))];
  const lluvia=(n,c)=>{if(calma)return;const m=d.querySelector('.monedas');m.innerHTML=Array.from({length:n},()=>`<i class="${c}" style="left:${Math.random()*94}%;animation-delay:${(Math.random()*.7).toFixed(2)}s">${SIMB[0]}</i>`).join('')};
  const cierra=f=>{if(gira)return;d.close();if(debeCert())certificado(f);else f?.()};
@@ -846,7 +849,7 @@ function tragaperras(){
  const tira=()=>{
   if(gira)return;
   if(debeCert()){d.close();return certificado()}
-  gira=true;S.gastado+=precioTiro();S.tiros++;barra();$('#lt').textContent=S.tiros;$('#lg').textContent=eur(S.gastado);
+  gira=true;S.gastado+=precioTiro();S.tiros++;barra();$('#lt').textContent=S.tiros;$('#lg').textContent=eur(perdido());
   res=sorteo();$('#queda').disabled=true;$('#queda').textContent='A ver qué toca…';$('#tirar').disabled=$('#sale').disabled=true;$('#sm').textContent='Girando. Como tu vida, pero con luces.';
   if(calma)return fin();
   M.classList.remove('pleno');M.classList.add('va');lluvia(7,'sube');
@@ -858,7 +861,7 @@ function tragaperras(){
    if(i===2)a.onfinish=()=>d.open&&c.isConnected&&fin()})};
  $('#tirar').onclick=$('#pal').onclick=tira;
  $('#queda').onclick=()=>{const g=res;cierra(()=>{g.ok();toast('Asiento adjudicado. La casa siempre gana, y tú siempre vuelves.')})};
- $('#sale').onclick=()=>cierra(()=>S.tiros&&toast(`Te vas con ${eur(S.gastado)} menos y las mismas ganas de volver.`));
+ $('#sale').onclick=()=>cierra(()=>S.tiros&&toast(`Te vas con ${eur(perdido())} menos y las mismas ganas de volver.`));
  d.oncancel=e=>{e.preventDefault();$('#sale').click()};
  d.showModal();$('#tirar').focus();
 }
@@ -866,7 +869,7 @@ function tragaperras(){
 /* Contra el presidente no se gana. Nunca. */
 const NIVEL=[[10,'Ludópata titulado','',59.99],[25,'Ludópata cum laude',' cum laude',149.99],[50,'Ludópata honoris causa',' honoris causa',499.99],[100,'Catedrático de la palanca',', cátedra',1999.99],[200,'Caso clínico con honores',', caso clínico',4999.99]];
 const debeCert=()=>NIVEL[S.cert]&&S.tiros>=NIVEL[S.cert][0];
-const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudación, certifica que</small><b>${esc(S.nombre.trim()||'Quien firma')}</b><small>ha perdido ${eur(S.gastado)} en ${S.tiros} tiradas y obtiene el grado de</small><strong>${NIVEL[S.cert-1][1]}</strong>
+const certHTML=()=>`<div class="cert"><small>Rácanair, Departamento de Recaudación, certifica que</small><b>${esc(S.nombre.trim()||'Quien firma')}</b><small>ha perdido ${eur(perdido())} en ${S.tiros} tiradas y obtiene el grado de</small><strong>${NIVEL[S.cert-1][1]}</strong>
  <svg viewBox="0 0 90 100" width="74" aria-hidden="true"><path d="M28 58l-12 38 16-7 9 11 6-34zM62 58l12 38-16-7-9 11-6-34z" fill="#c81e1e"/><circle cx="45" cy="38" r="36" fill="#ffcf1a" stroke="#e0a800" stroke-width="5" stroke-dasharray="7 4"/><circle cx="45" cy="38" r="26" fill="#0b2f86"/><text x="45" y="47" text-anchor="middle" font-size="25" font-weight="900" fill="#ffcf1a">7€</text></svg>
  <small>Válido en todos los bares. No válido en ningún casino.</small></div>`;
 function certificado(sig){
@@ -891,6 +894,7 @@ const LUDO=[
  [150,'Ciento cincuenta tiradas. Un equipo de científicos te observa. Han apostado entre ellos.'],
  [200,'Doscientas tiradas. Ya no queda nadie en la oficina. Hemos dejado la luz encendida por ti.'],
  [250,'Doscientas cincuenta tiradas. Hasta nosotros estamos preocupados. Se nos pasa al mirar la caja.']];
+const perdido=()=>S.gastado+S.osadia;
 const ludo=()=>LUDO.filter(l=>S.tiros>=l[0]).pop()?.[1]||'';
 const PRESI=[
  [5199.99,()=>'Baja las gafas de sol, te mira y pregunta quién ha dejado subir a un cliente.'],
@@ -945,8 +949,8 @@ function veredicto(){
  if(S.puri)v.push('Has dejado en tierra a una abuela por un asiento en Rácanair. Ni siquiera era un buen asiento.');
  if(S.puri===0)v.push('Cediste tu sitio a una abuela y te cobramos por ello. Los buenos no ganan: vuelan en un cubo.');
  const ne=Object.keys(S.echados).length;if(ne)v.push(ne>1?`Has desahuciado ${ne} asientos en un solo vuelo. Los bancos ya preguntan por ti.`:'Has ganado un asiento a golpe de tarjeta. En algo tenías que ganar, claro.');
- if(S.tiros>=8&&!S.cert)v.unshift(`${S.tiros} tiradas y ${eur(S.gastado)} en la tragaperras. Eso se llama ludopatía. Te lo dice una aerolínea que vive de ti, imagínate cómo estás.`);
- else if(S.tiros>2&&!S.cert)v.push(`${S.tiros} tiradas y ${eur(S.gastado)} en una tragaperras para sentarte. Hay teléfonos de ayuda. El nuestro no es uno.`);
+ if(S.tiros>=8&&!S.cert)v.unshift(`${S.tiros} tiradas y ${eur(perdido())} en la tragaperras. Eso se llama ludopatía. Te lo dice una aerolínea que vive de ti, imagínate cómo estás.`);
+ else if(S.tiros>2&&!S.cert)v.push(`${S.tiros} tiradas y ${eur(perdido())} en una tragaperras para sentarte. Hay teléfonos de ayuda. El nuestro no es uno.`);
  if(RAROS.some(r=>r.id===S.seat))v.push(`Tu dignidad estaba a la venta y salió por ${eur(S.seatP)}. Hemos pagado más por un cruasán.`);
  if(!S.extras.has('aterrizar'))v.push('Ahorraste 39,99 € en aterrizar. Tus herederos agradecerán el detalle, si es que queda algo.');
  if(S.ex>5)v.push(`${S.ex} ex y ninguno ha venido a despedirte. Hemos preguntado.`);
@@ -1199,6 +1203,32 @@ const REGLAS=[[/máquina: /,'premio'],[/te saluda desde la pista|por debajo, sal
  [/Sin oxígeno/,'azul'],[/No compraste el baño/,'peste'],[/una sola ala/,'unaala'],[/^Sin aterrizaje/,'noticias'],[/colonia/,'colonia'],[/caja negra/,'negra'],[/datáfono|propina|pides un café|afiliados/,'datafono'],[/cuñado/,'cunado'],[/maleta de|bicicleta|La guitarra|jamón|La nevera|tabla de surf|El cactus|El ataúd/,'cinta'],
  [/reverencia/,'reverencia'],[/Vuelves casado/,'boda'],[/Tu toalla/,'playa'],[/aurora/,'aurora'],[/camello/,'camello'],[/Te pica/,'bicho'],[/piscina/,'piscina'],[/Papá Noel/,'noel'],[/radar/,'radar'],[/un foco/,'luna'],[/persiana/,'persiana'],[/Albacete/,'albacete'],
  [/Julián/,'hotel'],[/el coche/,'coche'],[/SIM|funeraria|fotos falsas/,'movil'],[/cena romántica/,'cena'],[/en el bolsillo/,'billetes'],[/Usura/,'prestamo'],[/Tu abogado/,'juicio'],[/Tu casa/,'casa'],[/el curso/,'curso'],[/hurón/,'huron'],[/sandía/,'sandia'],[/reclina|Te sientas en/,'reclina'],[/./,'vuelo']];
+/* Viñetas de «Lo que opinamos de ti». */
+const abuela=(x,y,o={})=>gente(x,y,{c:'#7b2fa0',p:'#dfe7fb',b:'<circle cy="-11" r="5" fill="#dfe7fb"/>',...o});
+Object.assign(ESC,{
+tirada:()=>fondo('#5a0d1a')+'<rect x="56" y="12" width="50" height="66" rx="7" fill="#ffcf1a"/><rect x="61" y="28" width="40" height="22" fill="#fff"/><clipPath id="cti"><path d="M61 28h40v22H61z"/></clipPath><g clip-path="url(#cti)">'+[68,81,94].map((x,i)=>mv('va',`--a:0,-26px;--b:0,26px;--t:${.4+i*.13}s`,letra(x,46,'7',18,'#c4231c'))).join('')+'</g>'+letra(81,23,'PIERDES',8)+gente(26,44,{o:'<g fill="#fff" stroke="#14141c" stroke-width="1.3"><circle cx="-3.6" cy="1" r="3.4"/><circle cx="3.6" cy="1" r="3.4"/></g><circle cx="-3.6" cy="1" r="1"/><circle cx="3.6" cy="1" r="1"/>',m:'M-4 6q4 3 8-1'})+mv('vv','--b:0,20px;--t:.9s',linea('M56 40H48','#8fa3d4',4)+'<circle cx="46" cy="40" r="5" fill="#ff4d3d"/>'+linea('M46 42 36 56'))+[0,.45].map(d=>mv('va',`--a:0,-6px;--b:-34px,14px;--t:.9s;animation-delay:-${d}s`,'<circle cx="74" cy="66" r="4" fill="#e0a800"/>')).join(''),
+diploma:()=>fondo('#e6b48a')+mv('vv','--b:0,0;--r:7deg;--t:2.4s;--o:50% 0',linea('M60 4 32 20M60 4l28 16','#54505a',1.6)+'<rect x="18" y="20" width="84" height="56" fill="#8f6230"/><rect x="23" y="25" width="74" height="46" fill="#fff"/>'+letra(60,38,'LUDÓPATA',12)+letra(60,47,'TITULADO',8,'#c4231c')+linea('M32 56h30M32 62h22','#b4c6ee',2)+'<path d="M80 60l-4 12 6-3 6 3-4-12z" fill="#c4231c"/><circle cx="82" cy="57" r="7" fill="#ffcf1a"/>'),
+tierra:()=>mv('va','--a:-14px,10px;--b:80px,-50px;--t:3.4s','<g transform="translate(76 12) scale(-.2 .2)">'+jet()+'</g>')+suelo('#7d8fbd')+abuela(34,48)+linea('M48 62v18','#8f6230',3)+mv('vv','--b:0,0;--r:26deg;--t:.45s;--o:0 100%',linea('M24 64 12 48')),
+bueno:()=>cielo+mv('vv','--b:6px,0;--r:10deg;--t:1.7s;--o:50% 0',linea('M60 0v30M44 46 60 30l16 16','#c99a5b',2.5)+gente(60,48,{m:'M-3 5q3 2 6 0'})+'<path d="M40 60h40l-5 26H45z" fill="#8fa3d4"/><path d="M38 58h44v5H38z" fill="#dfe7fb"/><ellipse class="k-parpa" cx="60" cy="33" rx="11" ry="3.5" fill="none" stroke="#ffcf1a" stroke-width="2.5"/>'),
+desahucio:()=>interior+sillon(12)+mv('va','--a:0,0;--b:78px,-34px;--r0:0deg;--r1:300deg;--t:1.8s',gente(52,42,{c:'#2460cf',m:'M-3 5a3 3 0 0 0 6 0 3 3 0 0 0-6 0'}))+mv('vv','--b:14px,-4px;--r:-14deg;--t:.9s;--o:0 50%','<path d="M-4 50h34v14H-4z" fill="#c4231c"/><path d="M28 44h10l4 14q8 2 8 8H28z" fill="#14141c"/>'),
+tarjeta:()=>fondo('#c9d8fa')+gente(84,46,{m:'M-3 5a3 3 0 0 0 6 0 3 3 0 0 0-6 0'})+mv('vv','--b:26px,2px;--r:36deg;--t:.7s;--o:0 100%','<rect x="10" y="34" width="46" height="29" rx="4" fill="#0b2f86"/><path d="M10 41h46v6H10z" fill="#14141c"/><rect x="15" y="52" width="10" height="7" fill="#ffcf1a"/>')+`<g class="k-parpa">${letra(74,24,'¡ZAS!',15,'#c4231c')}</g>`,
+dignidad:()=>fondo('#3b1d57')+'<path d="M12 66h40v24H12z" fill="#dfe7fb"/><path d="M68 66h40v24H68z" fill="#dfe7fb"/>'+mv('vv','--b:0,3px;--r:-5deg;--t:1.6s',gente(32,42,{e:.75}))+letra(32,80,'SALDO',9,'#c4231c')+mv('vv','--b:0,-4px;--t:1.3s','<path d="M70 62q2-22 18-22t18 22q-6 2-9-6-9-6-18 0-3 8-9 6z" fill="#d9a35a"/>'+linea('M80 43l-1 13M88 40v13M96 43l1 13','#a8743a',2))+letra(88,80,'CARO',9)+`<g class="k-parpa">${letra(60,18,'VENDIDA',13,'#ffcf1a')}</g>`,
+hucha:()=>fondo('#bfe0ff')+suelo()+mv('hucha','','<ellipse cx="60" cy="58" rx="24" ry="17" fill="#ff8fb3"/><path d="M44 70h8v9h-8zM68 70h8v9h-8z" fill="#ff8fb3"/><rect x="78" y="52" width="10" height="11" rx="4" fill="#ff5d8a"/><circle cx="74" cy="52" r="2"/><path d="M66 43l8-6 1 9z" fill="#ff5d8a"/><path d="M52 44h14" stroke="#7c120d" stroke-width="3"/>')+mv('cachos','','<g fill="#ff8fb3"><path d="M30 78l8-14 8 14zM52 78l10-10 6 10zM76 78l4-15 12 15z"/></g><circle cx="70" cy="74" r="4" fill="#ffcf1a"/>'+letra(60,54,'39,99 €',11,'#c4231c')),
+soledad:()=>fondo('#e0b566')+suelo('#c4853a')+gente(24,48)+mv('va','--a:70px,0;--b:-130px,0;--r0:0deg;--r1:-720deg;--t:3.6s','<g transform="translate(66 68)" fill="none" stroke="#8f6230" stroke-width="2"><circle r="11"/><path d="M-10-4 9 6M-8 7 8-8M0-11 2 11M-11 1q11-9 22 0"/></g>')+mv('vv','--b:0,4px;--r:8deg;--t:2s','<path d="M62 48Q34 30 44 17q9-9 18 2 9-11 18-2 10 13-18 31z" fill="#c4231c"/>'+linea('M62 17l-5 9 9 5-6 8 2 9','#e0b566',3)),
+caracol:()=>fondo('#dfe7fb')+'<path d="M8 72q26-10 52 0 26-10 52 0v12q-26-10-52 0-26-10-52 0z" fill="#fff" stroke="#8fa3d4" stroke-width="2"/>'+mv('va','--a:-26px,0;--b:26px,0;--t:9s','<path d="M34 66q4-8 16-8h20l6-14q8-2 8 6-2 16-14 18H34z" fill="#c99a5b"/>'+linea('M78 45l-1-10M83 46l5-9','#c99a5b',2.5)+'<circle cx="56" cy="48" r="16" fill="#c4231c"/><path d="M56 48q0-5 5-4 7 3 2 10-8 6-15-1-5-10 5-15" fill="none" stroke="#ffcf1a" stroke-width="2.5"/>')+mv('ap','--t:3s',letra(28,24,'Mmm…',12)),
+anzuelo:()=>fondo('#2460cf')+mv('va','--a:0,-3px;--b:-60px,-3px;--t:3s',linea('M-4 10q15-7 30 0t30 0 30 0 30 0 30 0 30 0','#8fb8f8',3))+mv('vv','--b:0,5px;--t:1.8s',linea('M84 0v34q0 12-10 12-8 0-8-8','#dfe7fb',2.5)+'<path d="M66 20h36v15H66z" fill="#ffcf1a"/>'+letra(84,31,'0,99 €',9.5))+mv('muerde','','<path d="M6 54q18-20 42-4 8 5 8 6l-9 3 8 4q-26 16-49-9z" fill="#ff8a1c"/><path d="M10 54-6 42v24z" fill="#ff8a1c"/><circle cx="42" cy="51" r="3" fill="#fff"/><circle cx="43" cy="51" r="1.5"/>'),
+pollo:()=>fondo('#fff2c4')+suelo('#d9a35a')+mv('vv','--b:2px,0;--t:.18s','<path d="M38 56q0-18 20-18 6 0 8-10 2-12 12-10 8 2 6 14-2 14-4 22-4 12-20 12-22 0-22-10z" fill="#f1c19a"/><path d="M84 24l9 3-9 4z" fill="#ff8a1c"/><circle cx="79" cy="24" r="2"/><path d="M72 18q0-8 4-4 2-6 5 0 5-2 3 5z" fill="#c4231c"/>'+linea('M54 65v13M66 65v13','#ff8a1c',3)+linea('M44 50l3 2M50 46l2 3M56 54l3 1M66 48l2 3M50 58l3 1','#c4853a',1.5))+[[16,0],[36,.9],[96,.5],[110,1.4]].map(([x,d])=>mv('va',`--a:0,-50px;--b:8px,56px;--r0:-30deg;--r1:50deg;--t:2.2s;animation-delay:-${d}s`,`<path d="M${x} 30q9 8 0 22-9-14 0-22z" fill="#fff" stroke="#d9a35a"/>`)).join(''),
+divan:()=>fondo('#cfe0ff')+suelo('#8f6230')+'<path d="M6 60h66v10H6zM6 46h10v16H6zM10 70h5v8h-5zM62 70h5v8h-5z" fill="#c4231c"/>'+`<g transform="rotate(-78 34 56)">${gente(34,34,{e:.8,c:'#ffcf1a',p:'#c4731c'})}</g>`+gente(98,46,{c:'#5b9a4c',p:'#54505a',b:'<path d="M-14 20h14v13h-14z" fill="#fff"/>'})+mv('vv','--b:4px,-2px;--r:14deg;--t:.35s',linea('M92 70l5-8','#14141c',2))+mv('ap','--t:2.4s','<path d="M18 6h58v18H38l-9 9 1-9H18z" fill="#fff"/>'+letra(47,18,'Y luego el pato…',6.5)),
+trebol:()=>fondo('#14204a')+suelo('#274d22')+mv('vv','--b:0,0;--r:8deg;--t:1.8s;--o:50% 100%',linea('M60 78q2-14 0-22','#3ddc97',3.5)+'<g fill="#3ddc97"><circle cx="52" cy="42" r="8.5"/><circle cx="68" cy="42" r="8.5"/><circle cx="52" cy="56" r="8.5"/><circle cx="68" cy="56" r="8.5"/></g>')+'<g fill="#7d8fbd"><circle cx="46" cy="12" r="12"/><circle cx="62" cy="8" r="14"/><circle cx="78" cy="12" r="12"/></g>'+mv('ap','--t:1.4s','<path d="M64 18 52 34h8l-5 14 15-18h-8l6-12z" fill="#ffcf1a"/>')+mv('va','--a:0,-6px;--b:0,16px;--t:1.4s',letra(98,58,'−1500',11,'#ff6b5e')),
+martillo:()=>fondo('#7a1020')+gente(62,28,{e:1.2,p:'#dfe7fb',c:'#14204a',m:'M-4 4q4 4 8 0'})+'<path d="M36 58h52v32H36z" fill="#8f6230"/><path d="M32 54h60v7H32z" fill="#c99a5b"/>'+mv('vv','--b:0,0;--r:46deg;--t:.75s;--o:0 100%',linea('M80 50 94 30','#c99a5b',4)+'<path d="M84 22l12-8 9 14-12 8z" fill="#d9a35a"/>')+gente(14,66,{e:.8,b:linea('M8 14 16-2')})+mv('ap','--t:1.5s',letra(28,20,'¡MÍO!',12,'#ffcf1a')),
+yate:()=>en(-56,12,.36,ICONO.yate.replace(/<g class="k-nube".*?<\/g>/g,''))+'<path d="M0 62h120v28H0z" fill="#1d55c4"/>'+mv('va','--a:0,0;--b:-30px,0;--t:2.4s',linea('M0 66q7-5 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0','#4f9bff',3))+mv('vv','--b:0,4px;--r:6deg;--t:1.5s',gente(24,74,{e:.8,b:linea('M-8 12-15 0')})),
+altar:()=>fondo('#26345e')+'<path d="M8 72h104v18H8z" fill="#8f6230"/><rect x="38" y="10" width="44" height="50" fill="#ffcf1a"/><path d="M43 15h34v40H43z" fill="#bfe0ff"/><clipPath id="cal"><path d="M43 15h34v40H43z"/></clipPath><g clip-path="url(#cal)">'+gente(60,34,{m:'M-3 4q3 3 6 0'})+'</g>'+[18,30,90,102].map((x,i)=>`<path d="M${x-3} 54h6v18h-6z" fill="#fff"/>`+mv('vv',`--b:1px,-1px;--r:${i%2?-12:12}deg;--t:${.3+i*.07}s;--o:50% 100%`,`<path d="M${x} 38q7 10 0 15-7-5 0-15z" fill="#ff8a1c"/>`)).join('')+letra(60,68,'1.000.000',8,'#ffcf1a'),
+piramide:()=>fondo('#fff2c4')+suelo('#e0b566',78)+'<path d="M60 14 108 78H12z" fill="#ffcf1a"/><path d="M44 36h32M28 57h64" stroke="#d99a00" stroke-width="2.5"/>'+en(60,24,.6,gente(0,0,{c:'#14141c',o:linea('M-7 0H7','#14141c',4),m:'M-4 4q4 4 8 0'}))+[48,72].map(x=>en(x,45,.45,gente(0,0))).join('')+[32,51,69,88].map(x=>en(x,65,.42,gente(0,0))).join('')+[[30,0],[90,.7],[20,1.2]].map(([x,d])=>mv('va',`--a:0,0;--b:${(60-x)*.8}px,-56px;--t:2s;animation-delay:-${d}s`,`<circle cx="${x}" cy="72" r="4.5" fill="#5b9a4c"/>${letra(x,75,'€',7,'#fff')}`)).join('')+mv('ap','--t:1.6s',letra(24,18,'¡BRO!',12,'#c4231c')),
+pardillo:()=>suelo()+'<path d="M10 58h22v20H10zM88 54h24v24H88zM92 36h17v18H92z" fill="#c99a5b"/><path d="M21 58v20M100 54v24M100 36v18" stroke="#f0d9a8" stroke-width="4"/>'+mv('vv','--b:0,-6px;--r:-6deg;--t:.7s;--o:50% 100%','<path d="M38 56q4-26 26-24 20 2 16 24-4 16-22 16-20 0-20-16z" fill="#a8743a"/><path d="M58 50q14-6 21 6-4 16-20 16-10-10-1-22z" fill="#c4231c"/><path d="M42 58 24 48l4 16z" fill="#8f6230"/><path d="M80 42l11 3-11 5z" fill="#ffcf1a"/><circle cx="70" cy="42" r="4" fill="#fff"/><circle cx="71" cy="42" r="2"/><path d="M60 32q6-7 13 1z" fill="#c4231c"/>'+linea('M54 72v7M64 72v7','#14141c',2.5))+mv('ap','--t:1.6s',letra(58,20,'¡GRACIAS!',11,'#fff'))
+});
+const REGVER=[[/ludopatía con marco|certificado de ludopatía/,'diploma'],[/multamos por ello/,'trebol'],[/dueño de la subasta/,'martillo'],[/se apellida como nosotros/,'juicio'],[/An-225/,'yate'],[/más de un millón/,'altar'],[/Vendes cursos/,'piramide'],[/Pack Pardillo/,'pardillo'],[/tragaperras/,'tirada'],
+ [/en tierra a una abuela/,'tierra'],[/Los buenos no ganan/,'bueno'],[/Has desahuciado/,'desahucio'],[/golpe de tarjeta/,'tarjeta'],[/Tu dignidad/,'dignidad'],[/en aterrizar/,'hucha'],[/ex y ninguno/,'soledad'],[/leer despacio/,'caracol'],[/aerolínea con dignidad/,'anzuelo'],[/desplumado/,'pollo'],[/Has metido en esto/,'divan']];
+REGLAS.unshift(...REGVER);
 const queEscena=t=>REGLAS.find(r=>r[0].test(t))[1];
 const vineta=t=>`<svg class="vin" viewBox="0 0 120 90" aria-hidden="true">${ESC[queEscena(t)](t)}</svg>`;
 /* Solo se mueven las viñetas que están a la vista. */
@@ -1245,7 +1275,7 @@ function final(){
  ${[['Bulto n.º 1',nom+(curso()?', bro':'')],...(S.pax>1?[['Bultos en total',grupo()]]:[]),['Fecha',`${d}/${m}/${y}`],['Salida',TARIFAS[S.tar].h+' (jaja)'],['Asiento',S.seatN],['Clase',TARIFAS[S.tar].n],['Aparato',A().n],['Puerta','La más lejana'],['Llegada','Ya veremos']].map(a=>`<div><dt>${a[0]}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl></div>
  <div class="tal"><div><b>Grupo de embarque</b><p style="font-size:44px;font-weight:900;line-height:1">Último</p></div><div class="barras" aria-hidden="true"></div><span style="font-size:13px">Parodia. No válida para volar ni para nada.</span></div></div></div></section>
  <section class="w res"><div><p>Has pagado</p><p class="gordo">${eur(t)}</p><div class="cartera grande">${dibujo(t)}</div><p style="margin-top:8px;font-size:18px">Son ${veces.toLocaleString('es-ES')} veces el precio anunciado de ${eur(base)}. ${S.pax>1?`Sale a ${eur(t/S.pax)} por víctima, y las otras aún no lo saben. `:''}Tu cartera: ${salud(t)[0].replace(/^./,c=>c.toLowerCase())}.</p>
- <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${c}</li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol class="viaje">${consecuencias().map(c=>`<li>${vineta(c)}<p>${c}</p></li>`).join('')}</ol>${S.visto.millon?`<h2 style="margin:32px 0 14px">Tu primer millón (el nuestro, en realidad)</h2>${chequeHTML(t)}`:''}${S.cert?`<h2 style="margin:32px 0 14px">Para enmarcar (ya lo has pagado)</h2>${certHTML()}`:''}</div>
+ <h2 style="margin-top:32px">Lo que opinamos de ti</h2><ul class="ver">${veredicto().map(c=>`<li>${vineta(c)}<p>${c}</p></li>`).join('')}</ul><h2 style="margin-top:32px">Cómo irá el viaje</h2><ol class="viaje">${consecuencias().map(c=>`<li>${vineta(c)}<p>${c}</p></li>`).join('')}</ol>${S.visto.millon?`<h2 style="margin:32px 0 14px">Tu primer millón (el nuestro, en realidad)</h2>${chequeHTML(t)}`:''}${S.cert?`<h2 style="margin:32px 0 14px">Para enmarcar (ya lo has pagado)</h2>${certHTML()}`:''}</div>
  <div><h2>El recibo de la vergüenza</h2><ul class="recibo">${li(lineas())}<li><b>Total</b><span><b>${eur(t)}</b></span></li></ul>
  <div class="acc"><button class="btn am" id="otra">Arruinarme otra vez</button><button class="btn" id="ree">Pedir reembolso</button><button class="btn" id="cop">Copiar resumen</button><button class="btn" id="fan">Tocar la fanfarria</button></div><p class="mini" style="margin-top:10px">La fanfarria es gratis. Se nos ha pasado cobrarla.</p></div></section>`;
  document.querySelectorAll('.acc .btn').forEach(b=>b.textContent=bro(b.textContent));
