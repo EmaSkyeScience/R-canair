@@ -98,6 +98,19 @@ aside li span:last-child,.recibo li span:last-child{flex:none;font-variant-numer
 .k-polvo{opacity:0;animation-name:kpolvo;animation-duration:5s;animation-timing-function:ease-out;transform-origin:50% 100%}@keyframes kpolvo{0%,71.5%{opacity:0;transform:scale(.3)}73%{opacity:.8;transform:scale(.7)}84%,100%{opacity:0;transform:scale(1.7,1.4)}}
 .k-sello{animation-name:ksello;animation-duration:4.5s}@keyframes ksello{0%,18%{opacity:0;transform:scale(1.7)}25%{opacity:1;transform:scale(.94)}29%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 .k-plano{animation-name:kplano;animation-timing-function:linear;animation-duration:2s}@keyframes kplano{to{stroke-dashoffset:-26}}.k-plano2{animation-name:kplano2;animation-timing-function:linear;animation-duration:1.8s}@keyframes kplano2{to{stroke-dashoffset:-44}}
+.k-pn{animation-name:kpn;animation-duration:15s;animation-delay:-11.5s;animation-timing-function:linear}.k-pn2{animation-duration:24s;animation-delay:-6s}.k-pn3{animation-duration:33s;animation-delay:-15s}@keyframes kpn{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
+.k-pr{opacity:0;animation-name:kpr;animation-duration:1.4s;animation-timing-function:linear}@keyframes kpr{from{transform:translateX(1210px);opacity:.4}to{transform:translateX(-200px);opacity:.4}}
+.k-pavion{animation-name:kpavion;animation-duration:7s}@keyframes kpavion{0%,100%{transform:none}25%{transform:translateY(-9px) rotate(-.6deg)}50%{transform:translateY(5px) rotate(.5deg)}58%{transform:translateY(-5px)}61%{transform:translateY(8px) rotate(.8deg)}64%{transform:translateY(-4px) rotate(-.4deg)}68%{transform:translateY(5px)}}
+.k-pala{transform-box:view-box;transform-origin:615px 218px;animation-name:kpala;animation-duration:1.75s}@keyframes kpala{50%{transform:rotate(1.8deg)}}
+.k-motor{animation-name:kmotor;animation-duration:.24s;animation-timing-function:linear}@keyframes kmotor{25%{transform:translate(1.5px,-1.5px)}75%{transform:translate(-1.5px,1.5px)}}
+.k-tos{opacity:0;animation-name:ktos;animation-duration:2.4s;animation-timing-function:linear}@keyframes ktos{0%{transform:scale(.4);opacity:0}8%{opacity:.6}100%{transform:translate(-430px,-14px) rotate(-120deg) scale(3.2);opacity:0}}
+.k-bote{transform-origin:50% 100%;animation-name:kbote;animation-duration:.875s}@keyframes kbote{40%{transform:translateY(-4px) rotate(-2deg)}}
+.k-pelo{transform-origin:80% 80%;animation-name:kpelo;animation-duration:.3s}@keyframes kpelo{50%{transform:rotate(-6deg) scaleX(1.08)}}
+.k-hoja{animation-name:khoja;animation-duration:7s;animation-timing-function:linear}@keyframes khoja{0%,58%{transform:none;opacity:1}5%,15%,25%,35%,45%,55%{transform:rotate(-9deg)}10%,20%,30%,40%,50%{transform:rotate(5deg)}66%{transform:translate(-120px,-110px) rotate(-200deg)}80%{transform:translate(-640px,-60px) rotate(-900deg);opacity:1}81%,90%{transform:translate(-640px,-60px);opacity:0}91%{transform:translateY(10px);opacity:0}96%,100%{transform:none;opacity:1}}
+.k-cinta{transform-origin:50% 100%;animation-name:kcinta;animation-duration:.5s}@keyframes kcinta{50%{transform:skewX(-9deg) scaleY(.84)}}
+.k-panc{transform-origin:100% 40%;animation-name:kpanc;animation-duration:1.5s}@keyframes kpanc{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) skewY(-3deg)}}
+.k-asoma{animation-name:kasoma;animation-duration:7s}@keyframes kasoma{0%,52%,100%{transform:translateY(24px)}60%,86%{transform:none}72%{transform:translateX(-3px)}}
+.k-pajaro{opacity:0;transform-box:view-box;transform-origin:0 0;animation-name:kpajaro;animation-duration:13s;animation-timing-function:linear}@keyframes kpajaro{0%,10%{transform:translate(-80px,112px);opacity:1}50%{transform:translate(560px,70px)}90%,100%{transform:translate(1260px,96px);opacity:1}}.k-alita{transform-origin:50% 100%;animation-name:kalita;animation-duration:.45s}@keyframes kalita{50%{transform:scaleY(-.8)}}
 .k-mece{animation-name:kmece;animation-duration:4s}@keyframes kmece{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(2px)}}
 .k-ola{animation-name:kola;animation-duration:3s;animation-timing-function:linear}.k-ola2{animation-duration:2.1s;animation-direction:reverse}@keyframes kola{to{transform:translateX(60px)}}
 #v225:disabled{opacity:1;cursor:default}
@@ -938,21 +951,26 @@ function elegir(id,n,p,comp=''){S.comp=comp;S.seat=id;S.seatN=n;S.seatP=p;const 
 
 /* ---------- pantallas ---------- */
 const avionSVG=`<svg viewBox="0 0 1200 350" role="img" aria-label="Avión amarillo y azul remendado con cinta, con un pasajero sentado en el ala">
-<defs><linearGradient id="fu" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3e0fb"/></linearGradient></defs>
-<g fill="#fff" opacity=".28"><path d="M20 300q10-50 65-42 28-52 88-22 55-10 60 40 35 0 35 24z"/><path d="M930 110q8-34 48-28 22-36 64-14 40-6 44 28 26 0 26 14z"/></g>
+<defs><linearGradient id="fu" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3e0fb"/></linearGradient><clipPath id="cv"><rect x="590" y="172" width="17" height="22" rx="7"/></clipPath></defs>
+<g fill="#fff" opacity=".28"><path class="k-pn" style="--a:1190px;--b:-290px" d="M20 300q10-50 65-42 28-52 88-22 55-10 60 40 35 0 35 24z"/><path class="k-pn k-pn2" style="--a:280px;--b:-1150px" d="M930 110q8-34 48-28 22-36 64-14 40-6 44 28 26 0 26 14z"/><path class="k-pn k-pn3" style="--a:560px;--b:-840px" d="M660 72q6-26 36-21 16-27 48-10 30-5 33 20 20 0 20 11z"/></g>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round">${[[30,150,0],[104,90,.7],[268,120,.35],[322,180,1.05]].map(([y,w,d])=>`<path class="k-pr" style="animation-delay:-${d}s" d="M0 ${y}h${w}"/>`).join('')}</g>
+<g class="k-pajaro"><path d="M0 20q14-13 34-8l16 3-14 6q-16 9-36-1z" fill="#fff"/><path d="M50 15l10 2-10 3z" fill="#ffcf1a"/><circle cx="43" cy="15" r="2" fill="#071d57"/><path class="k-alita" d="M16 14 24-8 32 14z" fill="#d3e0fb"/></g>
+<g class="k-pavion">
 <path d="M330 120 400 105 560 175 480 185z" fill="#a9c1f3"/>
 <path d="M170 60h75l85 100H215z" fill="#ffcf1a"/><path d="M205 60h40l85 100h-40z" fill="#f0b400"/>
 <path d="M150 170Q160 145 240 143H880Q985 146 1040 196 1052 212 1030 222 985 245 860 247H400Q230 240 150 170z" fill="url(#fu)"/>
 <path d="M190 198Q290 237 420 239H870Q975 237 1040 212 1036 219 1030 222 985 245 860 247H400Q270 243 190 198z" fill="#0b2f86"/>
 <path d="M942 164q36 9 58 29h-52q-12-10-6-29z" fill="#071d57"/>
 <g fill="#0b2f86">${Array.from({length:14},(_,i)=>`<rect x="${350+i*40}" y="172" width="17" height="22" rx="7"${i===5?' fill="#c79a5b"':''}/>`).join('')}</g>
+<g clip-path="url(#cv)"><g class="k-asoma"><circle cx="598" cy="188" r="8" fill="#f1c19a"/><path d="M590 185q1-9 9-8 8 1 7 7z" fill="#e0a800"/><circle cx="595" cy="189" r="1.4" fill="#071d57"/><circle cx="600" cy="189" r="1.4" fill="#071d57"/></g></g>
 <g stroke="#8d6a3a" stroke-width="3"><path d="M546 168l26 30M572 168l-26 30"/></g>
 <path d="M170 160 90 128h55l105 32z" fill="#a9c1f3"/>
-<path d="M530 218H700L520 330H440z" fill="#ffcf1a"/><path d="M530 218h50L475 330h-35z" fill="#f0b400"/>
-<g transform="rotate(-8 600 275)"><rect x="566" y="252" width="92" height="42" rx="20" fill="#0b2f86"/><ellipse cx="656" cy="273" rx="9" ry="20" fill="#071d57"/><path d="M588 248l18 50M600 246l18 50" stroke="#d9dee9" stroke-width="9"/></g>
-<g><path d="M505 262q-4-34 18-36 20 2 18 36z" fill="#c4231c"/><circle cx="523" cy="212" r="14" fill="#f1c19a"/><path d="M509 208q2-16 16-14 14 2 12 12z" fill="#3a2415"/><path d="M512 262h40l6 26" stroke="#071d57" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M534 236l26 8" stroke="#f1c19a" stroke-width="7" stroke-linecap="round"/><rect x="556" y="232" width="24" height="18" rx="2" fill="#fff"/><path d="M560 238h15M560 243h10" stroke="#0b2f86" stroke-width="2"/></g>
-<g transform="rotate(-14 800 195)" fill="#d9dee9"><rect x="765" y="150" width="70" height="15"/><rect x="792" y="125" width="15" height="66" transform="rotate(38 800 158)"/></g>
-<path d="M150 170 60 176" stroke="#fff" stroke-width="3"/><path d="M-10 150h70v52h-70z" fill="#ffcf1a"/><text x="3" y="183" textLength="52" font-family="Rubik,sans-serif" font-weight="900" font-size="20" fill="#0b2f86">0,99*</text>
+<g class="k-pala"><path d="M530 218H700L520 330H440z" fill="#ffcf1a"/><path d="M530 218h50L475 330h-35z" fill="#f0b400"/>
+<g fill="#2b3658">${[0,.3,.7,.95,1.35,1.7,2.05].map((d,i)=>`<path class="k-tos" style="animation-delay:-${d}s" d="M556 ${290+i%3*4}a8 8 0 0 1 0-15 10 10 0 0 1 17-4 9 9 0 0 1 8 14 8 8 0 0 1-11 8 9 9 0 0 1-14-3z"/>`).join('')}</g><g class="k-motor"><g transform="rotate(-8 600 275)"><rect x="566" y="252" width="92" height="42" rx="20" fill="#0b2f86"/><ellipse cx="656" cy="273" rx="9" ry="20" fill="#071d57"/><path d="M588 248l18 50M600 246l18 50" stroke="#d9dee9" stroke-width="9"/></g></g>
+<g class="k-bote"><path d="M505 262q-4-34 18-36 20 2 18 36z" fill="#c4231c"/><circle cx="523" cy="212" r="14" fill="#f1c19a"/><g class="k-pelo"><path d="M509 208q2-16 16-14 14 2 12 12z" fill="#3a2415"/><path d="M516 197l-15-3 7 7-13 2 15 5z" fill="#3a2415"/></g><path d="M512 262h40l6 26" stroke="#071d57" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M534 236l26 8" stroke="#f1c19a" stroke-width="7" stroke-linecap="round"/><g class="k-hoja"><rect x="556" y="232" width="24" height="18" rx="2" fill="#fff"/><path d="M560 238h15M560 243h10" stroke="#0b2f86" stroke-width="2"/></g></g></g>
+<g transform="rotate(-14 800 195)" fill="#d9dee9"><rect x="765" y="150" width="70" height="15"/><g transform="rotate(38 800 158)"><rect class="k-cinta" x="792" y="125" width="15" height="66"/></g></g>
+<g class="k-panc"><path d="M150 170 60 176" stroke="#fff" stroke-width="3"/><path d="M-10 150h70v52h-70z" fill="#ffcf1a"/><text x="3" y="183" textLength="52" font-family="Rubik,sans-serif" font-weight="900" font-size="20" fill="#0b2f86">0,99*</text></g>
+</g>
 </svg>`;
 
 function inicio(){
