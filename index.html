@@ -187,6 +187,9 @@ aside summary{cursor:pointer;padding:6px 0;font-weight:500}
 .as.lujo{background:linear-gradient(#fff,#ffe88a);box-shadow:inset 0 0 0 3px var(--am2)}.as.lujo[aria-pressed=true]{background:var(--rojo)}
 .fila:disabled{opacity:.6;cursor:not-allowed}
 .concorde{max-width:270px;border-radius:135px 135px 16px 16px/230px 230px 16px 16px;padding:150px 26px 26px}
+.ofer .fila{grid-template-columns:minmax(104px,42%) minmax(0,1fr);gap:8px 14px;align-content:start;align-items:start}.ofer .cromo{grid-column:1;grid-row:1/span 2;position:relative;display:block}.ofer .fila h3{grid-column:2;grid-row:1}.ofer .fila .pr{grid-column:2;grid-row:2;text-align:left}.ofer .fila p{grid-column:1/-1}
+.cromo i{position:absolute;right:0;bottom:0;padding:2px 8px;border-radius:6px 0 6px 0;background:var(--azul);color:#fff;font-size:12px;font-style:normal;font-weight:700}.fila[aria-pressed=true] .cromo i{background:#c81e1e}
+.cromo.gira{animation:gira .45s ease-out}@keyframes gira{0%{transform:scaleX(0) rotate(-4deg)}60%{transform:scaleX(1.08) rotate(1deg)}}
 .flota .ancha{grid-column:1/-1}.obra{height:14px;border-radius:7px;background:#cfd8ee;overflow:hidden;margin-top:6px}.obra i{display:block;height:100%;background:var(--azul)}
 .papel .pas{color:var(--tinta)}.cessna{padding-inline:30px}.planeador{max-width:150px;padding-bottom:150px}
 .papel{max-width:300px;border-radius:0;background:linear-gradient(90deg,#a9c1f3 50%,#d3e0fb 50%);clip-path:polygon(50% 0,100% 100%,56% 90%,50% 100%,44% 90%,0 100%);padding:190px 62px 70px}
@@ -769,7 +772,7 @@ function siguiente(){
  if(p===5&&!S.visto.pack&&S.ofertas.size<OFERTAS.length){S.visto.pack=1;
   const D=17.19,otras=OFERTAS.filter(o=>o.id!=='prestamo'),todas=otras.reduce((a,o)=>a+o.p,0),ya=otras.reduce((a,o)=>a+(S.ofertas.has(o.id)?o.p:0),0);
   const pack=todas+interes(resto()-ya+todas+D);
-  return dialogo('Pack Pardillo: todo junto',`<p>Llévate las ${OFERTAS.length} ofertas por solo <b>${eur(pack+D)}</b>. Sueltas cuestan ${eur(pack)}, así que ahorras <b>−17,19 €</b>.</p>`,'¡Un descuento negativo! Lo quiero','No, prefiero que me timen por separado',()=>{OFERTAS.forEach(o=>S.ofertas.add(o.id));multa('Descuento negativo del Pack Pardillo',17.19);sig()},sig)}
+  return dialogo('Pack Pardillo: todo junto',`${vineta('Pack Pardillo').replace('"vin"','"vin on"')}<p>Llévate las ${OFERTAS.length} ofertas por solo <b>${eur(pack+D)}</b>. Sueltas cuestan ${eur(pack)}, así que ahorras <b>−17,19 €</b>.</p>`,'¡Un descuento negativo! Lo quiero','No, prefiero que me timen por separado',()=>{OFERTAS.forEach(o=>S.ofertas.add(o.id));multa('Descuento negativo del Pack Pardillo',17.19);sig()},sig)}
  if(p===6){if(!S.nombre.trim()){S.nombre='Anónimo Tieso';toast('Sin nombre te hemos puesto uno. Te pega.')}
   if(!S.visto.puja){S.visto.puja=1;return subasta(0,sig)}}
  if(p===7){
@@ -1047,7 +1050,7 @@ const V=[
  <div class="fact">${FACTURA.map(f=>`<div><div><b>${f.n}</b><p>${f.d}</p><span>${eur(f.p)}</span></div><div class="paso"><button data-f="${f.id}" data-q="-1" aria-label="Quitar: ${f.n}">−</button><b id="q${f.id}" aria-live="polite">${S.fact[f.id]||0}</b><button data-f="${f.id}" data-q="1" aria-label="Añadir: ${f.n}">+</button></div></div>`).join('')}</div>
  <h3>Equipaje emocional</h3><p class="intro" style="margin:6px 0 12px">8 € por cada ex que sigas llevando encima. Se nota en la báscula.</p><div class="paso"><button id="em" aria-label="Quitar un ex">−</button><b id="ev">${S.ex}</b><button id="ep" aria-label="Añadir un ex">+</button><span id="et"></span></div>`,
 ()=>`<h2>Extras, antes llamados «volar»</h2><p class="intro">Hemos marcado algunos por ti. Alguien tiene que tomar las decisiones en tu vida.${S.pax>1?` Precios por víctima: sois ${S.pax}, así que multiplica.`:''}</p><div class="dos">${extrasDe().map(e=>fila('e'+e.id,S.extras.has(e.id),e.n,e.d,eur(e.p),[S.extras.has(e.id)?'Añadido':'',e.fijo&&S.pax>1?'por grupo':''].filter(Boolean).join(', '))).join('')}</div>`,
-()=>`<h2>Ofertas especiales de nuestros afiliados</h2><p class="intro">Empresas de total confianza, en el sentido de que confían en que no leas esto. Ya te hemos metido tres en la cesta. De nada.</p><div class="dos">${OFERTAS.map(o=>fila('o'+o.id,S.ofertas.has(o.id),o.n,`<b>${o.a}.</b> ${txt(o.d)}`,eur(precioOf(o)),S.ofertas.has(o.id)?'En tu cesta':'')).join('')}</div>`,
+()=>`<h2>Ofertas especiales de nuestros afiliados</h2><p class="intro">Empresas de total confianza, en el sentido de que confían en que no leas esto. Ya te hemos metido tres en la cesta. De nada.</p><div class="dos ofer">${OFERTAS.map(filaOf).join('')}</div>`,
 ()=>`<h2>Cuéntanos quién eres para cobrarte mejor</h2><p class="intro">Es una parodia: puedes inventártelo todo. Nada sale de esta página.</p><div class="form">
  <label class="c">Nombre completo<input id="nom" maxlength="40" autocomplete="off" value="${esc(S.nombre)}"><span class="mini" id="nt"></span></label>
  <label class="c">¿Cómo vas de dinero?<select id="su">${SUELDOS.map((x,i)=>`<option value="${i}"${i===S.sueldo?' selected':''}>${x[0]}</option>`).join('')}</select><span class="mini">Usamos este dato para adaptar el precio al máximo que aguantes.</span></label>
@@ -1058,7 +1061,7 @@ const V=[
 
 function pintar(){
  const f=document.activeElement?.id;
- $('#paso').innerHTML=V[S.paso]();enlazar();barra();
+ $('#paso').innerHTML=V[S.paso]();enlazar();barra();ojeador();
  if(f&&document.getElementById(f))document.getElementById(f).focus({preventScroll:true});
 }
 function enlazar(){
@@ -1093,7 +1096,7 @@ function enlazar(){
   else S.extras.add(e.id);pintar()}));
  if(S.paso===5)OFERTAS.forEach(o=>on('o'+o.id,()=>{
   if(S.ofertas.has(o.id)){S.ofertas.delete(o.id);if(!S.visto.of){S.visto.of=1;multa('Disgusto causado a un afiliado',6.99,`${o.a} ya había contado con tu dinero. 6,99 € por el disgusto.`)}else toast(`${o.a} te desea un mal viaje. Se lo hemos garantizado.`)}
-  else{S.ofertas.add(o.id);toast(o.id==='curso'?'Bienvenido a la Academia Lambo, bro. Ya no puedes parar de decirlo. Massivo.':`Has pinchado en una oferta de ${o.a}. Voluntariamente. Hay testigos.`)}pintar()}));
+  else{S.ofertas.add(o.id);toast(o.id==='curso'?'Bienvenido a la Academia Lambo, bro. Ya no puedes parar de decirlo. Massivo.':`Has pinchado en una oferta de ${o.a}. Voluntariamente. Hay testigos.`)}refresca(o.id)}));
  if(S.paso===6){
   const n=()=>{$('#nt').textContent=`0,49 € por letra${lujo()?` y 3 € por cada carácter exótico (llevas ${lujo()})`:''}. Tus padres tampoco pensaron en tu economía.`;barra()};
   $('#nom').oninput=e=>{S.nombre=e.target.value;n()};n();
@@ -1325,6 +1328,33 @@ function rascable(caja,P,abre){
   if(!calma)moneda(...p);viruta(...p);ult=p};
  const suelta=()=>{ult=null;mon.hidden=true;setTimeout(()=>{if(!ult)movido=0})}; /* el clic que sigue a un arrastre no cuenta */caja.onpointerup=caja.onpointercancel=suelta;
  T.forEach(t=>t.b.onclick=()=>{if(movido<7)sola(t)});
+}
+/* Ofertas: sin comprar se ve el anuncio; en la cesta, la realidad (que sale de ESC). */
+const brillo=[[14,14,0],[106,20,.5],[100,72,1]].map(([x,y,d])=>`<g class="k-parpa" style="animation-delay:-${d}s">${linea(`M${x-6} ${y}h12M${x} ${y-6}v12`,'#fff',2.5)}</g>`).join('');
+const corbata='<path d="M-3 10h6l-1 4 2 10-4 4-4-4 2-10z" fill="#ffcf1a"/>',contento='M-4 3q4 6 8 0z';
+Object.assign(ESC,{
+ahotel:()=>mv('gi','--t:14s','<circle cx="98" cy="20" r="9" fill="#ffcf1a"/>'+linea('M98 5v30M83 20h30M88 10l20 20M108 10 88 30','#ffcf1a',2))+suelo('#f0d9a8',70)+'<path d="M34 24h46v50H34z" fill="#fff"/><path d="M30 18h54v8H30z" fill="#c4231c"/><g fill="#4f9bff"><path d="M40 32h9v9h-9zM53 32h9v9h-9zM66 32h9v9h-9zM40 46h9v9h-9zM66 46h9v9h-9z"/></g><path d="M52 54h11v20H52z" fill="#8f6230"/>'+[38,48,58,68,78].map((x,i)=>`<g class="k-parpa" style="animation-delay:-${i*.2}s">${letra(x-1,14,'★',10,'#ffcf1a')}</g>`).join('')+linea('M16 76q4-18 0-32','#8f6230',4)+mv('vv','--b:0,0;--r:8deg;--t:2s;--o:50% 100%',linea('M16 44Q6 36 2 44M16 44Q26 36 30 44M16 44Q10 30 4 32M16 44q6-14 12-12','#3a9a4c',4)),
+acoche:()=>mv('va','--a:-130px,0;--b:130px,0;--t:1.6s',nube(40,10,.8))+suelo('#5a6075',68)+mv('va','--a:-40px,0;--b:40px,0;--t:.4s',linea('M-40 80h22M0 80h22M40 80h22M80 80h22M120 80h22','#fff',2.5))+mv('vv','--b:-4px,-1px;--t:.5s','<path d="M8 64q2-12 24-14l18-12h26l16 13q18 2 20 13l-2 4H10z" fill="#c4231c"/><path d="M42 49l12-8h9v9zM66 41h9l10 10H66z" fill="#bfe0ff"/><path d="M96 58h12v4H96z" fill="#ffcf1a"/>'+[32,88].map(x=>`<circle cx="${x}" cy="68" r="9"/>`+mv('gi','--t:.4s',`<circle cx="${x}" cy="68" r="5" fill="#dfe7fb"/><path d="M${x} 63v10" stroke="#14141c" stroke-width="2"/>`)).join(''))+brillo,
+asim:()=>fondo('#0b2f86')+'<circle cx="42" cy="50" r="28" fill="#4f9bff"/><path d="M26 34q12-10 18 0-4 10-14 10-8 0-4-10zM42 54q14-6 20 4-4 14-14 16-8-8-6-20z" fill="#5b9a4c"/>'+[0,1,2].map(i=>`<g class="k-parpa" style="animation-delay:-${i*.25}s">${linea(`M${72+i*9} ${36-i*6}q${8+i*3} ${14+i*6} 0 ${28+i*12}`,'#ffcf1a',4)}</g>`).join('')+letra(92,16,'140 PAÍSES',8,'#fff'),
+acena:()=>fondo('#7a1020')+gente(26,42,{m:contento})+gente(94,42,{c:'#ffcf1a',p:'#8a3b12',m:contento})+'<path d="M36 64h48v26H36z" fill="#fff"/><path d="M60 64V50" stroke="#fff" stroke-width="5"/>'+mv('vv','--b:0,0;--r:10deg;--t:.35s;--o:50% 100%','<path d="M60 50q-6-6 0-14 6 8 0 14z" fill="#ff8a1c"/>')+[[48,0],[72,.8],[60,1.4]].map(([x,d])=>mv('va',`--a:0,10px;--b:0,-26px;--t:2.2s;animation-delay:-${d}s`,letra(x,28,'♥',13,'#ff8fb3'))).join(''),
+acambio:()=>fondo('#5b9a4c')+mv('vv','--b:4px,0;--t:1.2s','<rect x="8" y="14" width="56" height="28" rx="3" fill="#dff5d6"/>'+letra(36,34,'100 €',15,'#2c7a3f'))+mv('vv','--b:-4px,0;--t:1.2s','<rect x="56" y="50" width="56" height="28" rx="3" fill="#dff5d6"/>'+letra(84,70,'100 €*',14,'#2c7a3f'))+linea('M74 28h18v14M86 36l6 7 6-7M46 64H28V50M22 56l6-7 6 7','#ffcf1a',4),
+aprest:()=>fondo('#2c7a3f')+gente(60,50,{e:1.1,m:contento,b:linea('M-9 15-19 4M9 15 19 4')})+[[14,0],[34,.9],[60,.4],[84,1.3],[104,.6]].map(([x,d],i)=>mv('va',`--a:0,-60px;--b:${i%2?8:-8}px,60px;--r0:-20deg;--r1:40deg;--t:2s;animation-delay:-${d}s`,`<rect x="${x-10}" y="38" width="20" height="11" fill="#9fd46a" stroke="#fff"/>${letra(x,47,'€',8)}`)).join(''),
+aabog:()=>cielo+mv('vv','--b:0,-5px;--t:1.6s',mv('vv','--b:0,0;--r:8deg;--t:.5s;--o:50% 0','<path d="M50 38h20l18 44q-14-7-28 0-14-7-28 0z" fill="#c4231c"/>')+gente(60,32,{e:1.2,c:'#14204a',p:'#54505a',m:contento,b:corbata+linea('M-10 16-20 10M10 16l8 8')})+'<path d="M80 54h20v14H80z" fill="#8f6230"/><path d="M86 54v-4h8v4" fill="none" stroke="#5f3c18" stroke-width="2"/>')+brillo,
+adeces:()=>fondo('#54607f')+suelo('#5b9a4c')+[36,80].map((x,i)=>mv('vv',`--b:0,-5px;--t:1.2s;animation-delay:-${i*.6}s`,`<path d="M${x-12} 26h24l5 14-6 40h-22l-6-40z" fill="#8f6230"/><path d="M${x} 32v18M${x-6} 38h12" stroke="#ffcf1a" stroke-width="3"/>`)).join('')+mv('vv','--b:0,0;--r:14deg;--t:.9s','<path d="M60 2l5 6 8-2 1 8 8 3-4 7 4 7-8 3-1 8-8-2-5 6-5-6-8 2-1-8-8-3 4-7-4-7 8-3 1-8 8 2z" fill="#c4231c"/>'+letra(60,28,'2x1',12,'#fff')),
+acasa:()=>fondo('#14204a')+suelo('#274d22')+casa(38,'<path d="M52 50h16v26H52z" fill="#0b2f86"/><path d="M44 40h9v8h-9zM67 40h9v8h-9z" fill="#ffcf1a"/>')+'<g class="k-parpa"><path d="M12 76a48 60 0 0 1 96 0" fill="#4f9bff" opacity=".25" stroke="#8fb8f8" stroke-width="2.5"/></g>'+mv('vv','--b:0,-3px;--t:1.4s','<path d="M88 40q9 0 13-5 4 5 13 5 0 20-13 26-13-6-13-26z" fill="#ffcf1a"/>'+linea('M95 49l5 6 9-11','#071d57',3.5)),
+acurso:()=>fondo('#3b1d57')+linea('M14 70 36 58 52 64 74 38 100 18','#3ddc97',4)+mv('va','--a:-12px,10px;--b:6px,-6px;--t:1s',linea('M88 18h14v14','#3ddc97',4))+gente(34,46,{c:'#14141c',m:contento,o:linea('M-7 0H7','#14141c',4)})+'<path d="M58 80q2-9 14-10l8-6h14l10 8q8 1 8 8z" fill="#ffcf1a"/><circle cx="72" cy="81" r="5"/><circle cx="100" cy="81" r="5"/>'+brillo,
+amasc:()=>fondo('#bfe0ff')+suelo('#5b9a4c')+mv('vv','--b:0,-5px;--t:.6s',mv('vv','--b:0,0;--r:34deg;--t:.25s;--o:0 100%',linea('M80 62q12-4 12-16','#d9a35a',5))+'<path d="M46 56h30q8 0 8 10v12h-8v-8H54v8h-8z" fill="#d9a35a"/><circle cx="46" cy="44" r="14" fill="#d9a35a"/><path d="M34 34q-8 4-6 16 8 0 8-10zM58 34q8 4 6 16-8 0-8-10z" fill="#8f6230"/><circle cx="41" cy="43" r="2"/><circle cx="51" cy="43" r="2"/><ellipse cx="46" cy="49" rx="3" ry="2"/><path d="M44 52h5v5q-2.500 3-5 0z" fill="#ff5d8a"/>')+mv('va','--a:0,8px;--b:0,-20px;--t:1.6s',letra(78,28,'♥',16,'#c4231c')),
+afotos:()=>suelo('#f0d9a8',62)+'<path d="M0 48h120v14H0z" fill="#2460cf"/><circle cx="24" cy="18" r="9" fill="#ffcf1a"/>'+linea('M100 74q4-22-4-44','#8f6230',4)+mv('vv','--b:0,0;--r:8deg;--t:2.2s;--o:50% 100%',linea('M96 30Q84 20 78 32M96 30q12-10 20 2M96 30Q90 14 80 18M96 30q4-14 16-14','#3a9a4c',4))+gente(56,48,{c:'#5b9a4c',m:contento,o:linea('M-7 0H7','#14141c',4),b:linea('M9 15 18 8')+'<path d="M15 0h10l-5 8z" fill="#ff5d8a"/>'})+mv('ap','--t:2.6s','<path d="M0 0h120v90H0z" fill="#fff" opacity=".35"/><path d="M8 20V8h14M98 8h14v12M8 70v12h14M98 82h14V70" fill="none" stroke="#fff" stroke-width="4"/>')
+});
+const VIDA={hotel:['ahotel','hotel'],coche:['acoche','coche'],sim:['asim','movil','SIM'],cena:['acena','cena'],cambio:['acambio','billetes'],prestamo:['aprest','prestamo'],abogado:['aabog','juicio'],decesos:['adeces','movil','funeraria'],casa:['acasa','casa'],curso:['acurso','curso'],mascota:['amasc','huron'],fotos:['afotos','movil','fotos']};
+const cromo=(id,si)=>{const v=VIDA[id];return `<svg class="vin" viewBox="0 0 120 90">${ESC[v[si?1:0]](v[2]||'')}</svg><i>${si?'Realidad':'Anuncio'}</i>`};
+const precioOf2=o=>`${eur(precioOf(o))}${S.ofertas.has(o.id)?'<small>En tu cesta</small>':''}`;
+const filaOf=o=>{const si=S.ofertas.has(o.id);return `<button class="fila" id="o${o.id}" aria-pressed="${si}"><span class="cromo" aria-hidden="true">${cromo(o.id,si)}</span><h3>${o.n}</h3><span class="pr">${precioOf2(o)}</span><p><b>${o.a}.</b> ${txt(o.d)}</p></button>`};
+/* Actualiza las tarjetas sin rehacerlas: si no, todas las viñetas volverían a empezar a cada clic. */
+function refresca(id){
+ OFERTAS.forEach(o=>{const b=$('#o'+o.id),si=S.ofertas.has(o.id);b.setAttribute('aria-pressed',si);b.querySelector('.pr').innerHTML=precioOf2(o);b.querySelector('p').innerHTML=`<b>${o.a}.</b> ${txt(o.d)}`;
+  if(o.id===id){const c=b.querySelector('.cromo');c.innerHTML=cromo(id,si);c.classList.remove('gira');void c.offsetWidth;c.classList.add('gira')}});
+ barra();ojeador();
 }
 function consecuencias(){
  const x=id=>S.extras.has(id),r=[],a=A(),hay=id=>extrasDe().some(e=>e.id===id),llega=a.dest?.(x)||DEST[S.d][1];
